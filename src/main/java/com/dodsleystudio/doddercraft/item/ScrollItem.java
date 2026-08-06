@@ -1,0 +1,37 @@
+package com.dodsleystudio.doddercraft.item;
+
+import com.dodsleystudio.doddercraft.ModDataComponents;
+import com.dodsleystudio.doddercraft.spell.ModSpells;
+import com.dodsleystudio.doddercraft.spell.Spell;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+
+import java.util.List;
+
+public class ScrollItem extends Item {
+
+    public ScrollItem(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
+        ResourceLocation spellId = stack.get(ModDataComponents.SPELL.get());
+        Spell spell = spellId != null ? ModSpells.get(spellId) : null;
+
+        if (spell != null) {
+            tooltip.add(spell.getDomain().copy().withStyle(ChatFormatting.GREEN));
+        }
+
+        Integer power = stack.get(ModDataComponents.POWER.get());
+        if (power != null) {
+            tooltip.add(Component.literal("Power: " + power).withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
+
+        super.appendHoverText(stack, context, tooltip, flag);
+    }
+}
