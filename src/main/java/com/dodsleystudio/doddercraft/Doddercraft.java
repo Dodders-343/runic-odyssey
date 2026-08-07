@@ -23,6 +23,8 @@ public class Doddercraft {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.SPELLSTICK);
             event.accept(ModItems.PLANTGROWTHSCROLL);
+            event.accept(ModItems.FIREBALLSCROLL);
+            event.accept(ModItems.PLANESHIFTSCROLL);
         }
     }
 }

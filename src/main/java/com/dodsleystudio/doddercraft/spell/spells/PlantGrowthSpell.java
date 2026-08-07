@@ -1,5 +1,7 @@
-package com.dodsleystudio.doddercraft.spell;
+package com.dodsleystudio.doddercraft.spell.spells;
 
+import com.dodsleystudio.doddercraft.spell.Spell;
+import com.dodsleystudio.doddercraft.spell.SpellDomain;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -9,8 +11,8 @@ import net.minecraft.world.level.block.BonemealableBlock;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class PlantGrowthSpell implements Spell {
-    private static final int RADIUS = 4;
     private static final int COST = 1;
+    private static final int RADIUS = 4;
 
     @Override
     public void cast(ServerLevel level, Player player, int power) {
@@ -47,7 +49,7 @@ public class PlantGrowthSpell implements Spell {
     }
 
     @Override
-    public Component getDomain() {
-        return Component.literal("SAGE");
+    public SpellDomain getDomain() {
+        return SpellDomain.SAGE;
     }
 }

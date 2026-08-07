@@ -24,7 +24,7 @@ public class ScrollItem extends Item {
         Spell spell = spellId != null ? ModSpells.get(spellId) : null;
 
         if (spell != null) {
-            tooltip.add(spell.getDomain().copy().withStyle(ChatFormatting.GREEN));
+            tooltip.add(spell.getDomain().getDisplayName());
         }
 
         Integer power = stack.get(ModDataComponents.POWER.get());

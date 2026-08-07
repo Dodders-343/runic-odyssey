@@ -1,8 +1,12 @@
 package com.dodsleystudio.doddercraft.spell;
 
 import com.dodsleystudio.doddercraft.ModDataComponents;
+import com.dodsleystudio.doddercraft.util.ExperienceCalcUtil;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -45,6 +49,48 @@ public class SpellEvents {
         boolean cast = SpellCasting.tryCast(spell, (ServerLevel) event.getLevel(), event.getEntity(), cost, power);
 
         if (cast && Boolean.TRUE.equals(stack.get(ModDataComponents.CONSUME_ON_CAST.get()))) {
+            player.getItemInHand(event.getHand()).shrink(1);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
+        Player player = event.getEntity();
+        if (!player.isShiftKeyDown()) {
+            return; // only trigger when sneaking
+        }
+
+        ItemStack stack = event.getItemStack();
+        ResourceLocation spellId = stack.get(ModDataComponents.SPELL.get());
+        if (spellId == null) return;
+
+        if (event.getLevel().isClientSide) return;
+
+        Spell spell = ModSpells.get(spellId);
+        if (spell == null || !(event.getTarget() instanceof LivingEntity target)) return;
+
+        Integer powerValue = stack.get(ModDataComponents.POWER.get());
+        int power = powerValue != null ? powerValue : 1;
+
+        Integer override = stack.get(ModDataComponents.COST_OVERRIDE.get());
+        int cost = override != null ? override : spell.getCost();
+
+        if (ExperienceCalcUtil.getPlayerTotalXp(player) < cost) {
+            player.displayClientMessage(Component.literal("Not enough experience!"), true);
+            return;
+        }
+
+        ServerLevel level = (ServerLevel) event.getLevel();
+
+        spell.castOnEntity(level, player, target, power);
+        player.giveExperiencePoints(-cost);
+
+        level.playSound(null, target.getX(), target.getY(), target.getZ(),
+                spell.getDomain().getCastSound(), SoundSource.PLAYERS, 1.0F, 1.0F);
+
+        event.setCanceled(true);
+
+        if (Boolean.TRUE.equals(stack.get(ModDataComponents.CONSUME_ON_CAST.get()))) {
             player.getItemInHand(event.getHand()).shrink(1);
         }
     }
