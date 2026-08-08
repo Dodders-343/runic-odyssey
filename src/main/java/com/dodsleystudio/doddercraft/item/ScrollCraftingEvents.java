@@ -43,5 +43,19 @@ public class ScrollCraftingEvents {
             event.setMaterialCost(power);
             event.setCost(power*3);
         }
+
+        if (right.is(Items.CRYING_OBSIDIAN) && right.getCount() >= 4) {
+            ItemStack output = new ItemStack(ModItems.NETHERSHIFTSCROLL.get());
+            event.setOutput(output);
+            event.setMaterialCost(4);
+            event.setCost(8);
+        }
+
+        if (right.is(Items.ENDER_EYE) && right.getCount() >= 1) {
+            ItemStack output = new ItemStack(ModItems.ENDERPOCKETSCROLL.get());
+            event.setOutput(output);
+            event.setMaterialCost(1);
+            event.setCost(1);
+        }
     }
 }

@@ -1,6 +1,8 @@
 package com.dodsleystudio.doddercraft;
 
 import com.dodsleystudio.doddercraft.item.ModItems;
+import com.dodsleystudio.doddercraft.spell.ModAttachments;
+import com.dodsleystudio.doddercraft.spell.ModEffects;
 import com.dodsleystudio.doddercraft.spell.ModSpells;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
@@ -13,6 +15,8 @@ public class Doddercraft {
 
     public Doddercraft(IEventBus modEventBus) {
         ModItems.register(modEventBus);
+        ModAttachments.register(modEventBus);
+        ModEffects.register(modEventBus);
         ModDataComponents.register(modEventBus);
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(ModDefaultComponents::modify);
@@ -24,7 +28,8 @@ public class Doddercraft {
             event.accept(ModItems.SPELLSTICK);
             event.accept(ModItems.PLANTGROWTHSCROLL);
             event.accept(ModItems.FIREBALLSCROLL);
-            event.accept(ModItems.PLANESHIFTSCROLL);
+            event.accept(ModItems.NETHERSHIFTSCROLL);
+            event.accept(ModItems.ENDERPOCKETSCROLL);
         }
     }
 }

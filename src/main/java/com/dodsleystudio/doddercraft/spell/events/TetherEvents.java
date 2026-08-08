@@ -1,0 +1,41 @@
+package com.dodsleystudio.doddercraft.spell.events;
+
+import com.dodsleystudio.doddercraft.spell.ModEffects;
+import com.dodsleystudio.doddercraft.spell.TeleportHelper;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+
+@EventBusSubscriber(modid = "doddercraft")
+public class TetherEvents {
+
+    @SubscribeEvent
+    public static void onExpired(MobEffectEvent.Expired event) {
+        if (event.getEffectInstance() == null
+                || !event.getEffectInstance().getEffect().is(ModEffects.OVERWORLD_TETHER.getKey())) {
+            return;
+        }
+        if (!(event.getEntity() instanceof LivingEntity target) || target.level().isClientSide) {
+            return;
+        }
+
+        TeleportHelper.returnHome(target, ModEffects.OVERWORLD_TETHER);
+    }
+
+    @SubscribeEvent
+    public static void onDimensionChange(PlayerEvent.PlayerChangedDimensionEvent event) {
+        Player player = event.getEntity();
+        if (event.getTo() == Level.OVERWORLD && player.hasEffect(ModEffects.OVERWORLD_TETHER)) {
+            player.removeEffect(ModEffects.OVERWORLD_TETHER);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onRemoved(MobEffectEvent.Remove event) {
+        // intentionally empty, just let the tether lapse here
+    }
+}

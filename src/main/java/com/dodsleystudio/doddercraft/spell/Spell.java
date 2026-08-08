@@ -12,6 +12,11 @@ public interface Spell {
         // no-op by default — only spells that support targeting another entity override this
     }
 
+    default boolean canCastIn(ServerLevel level) {
+        // This is for certain spells to have restrictions
+        return true;
+    }
+
     Component getDisplayName();
 
     SpellDomain getDomain();

@@ -28,8 +28,14 @@ public class ModItems {
                             .stacksTo(16)
                             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
-    public static final DeferredItem<ScrollItem> PLANESHIFTSCROLL =
-            ITEMS.registerItem("plane_shift_scroll", ScrollItem::new,
+    public static final DeferredItem<ScrollItem> NETHERSHIFTSCROLL =
+            ITEMS.registerItem("nether_shift_scroll", ScrollItem::new,
+                    new Item.Properties()
+                            .stacksTo(16)
+                            .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+
+    public static final DeferredItem<ScrollItem> ENDERPOCKETSCROLL =
+            ITEMS.registerItem("ender_pocket_scroll", ScrollItem::new,
                     new Item.Properties()
                             .stacksTo(16)
                             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));

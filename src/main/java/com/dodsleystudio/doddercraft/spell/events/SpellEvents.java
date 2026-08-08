@@ -1,11 +1,15 @@
-package com.dodsleystudio.doddercraft.spell;
+package com.dodsleystudio.doddercraft.spell.events;
 
 import com.dodsleystudio.doddercraft.ModDataComponents;
+import com.dodsleystudio.doddercraft.spell.ModSpells;
+import com.dodsleystudio.doddercraft.spell.Spell;
+import com.dodsleystudio.doddercraft.spell.SpellCasting;
 import com.dodsleystudio.doddercraft.util.ExperienceCalcUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -29,6 +33,7 @@ public class SpellEvents {
 
         // Spell detected, block usual right trigger from firing
         event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
 
         // only actually cast server-side
         if (event.getLevel().isClientSide) {
@@ -64,6 +69,10 @@ public class SpellEvents {
         ResourceLocation spellId = stack.get(ModDataComponents.SPELL.get());
         if (spellId == null) return;
 
+        // Cancel before server-side check to ensure right click cancellation
+        event.setCanceled(true);
+        event.setCancellationResult(InteractionResult.SUCCESS);
+
         if (event.getLevel().isClientSide) return;
 
         Spell spell = ModSpells.get(spellId);
@@ -87,8 +96,6 @@ public class SpellEvents {
 
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 spell.getDomain().getCastSound(), SoundSource.PLAYERS, 1.0F, 1.0F);
-
-        event.setCanceled(true);
 
         if (Boolean.TRUE.equals(stack.get(ModDataComponents.CONSUME_ON_CAST.get()))) {
             player.getItemInHand(event.getHand()).shrink(1);
