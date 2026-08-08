@@ -29,7 +29,10 @@ public class ModDefaultComponents {
         event.modify(ModItems.FIREBALLSCROLL.get(), builder -> builder
                 .set(ModDataComponents.SPELL.get(), ModSpells.FIREBALL));
 
-        event.modify(ModItems.PLANESHIFTSCROLL.get(), builder -> builder
-                .set(ModDataComponents.SPELL.get(), ModSpells.PLANE_SHIFT));
+        event.modify(ModItems.NETHERSHIFTSCROLL.get(), builder -> builder
+                .set(ModDataComponents.SPELL.get(), ModSpells.NETHER_SHIFT));
+
+        event.modify(ModItems.ENDERPOCKETSCROLL.get(), builder -> builder
+                .set(ModDataComponents.SPELL.get(), ModSpells.ENDER_POCKET));
     }
 }

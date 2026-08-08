@@ -23,13 +23,16 @@ public class ScrollItem extends Item {
         ResourceLocation spellId = stack.get(ModDataComponents.SPELL.get());
         Spell spell = spellId != null ? ModSpells.get(spellId) : null;
 
+        ChatFormatting displayColour = ChatFormatting.LIGHT_PURPLE;
+
         if (spell != null) {
             tooltip.add(spell.getDomain().getDisplayName());
+            displayColour = spell.getDomain().getColor();
         }
 
         Integer power = stack.get(ModDataComponents.POWER.get());
         if (power != null) {
-            tooltip.add(Component.literal("Power: " + power).withStyle(ChatFormatting.LIGHT_PURPLE));
+            tooltip.add(Component.literal("Power: " + power).withStyle(displayColour));
         }
 
         super.appendHoverText(stack, context, tooltip, flag);

@@ -13,14 +13,16 @@ public class ModSpells {
             ResourceLocation.fromNamespaceAndPath("doddercraft", "plant_growth");
     public static final ResourceLocation FIREBALL =
             ResourceLocation.fromNamespaceAndPath("doddercraft", "fireball");
-
-    public static final ResourceLocation PLANE_SHIFT =
-            ResourceLocation.fromNamespaceAndPath("doddercraft", "plane_shift");
+    public static final ResourceLocation NETHER_SHIFT =
+            ResourceLocation.fromNamespaceAndPath("doddercraft", "nether_shift");
+    public static final ResourceLocation ENDER_POCKET =
+            ResourceLocation.fromNamespaceAndPath("doddercraft", "ender_pocket");
 
     public static void bootstrap() {
         REGISTRY.put(PLANT_GROWTH, new PlantGrowthSpell());
         REGISTRY.put(FIREBALL, new FireballSpell());
-        REGISTRY.put(PLANE_SHIFT, new PlaneShiftSpell());
+        REGISTRY.put(NETHER_SHIFT, new NetherShiftSpell());
+        REGISTRY.put(ENDER_POCKET, new EnderPocketSpell());
     }
 
     public static Spell get(ResourceLocation id) {
