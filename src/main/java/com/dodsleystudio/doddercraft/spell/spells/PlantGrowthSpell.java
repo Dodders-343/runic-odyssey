@@ -12,6 +12,8 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class PlantGrowthSpell implements Spell {
     private static final int COST = 1;
+    private static final int COOLDOWN = 10; // Half second cooldown
+    private static final int CASTING_TIME = 0;
     private static final int RADIUS = 4;
 
     @Override
@@ -39,13 +41,23 @@ public class PlantGrowthSpell implements Spell {
     }
 
     @Override
-    public int getCost() {
-        return COST;
+    public int getCost(int power) {
+        return COST * power;
+    }
+
+    @Override
+    public int getCooldown(int power) {
+        return COOLDOWN;
+    }
+
+    @Override
+    public int getCastingTime(int power) {
+        return CASTING_TIME;
     }
 
     @Override
     public Component getDisplayName() {
-        return Component.literal("Plant Growth");
+        return Component.literal("Plant Growth").withStyle(getDomain().getColor());
     }
 
     @Override

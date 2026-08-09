@@ -1,9 +1,15 @@
 {
-  "item.doddercraft.spell_stick": "Spell Stick",
-  "item.doddercraft.plant_growth_scroll": "Scroll of Plant Growth",
-  "item.doddercraft.fireball_scroll": "Scroll of Fireball",
-  "item.doddercraft.nether_shift_scroll": "Scroll of Nether Shift",
-  "item.doddercraft.ender_pocket_scroll": "Scroll of Ender Pocket",
+  "item.doddercraft.wand": "Wand",
+  "item.doddercraft.plant_growth_rune": "Plant Growth Rune",
+  "item.doddercraft.fireball_rune": "Fireball Rune",
+  "item.doddercraft.call_lightning_rune": "Call Lightning Rune",
+  "item.doddercraft.nether_shift_rune": "Nether Shift Rune",
+  "item.doddercraft.ender_pocket_rune": "Ender Pocket Rune",
+  "item.doddercraft.aquamorph_rune": "Aquamorph Rune",
+  "item.doddercraft.raise_wall_rune": "Raise Wall Rune",
 
-  "effect.doddercraft.overworld_tether": "Overworld Tether"
+
+  "effect.doddercraft.overworld_tether": "Overworld Tether",
+  "effect.doddercraft.aquamorphed": "Aquamorphed",
+  "effect.doddercraft.landsickness": "Landsickness"
 }

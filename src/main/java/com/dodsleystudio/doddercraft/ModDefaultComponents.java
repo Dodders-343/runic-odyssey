@@ -1,7 +1,7 @@
 package com.dodsleystudio.doddercraft;
 
 import com.dodsleystudio.doddercraft.item.ModItems;
-import com.dodsleystudio.doddercraft.item.ScrollItem;
+import com.dodsleystudio.doddercraft.item.RuneItem;
 import com.dodsleystudio.doddercraft.spell.ModSpells;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
@@ -9,30 +9,39 @@ import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 
 public class ModDefaultComponents {
     public static void modify(ModifyDefaultComponentsEvent event) {
-        modifyScrolls(event);
+        modifyRunes(event);
     }
 
-    private static void modifyScrolls(ModifyDefaultComponentsEvent event) {
-        // Applies to every ScrollItem, present and future, with no per-item repetition
+    private static void modifyRunes(ModifyDefaultComponentsEvent event) {
+        // Applies to every RuneItem, present and future, with no per-item repetition
         for (Item item : BuiltInRegistries.ITEM) {
-            if (item instanceof ScrollItem) {
+            if (item instanceof RuneItem) {
                 event.modify(item, builder -> builder
                         .set(ModDataComponents.CONSUME_ON_CAST.get(), true)
                         .set(ModDataComponents.COST_OVERRIDE.get(), 0));
             }
         }
 
-        // per-scroll
-        event.modify(ModItems.PLANTGROWTHSCROLL.get(), builder -> builder
+        // per-rune
+        event.modify(ModItems.PLANT_GROWTH_RUNE.get(), builder -> builder
                 .set(ModDataComponents.SPELL.get(), ModSpells.PLANT_GROWTH));
 
-        event.modify(ModItems.FIREBALLSCROLL.get(), builder -> builder
+        event.modify(ModItems.FIREBALL_RUNE.get(), builder -> builder
                 .set(ModDataComponents.SPELL.get(), ModSpells.FIREBALL));
 
-        event.modify(ModItems.NETHERSHIFTSCROLL.get(), builder -> builder
+        event.modify(ModItems.CALL_LIGHTNING_RUNE.get(), builder -> builder
+                .set(ModDataComponents.SPELL.get(), ModSpells.CALL_LIGHTNING));
+
+        event.modify(ModItems.NETHER_SHIFT_RUNE.get(), builder -> builder
                 .set(ModDataComponents.SPELL.get(), ModSpells.NETHER_SHIFT));
 
-        event.modify(ModItems.ENDERPOCKETSCROLL.get(), builder -> builder
+        event.modify(ModItems.ENDER_POCKET_RUNE.get(), builder -> builder
                 .set(ModDataComponents.SPELL.get(), ModSpells.ENDER_POCKET));
+
+        event.modify(ModItems.AQUAMORPH_RUNE.get(), builder -> builder
+                .set(ModDataComponents.SPELL.get(), ModSpells.AQUAMORPH));
+
+        event.modify(ModItems.RAISE_WALL_RUNE.get(), builder -> builder
+                .set(ModDataComponents.SPELL.get(), ModSpells.RAISE_WALL));
     }
 }

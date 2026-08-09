@@ -1,6 +1,7 @@
 package com.dodsleystudio.doddercraft.spell.spells;
 
 import com.dodsleystudio.doddercraft.spell.*;
+import com.dodsleystudio.doddercraft.spell.util.TeleportUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -11,15 +12,18 @@ import net.minecraft.world.level.Level;
 
 public class NetherShiftSpell implements Spell {
     private static final int COST = 15;
+    private static final int COOLDOWN = 200;
+    private static final int CASTING_TIME = 60;
+    private static final int BASE_TETHER_DURATION = 1200;
 
     @Override
     public void cast(ServerLevel level, Player player, int power) {
-        handleShift(level, player);
+        handleShift(level, player, power);
     }
 
     @Override
     public void castOnEntity(ServerLevel level, Player caster, LivingEntity target, int power) {
-        handleShift(level, target);
+        handleShift(level, target, power);
     }
 
     @Override
@@ -28,13 +32,23 @@ public class NetherShiftSpell implements Spell {
     }
 
     @Override
-    public int getCost() {
+    public int getCost(int power) {
         return COST;
     }
 
     @Override
+    public int getCooldown(int power) {
+        return COOLDOWN;
+    }
+
+    @Override
+    public int getCastingTime(int power) {
+        return CASTING_TIME;
+    }
+
+    @Override
     public Component getDisplayName() {
-        return Component.literal("Nether Shift");
+        return Component.literal("Nether Shift").withStyle(getDomain().getColor());
     }
 
     @Override
@@ -42,7 +56,7 @@ public class NetherShiftSpell implements Spell {
         return SpellDomain.VOID;
     }
 
-    private void handleShift(ServerLevel level,  LivingEntity target) {
+    private void handleShift(ServerLevel level,  LivingEntity target, int power) {
         boolean inNether = level.dimension() == Level.NETHER;
 
         if (inNether) {
@@ -54,11 +68,13 @@ public class NetherShiftSpell implements Spell {
 
             int x = (int) (target.getX() * 8.0); // 1 block in the nether is worth 8 in the overworld
             int z = (int) (target.getZ() * 8.0);
-            BlockPos pos = TeleportHelper.findSafePos(overworld, x, z);
-            TeleportHelper.teleport(level, overworld, target, pos, target.getYRot(), target.getXRot());
+            BlockPos pos = TeleportUtil.findSafePos(overworld, x, z);
+            TeleportUtil.teleport(level, overworld, target, pos, target.getYRot(), target.getXRot());
             return;
         }
 
-        TeleportHelper.sendAway(level, target, Level.NETHER, ModEffects.OVERWORLD_TETHER, 1200);
+
+        int additionalDuration = (power > 1) ? (BASE_TETHER_DURATION * (power*2)) : 0;
+        TeleportUtil.sendAway(level, target, Level.NETHER, ModEffects.OVERWORLD_TETHER, BASE_TETHER_DURATION + additionalDuration);
     }
 }
