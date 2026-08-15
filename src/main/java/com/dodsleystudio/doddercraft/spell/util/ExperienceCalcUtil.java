@@ -1,4 +1,4 @@
-package com.dodsleystudio.doddercraft.util;
+package com.dodsleystudio.doddercraft.spell.util;
 
 import net.minecraft.world.entity.player.Player;
 
@@ -12,7 +12,6 @@ public class ExperienceCalcUtil {
     }
 
     // The player's real current point total, computed from the fields
-    // that are actually kept in sync (not the buggy totalExperience field)
     public static int getPlayerTotalXp(Player player) {
         return getExperienceForLevel(player.experienceLevel)
                 + Math.round(player.getXpNeededForNextLevel() * player.experienceProgress);

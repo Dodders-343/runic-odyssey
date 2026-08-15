@@ -9,11 +9,12 @@ public interface Spell {
     void cast(ServerLevel level, Player player, int power);
 
     default void castOnEntity(ServerLevel level, Player caster, LivingEntity target, int power) {
-        // no-op by default — only spells that support targeting another entity override this
+        // no-op by default - only spells that support targeting another entity override this
+        cast(level, caster, power);
     }
 
     default boolean canCastIn(ServerLevel level) {
-        // This is for certain spells to have restrictions
+        // no-op by default - only spells that support restrictions on casting based on dimension override this
         return true;
     }
 
@@ -21,5 +22,9 @@ public interface Spell {
 
     SpellDomain getDomain();
 
-    int getCost();
+    int getCost(int power);
+
+    int getCooldown(int power);
+
+    int getCastingTime(int power);
 }

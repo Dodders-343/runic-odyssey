@@ -9,20 +9,42 @@ import java.util.Map;
 public class ModSpells {
     private static final Map<ResourceLocation, Spell> REGISTRY = new HashMap<>();
 
+    // === SAGE SPELLS ===
     public static final ResourceLocation PLANT_GROWTH =
             ResourceLocation.fromNamespaceAndPath("doddercraft", "plant_growth");
+
+    // === FLAME SPELLS
     public static final ResourceLocation FIREBALL =
             ResourceLocation.fromNamespaceAndPath("doddercraft", "fireball");
+
+    // === FROST SPELLS ===
+
+    // === STORM SPELLS ===
+    public static final ResourceLocation CALL_LIGHTNING =
+            ResourceLocation.fromNamespaceAndPath("doddercraft", "call_lightning");
+
+    // === VOID SPELLS ===
     public static final ResourceLocation NETHER_SHIFT =
             ResourceLocation.fromNamespaceAndPath("doddercraft", "nether_shift");
     public static final ResourceLocation ENDER_POCKET =
             ResourceLocation.fromNamespaceAndPath("doddercraft", "ender_pocket");
 
+    // === TIDE SPELLS ===
+    public static final ResourceLocation AQUAMORPH =
+            ResourceLocation.fromNamespaceAndPath("doddercraft", "aquamorph");
+
+    // === STONE SPELLS ===
+    public static final ResourceLocation RAISE_WALL =
+            ResourceLocation.fromNamespaceAndPath("doddercraft", "raise_wall");
+
     public static void bootstrap() {
         REGISTRY.put(PLANT_GROWTH, new PlantGrowthSpell());
         REGISTRY.put(FIREBALL, new FireballSpell());
+        REGISTRY.put(CALL_LIGHTNING, new CallLightningSpell());
         REGISTRY.put(NETHER_SHIFT, new NetherShiftSpell());
         REGISTRY.put(ENDER_POCKET, new EnderPocketSpell());
+        REGISTRY.put(AQUAMORPH, new AquamorphSpell());
+        REGISTRY.put(RAISE_WALL, new RaiseWallSpell());
     }
 
     public static Spell get(ResourceLocation id) {

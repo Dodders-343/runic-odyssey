@@ -1,5 +1,6 @@
 package com.dodsleystudio.doddercraft;
 
+import com.dodsleystudio.doddercraft.entity.ModEntities;
 import com.dodsleystudio.doddercraft.item.ModItems;
 import com.dodsleystudio.doddercraft.spell.ModAttachments;
 import com.dodsleystudio.doddercraft.spell.ModEffects;
@@ -18,6 +19,7 @@ public class Doddercraft {
         ModAttachments.register(modEventBus);
         ModEffects.register(modEventBus);
         ModDataComponents.register(modEventBus);
+        ModEntities.register(modEventBus);
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(ModDefaultComponents::modify);
         ModSpells.bootstrap();
@@ -25,11 +27,14 @@ public class Doddercraft {
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            event.accept(ModItems.SPELLSTICK);
-            event.accept(ModItems.PLANTGROWTHSCROLL);
-            event.accept(ModItems.FIREBALLSCROLL);
-            event.accept(ModItems.NETHERSHIFTSCROLL);
-            event.accept(ModItems.ENDERPOCKETSCROLL);
+            event.accept(ModItems.WAND);
+            event.accept(ModItems.PLANT_GROWTH_RUNE);
+            event.accept(ModItems.CALL_LIGHTNING_RUNE);
+            event.accept(ModItems.FIREBALL_RUNE);
+            event.accept(ModItems.NETHER_SHIFT_RUNE);
+            event.accept(ModItems.ENDER_POCKET_RUNE);
+            event.accept(ModItems.AQUAMORPH_RUNE);
+            event.accept(ModItems.RAISE_WALL_RUNE);
         }
     }
 }

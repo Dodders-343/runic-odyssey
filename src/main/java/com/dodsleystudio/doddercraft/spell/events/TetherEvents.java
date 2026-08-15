@@ -1,7 +1,7 @@
 package com.dodsleystudio.doddercraft.spell.events;
 
 import com.dodsleystudio.doddercraft.spell.ModEffects;
-import com.dodsleystudio.doddercraft.spell.TeleportHelper;
+import com.dodsleystudio.doddercraft.spell.util.TeleportUtil;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -23,7 +23,7 @@ public class TetherEvents {
             return;
         }
 
-        TeleportHelper.returnHome(target, ModEffects.OVERWORLD_TETHER);
+        TeleportUtil.returnHome(target, ModEffects.OVERWORLD_TETHER);
     }
 
     @SubscribeEvent

@@ -1,5 +1,6 @@
-package com.dodsleystudio.doddercraft.spell;
+package com.dodsleystudio.doddercraft.spell.util;
 
+import com.dodsleystudio.doddercraft.spell.ModAttachments;
 import com.dodsleystudio.doddercraft.spell.data.ReturnLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -17,7 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Set;
 
-public class TeleportHelper {
+public class TeleportUtil {
 
     public static BlockPos findSafePos(ServerLevel targetLevel, int x, int z) {
         int startY = targetLevel.dimension() == Level.NETHER

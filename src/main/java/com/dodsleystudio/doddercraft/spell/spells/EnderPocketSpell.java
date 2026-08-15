@@ -11,6 +11,9 @@ import net.minecraft.world.inventory.ChestMenu;
 
 public class EnderPocketSpell implements Spell {
     private static final int COST = 5;
+    private static final int COOLDOWN = 10; // Half second cooldown
+    private static final int CASTING_TIME = 0;
+
 
     @Override
     public void cast(ServerLevel level, Player player, int power) {
@@ -25,13 +28,23 @@ public class EnderPocketSpell implements Spell {
     }
 
     @Override
-    public int getCost() {
+    public int getCost(int power) {
         return COST;
     }
 
     @Override
+    public int getCooldown(int power) {
+        return COOLDOWN;
+    }
+
+    @Override
+    public int getCastingTime(int power) {
+        return CASTING_TIME;
+    }
+
+    @Override
     public Component getDisplayName() {
-        return Component.literal("Ender Pocket");
+        return Component.literal("Ender Pocket").withStyle(getDomain().getColor());
     }
 
     @Override

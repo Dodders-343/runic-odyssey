@@ -31,6 +31,12 @@ public class ModDataComponents {
                     .networkSynchronized(ByteBufCodecs.VAR_INT)
                     .build());
 
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CASTING_TIME_OVERRIDE =
+            DATA_COMPONENTS.register("casting_time_override", () -> DataComponentType.<Integer>builder()
+                    .persistent(Codec.INT)
+                    .networkSynchronized(ByteBufCodecs.VAR_INT)
+                    .build());
+
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> POWER =
             DATA_COMPONENTS.register("power", () -> DataComponentType.<Integer>builder()
                     .persistent(Codec.INT)

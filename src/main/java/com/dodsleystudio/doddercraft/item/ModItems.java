@@ -10,32 +10,50 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Doddercraft.MODID);
 
-    public static final DeferredItem<WandItem> SPELLSTICK =
-            ITEMS.registerItem("spell_stick", WandItem::new,
+    public static final DeferredItem<WandItem> WAND =
+            ITEMS.registerItem("wand", WandItem::new,
                     new Item.Properties()
                             .stacksTo(1)
                             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
-    public static final DeferredItem<ScrollItem> PLANTGROWTHSCROLL =
-            ITEMS.registerItem("plant_growth_scroll", ScrollItem::new,
+    public static final DeferredItem<RuneItem> PLANT_GROWTH_RUNE =
+            ITEMS.registerItem("plant_growth_rune",RuneItem::new,
                     new Item.Properties()
                             .stacksTo(16)
                             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
-    public static final DeferredItem<ScrollItem> FIREBALLSCROLL =
-            ITEMS.registerItem("fireball_scroll", ScrollItem::new,
+    public static final DeferredItem<RuneItem> FIREBALL_RUNE =
+            ITEMS.registerItem("fireball_rune", RuneItem::new,
                     new Item.Properties()
                             .stacksTo(16)
                             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
-    public static final DeferredItem<ScrollItem> NETHERSHIFTSCROLL =
-            ITEMS.registerItem("nether_shift_scroll", ScrollItem::new,
+    public static final DeferredItem<RuneItem> CALL_LIGHTNING_RUNE =
+            ITEMS.registerItem("call_lightning_rune", RuneItem::new,
                     new Item.Properties()
                             .stacksTo(16)
                             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
-    public static final DeferredItem<ScrollItem> ENDERPOCKETSCROLL =
-            ITEMS.registerItem("ender_pocket_scroll", ScrollItem::new,
+    public static final DeferredItem<RuneItem> NETHER_SHIFT_RUNE =
+            ITEMS.registerItem("nether_shift_rune", RuneItem::new,
+                    new Item.Properties()
+                            .stacksTo(16)
+                            .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+
+    public static final DeferredItem<RuneItem> ENDER_POCKET_RUNE =
+            ITEMS.registerItem("ender_pocket_rune", RuneItem::new,
+                    new Item.Properties()
+                            .stacksTo(16)
+                            .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+
+    public static final DeferredItem<RuneItem> AQUAMORPH_RUNE =
+            ITEMS.registerItem("aquamorph_rune", RuneItem::new,
+                    new Item.Properties()
+                            .stacksTo(16)
+                            .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+
+    public static final DeferredItem<RuneItem> RAISE_WALL_RUNE =
+            ITEMS.registerItem("raise_wall_rune", RuneItem::new,
                     new Item.Properties()
                             .stacksTo(16)
                             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));

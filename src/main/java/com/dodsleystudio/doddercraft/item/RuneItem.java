@@ -6,15 +6,14 @@ import com.dodsleystudio.doddercraft.spell.Spell;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-public class ScrollItem extends Item {
+public class RuneItem extends AbstractSpellItem {
 
-    public ScrollItem(Properties properties) {
+    public RuneItem(Properties properties) {
         super(properties);
     }
 
