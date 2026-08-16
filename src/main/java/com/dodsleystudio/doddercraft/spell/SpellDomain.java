@@ -1,5 +1,6 @@
 package com.dodsleystudio.doddercraft.spell;
 
+import com.dodsleystudio.doddercraft.ModSounds;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
@@ -8,12 +9,12 @@ import net.minecraft.sounds.SoundEvents;
 public enum SpellDomain {
     SAGE("SAGE", ChatFormatting.GREEN, SoundEvents.EVOKER_CAST_SPELL),
     FLAME("FLAME", ChatFormatting.RED, SoundEvents.BLAZE_SHOOT),
-    FROST("FROST", ChatFormatting.WHITE, SoundEvents.PLAYER_HURT_FREEZE),
-    STORM("STORM", ChatFormatting.BLUE, SoundEvents.EVOKER_CAST_SPELL),
+    FROST("FROST", ChatFormatting.WHITE, ModSounds.CAST_FROST.get()),
+    STORM("STORM", ChatFormatting.BLUE, SoundEvents.BREEZE_DEATH),
     VOID("VOID", ChatFormatting.DARK_PURPLE, SoundEvents.EVOKER_CAST_SPELL),
     TIDE("TIDE", ChatFormatting.AQUA, SoundEvents.CONDUIT_ACTIVATE),
-    STONE("STONE", ChatFormatting.GRAY, SoundEvents.EVOKER_CAST_SPELL),
-    SOUL("SOUL", ChatFormatting.DARK_GREEN, SoundEvents.EVOKER_CAST_SPELL);
+    STONE("STONE", ChatFormatting.GRAY, ModSounds.CAST_STONE.get()),
+    SCULK("SCULK", ChatFormatting.DARK_AQUA, SoundEvents.SCULK_CATALYST_BLOOM);
 
     private final String label;
     private final ChatFormatting colour;

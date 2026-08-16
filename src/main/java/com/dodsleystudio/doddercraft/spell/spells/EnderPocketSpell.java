@@ -10,7 +10,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
 
 public class EnderPocketSpell implements Spell {
-    private static final int COST = 5;
+    private static final int COST = 0;
     private static final int COOLDOWN = 10; // Half second cooldown
     private static final int CASTING_TIME = 0;
 

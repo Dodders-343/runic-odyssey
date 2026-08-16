@@ -23,3 +23,17 @@ Additional Resources:
 ==========
 Community Documentation: https://docs.neoforged.net/  
 NeoForged Discord: https://discord.neoforged.net/
+
+DataGen:
+==========
+
+```
+./gradlew runData
+```
+
+Startup:
+==========
+
+```
+./gradlew runClient
+```

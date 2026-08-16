@@ -11,9 +11,10 @@ public class ExperienceCalcUtil {
         return (int) (4.5 * level * level - 162.5 * level + 2220);
     }
 
-    // The player's real current point total, computed from the fields
-    public static int getPlayerTotalXp(Player player) {
-        return getExperienceForLevel(player.experienceLevel)
-                + Math.round(player.getXpNeededForNextLevel() * player.experienceProgress);
+    public static int getExperienceBetweenLevels(int startLevel, int endLevel) {
+        int startExp = getExperienceForLevel(startLevel);
+        int endExp = getExperienceForLevel(endLevel);
+
+        return endExp - startExp;
     }
 }
