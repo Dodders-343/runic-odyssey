@@ -39,6 +39,7 @@ public abstract class AbstractSpellItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+
         Spell spell = resolveSpell(stack);
         if (spell == null) return InteractionResultHolder.pass(stack);
 
@@ -47,30 +48,51 @@ public abstract class AbstractSpellItem extends Item {
         }
 
         int power = SpellUtil.determinePower(stack);
+
+        SpellCastModeEnum mode = player.isShiftKeyDown() ? spell.getShiftCastMode() : spell.getPrimaryCastMode();
+        if (mode == null) { return InteractionResultHolder.fail(stack); }
+        SpellCastState.setMode(player, mode);
+
+        if (mode == SpellCastModeEnum.TARGET_ENTITY) {
+            double range = SpellUtil.determineTargetingRange(spell, power);
+            LivingEntity target = SpellUtil.findTargetEntity(player, range);
+
+            if (target == null) {
+                SpellCastState.clear(player);
+                return InteractionResultHolder.fail(stack);
+            }
+
+            SpellCastState.setTarget(player, target);
+        } else {
+            SpellCastState.clearTarget(player);
+        }
+
         int castingTime = SpellUtil.determineCastingTime(stack, spell, power);
         int cost = SpellUtil.determineCost(stack, spell, power);
 
-        if (castingTime <= 0) {
-            boolean cast = SpellCasting.tryCast(spell, (ServerLevel) level, player, cost, power);
-            if (cast) SpellUtil.postCastEffects(stack, player, hand, spell, power);
-            return cast ? InteractionResultHolder.success(stack) : InteractionResultHolder.fail(stack);
-        }
-
         if (!SpellCasting.canCast(spell, (ServerLevel) level, player, cost)) {
+            SpellCastState.clear(player);
             return InteractionResultHolder.fail(stack);
         }
 
-        SpellCastState.clearTarget(player); // this is a self-cast, no target
+        if (castingTime <= 0) {
+            boolean cast = castSpell(stack, spell, (ServerLevel) level, player, hand, cost, power);
+            SpellCastState.clear(player);
+            return cast ? InteractionResultHolder.success(stack) : InteractionResultHolder.fail(stack);
+        }
+
         player.startUsingItem(hand);
         return InteractionResultHolder.consume(stack);
     }
 
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
-        if (!player.isShiftKeyDown()) return InteractionResult.PASS;
-
         Spell spell = resolveSpell(stack);
         if (spell == null) return InteractionResult.PASS;
+
+        if (!player.isShiftKeyDown() || spell.getShiftCastMode() != SpellCastModeEnum.TARGET_ENTITY) {
+            return InteractionResult.PASS;
+        }
 
         Level level = player.level();
         if (level.isClientSide) {
@@ -81,25 +103,52 @@ public abstract class AbstractSpellItem extends Item {
         int castingTime = SpellUtil.determineCastingTime(stack, spell, power);
         int cost = SpellUtil.determineCost(stack, spell, power);
 
-        if (castingTime <= 0) {
-            boolean cast = SpellCasting.tryCastOnEntity(spell, (ServerLevel) level, player, target,  cost, power);
-            if (cast) SpellUtil.postCastEffects(stack, player, hand, spell, power);
-            return cast ? InteractionResult.SUCCESS : InteractionResult.FAIL;
-        }
-
-        if (!SpellCasting.canCast(spell, (ServerLevel) player.level(), player, cost)) {
+        if (!SpellCasting.canCast(spell, (ServerLevel) level, player, cost)) {
             return InteractionResult.FAIL;
         }
 
+        if (castingTime <= 0) {
+            boolean cast = SpellCasting.tryCastOnEntity(spell, (ServerLevel) level, player, target, cost, power);
+            if (cast) { SpellUtil.postCastEffects(stack, player, hand, spell, power); }
+            return cast ? InteractionResult.SUCCESS : InteractionResult.FAIL;
+        }
+
+        SpellCastState.setMode(player, SpellCastModeEnum.TARGET_ENTITY);
         SpellCastState.setTarget(player, target);
         player.startUsingItem(hand);
         return InteractionResult.CONSUME;
     }
 
     @Override
+    public void onUseTick(Level level, LivingEntity entity, ItemStack stack, int remainingUseDuration) {
+        if (level.isClientSide || !(entity instanceof ServerPlayer player)) {
+            return;
+        }
+
+        Spell spell = resolveSpell(stack);
+        if (spell == null) { return; }
+
+        int power = SpellUtil.determinePower(stack);
+
+        SpellCastModeEnum mode = SpellCastState.getMode(player);
+        LivingEntity target = SpellCastState.getTarget(player);
+
+        // Only targeted spells require a target.
+        if (mode == SpellCastModeEnum.TARGET_ENTITY) {
+            if (target == null || !target.isAlive()) {
+                player.stopUsingItem();
+                SpellCastState.clear(player);
+                return;
+            }
+        }
+
+        spell.onCastTick((ServerLevel) level, player, target, power, remainingUseDuration);
+    }
+
+    @Override
     public void releaseUsing(ItemStack stack, Level level, LivingEntity entity, int timeLeft) {
         if (entity instanceof Player player) {
-            SpellCastState.clearTarget(player); // released early = interrupted, nothing happens
+            SpellCastState.clear(player); // released early = interrupted, nothing happens
         }
     }
 
@@ -114,14 +163,9 @@ public abstract class AbstractSpellItem extends Item {
         int cost = SpellUtil.determineCost(stack, spell, power);
         InteractionHand hand = entity.getUsedItemHand();
 
-        LivingEntity target = SpellCastState.consumeTarget(player);
-        boolean cast = (target != null)
-                ? SpellCasting.tryCastOnEntity(spell, (ServerLevel) level, player, target, cost, power)
-                : SpellCasting.tryCast(spell, (ServerLevel) level, player, cost, power);
+        castSpell(stack, spell, (ServerLevel) level, player, hand, cost, power);
 
-        if (cast) {
-            SpellUtil.postCastEffects(stack, player, hand, spell, power);
-        }
+        SpellCastState.clear(player);
 
         return stack;
     }
@@ -129,5 +173,26 @@ public abstract class AbstractSpellItem extends Item {
     private Spell resolveSpell(ItemStack stack) {
         ResourceLocation spellId = stack.get(ModDataComponents.SPELL.get());
         return spellId != null ? ModSpells.get(spellId) : null;
+    }
+
+    private boolean castSpell(ItemStack stack, Spell spell, ServerLevel level, Player player,
+                           InteractionHand hand, int cost, int power) {
+        boolean cast;
+
+        if (SpellCastState.getMode(player) == SpellCastModeEnum.TARGET_ENTITY) {
+            LivingEntity target = SpellCastState.consumeTarget(player);
+
+            if (target == null || !target.isAlive()) {
+                return false;
+            }
+
+            cast = SpellCasting.tryCastOnEntity(spell, level, player, target, cost, power);
+        } else {
+            cast = SpellCasting.tryCast(spell, level, player, cost, power);
+        }
+
+        if (cast) { SpellUtil.postCastEffects(stack, player, hand, spell, power); }
+
+        return cast;
     }
 }

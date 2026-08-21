@@ -13,18 +13,32 @@ public interface Spell {
         cast(level, caster, power);
     }
 
+    default void onCastTick(ServerLevel level, Player caster, LivingEntity target, int power, int remainingUseDuration) {
+        // no-op by default - only spells that have a mid-cast effect override this
+    }
+
     default boolean canCastIn(ServerLevel level) {
         // no-op by default - only spells that support restrictions on casting based on dimension override this
         return true;
     }
 
-    Component getDisplayName();
+    default SpellCastModeEnum getPrimaryCastMode() {
+        return SpellCastModeEnum.SELF;
+    }
 
-    SpellDomain getDomain();
+    default SpellCastModeEnum getShiftCastMode() {
+        return null;
+    }
 
     int getCost(int power);
 
     int getCooldown(int power);
 
     int getCastingTime(int power);
+
+    default double getTargetingRange(int power) { return 0.0D; }
+
+    Component getDisplayName();
+
+    SpellDomain getDomain();
 }

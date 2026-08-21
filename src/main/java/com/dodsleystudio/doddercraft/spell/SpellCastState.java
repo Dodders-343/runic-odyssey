@@ -8,6 +8,11 @@ import java.util.UUID;
 
 public class SpellCastState {
     private static final Map<UUID, LivingEntity> TARGETS = new HashMap<>();
+    private static final Map<UUID, SpellCastModeEnum> MODES = new HashMap<>();
+
+    public static LivingEntity getTarget(Player player) {
+        return TARGETS.get(player.getUUID());
+    }
 
     public static void setTarget(Player player, LivingEntity target) {
         TARGETS.put(player.getUUID(), target);
@@ -19,5 +24,18 @@ public class SpellCastState {
 
     public static LivingEntity consumeTarget(Player player) {
         return TARGETS.remove(player.getUUID());
+    }
+
+    public static void setMode(Player player, SpellCastModeEnum mode) {
+        MODES.put(player.getUUID(), mode);
+    }
+
+    public static SpellCastModeEnum getMode(Player player) {
+        return MODES.get(player.getUUID());
+    }
+
+    public static void clear(Player player) {
+        TARGETS.remove(player.getUUID());
+        MODES.remove(player.getUUID());
     }
 }

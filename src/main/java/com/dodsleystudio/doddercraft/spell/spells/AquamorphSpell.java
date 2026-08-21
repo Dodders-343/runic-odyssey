@@ -10,7 +10,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
 public class AquamorphSpell implements Spell {
-    private static final int COST = 10;
+    private static final int COST = 1;
     private static final int COOLDOWN = 10;
     private static final int CASTING_TIME = 20;
     private static final int EFFECT_DURATION = 2400;

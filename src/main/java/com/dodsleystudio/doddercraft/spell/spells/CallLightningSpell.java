@@ -15,10 +15,10 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
 public class CallLightningSpell implements Spell {
-    private static final int COST = 10;
+    private static final int COST = 2;
     private static final int COOLDOWN = 40;
     private static final int CASTING_TIME = 20;
-    private static final int RANGE = 150;
+    private static final double RANGE = 150.0D;
     private static final int RADIUS = 4;
     private static final float BASE_POWER = 5.0F;
 
@@ -63,8 +63,7 @@ public class CallLightningSpell implements Spell {
 
     @Override
     public int getCost(int power) {
-        // Call Lightning is a powerful spell, its cost should be HIGH.
-        return COST * power * power;
+        return COST * power;
     }
 
     @Override
@@ -76,6 +75,11 @@ public class CallLightningSpell implements Spell {
     public int getCastingTime(int power) {
         int added = (CASTING_TIME / 4) * power;
         return CASTING_TIME + added;
+    }
+
+    @Override
+    public double getTargetingRange(int power) {
+        return RANGE;
     }
 
     @Override

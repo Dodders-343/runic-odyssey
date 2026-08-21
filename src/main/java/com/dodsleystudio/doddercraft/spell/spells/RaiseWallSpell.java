@@ -18,7 +18,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class RaiseWallSpell implements Spell {
-    private static final int COST = 5;
+    private static final int COST = 1;
     private static final int COOLDOWN = 10; // Half second cooldown
     private static final int CASTING_TIME = 0; // Instant
     private static final int HEIGHT = 3;
@@ -80,7 +80,7 @@ public class RaiseWallSpell implements Spell {
 
     @Override
     public int getCost(int power) {
-        return COST;
+        return COST * power;
     }
 
     @Override

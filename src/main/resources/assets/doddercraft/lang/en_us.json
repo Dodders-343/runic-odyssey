@@ -1,12 +1,22 @@
 {
+  "item.doddercraft.blank_sage_rune": "Blank Sage Rune",
+  "item.doddercraft.blank_flame_rune": "Blank Flame Rune",
+  "item.doddercraft.blank_frost_rune": "Blank Frost Rune",
+  "item.doddercraft.blank_storm_rune": "Blank Storm Rune",
+  "item.doddercraft.blank_void_rune": "Blank Void Rune",
+  "item.doddercraft.blank_tide_rune": "Blank Tide Rune",
+  "item.doddercraft.blank_stone_rune": "Blank Stone Rune",
+  "item.doddercraft.blank_sculk_rune": "Blank Sculk Rune",
   "item.doddercraft.wand": "Wand",
   "item.doddercraft.plant_growth_rune": "Plant Growth Rune",
   "item.doddercraft.fireball_rune": "Fireball Rune",
+  "item.doddercraft.flash_freeze_rune": "Flash Freeze Rune",
   "item.doddercraft.call_lightning_rune": "Call Lightning Rune",
   "item.doddercraft.nether_shift_rune": "Nether Shift Rune",
   "item.doddercraft.ender_pocket_rune": "Ender Pocket Rune",
   "item.doddercraft.aquamorph_rune": "Aquamorph Rune",
   "item.doddercraft.raise_wall_rune": "Raise Wall Rune",
+  "item.doddercraft.siphon_essence_rune": "Siphon Essence Rune",
 
 
   "effect.doddercraft.overworld_tether": "Overworld Tether",

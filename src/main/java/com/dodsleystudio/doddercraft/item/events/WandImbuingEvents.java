@@ -23,27 +23,27 @@ public class WandImbuingEvents {
         }
 
         if (!(right.getItem() instanceof RuneItem)) {
-            return; // only scrolls are valid imbuing reagents
+            return; // only runes are valid imbuing items
         }
 
-        ResourceLocation scrollSpellId = right.get(ModDataComponents.SPELL.get());
-        if (scrollSpellId == null) {
+        ResourceLocation runeSpellId = right.get(ModDataComponents.SPELL.get());
+        if (runeSpellId == null) {
             return;
         }
 
         ItemStack output = left.copy();
-        output.set(ModDataComponents.SPELL.get(), scrollSpellId);
+        output.set(ModDataComponents.SPELL.get(), runeSpellId);
 
-        Integer scrollPower = right.get(ModDataComponents.POWER.get());
-        if (scrollPower != null) {
-            output.set(ModDataComponents.POWER.get(), scrollPower);
+        Integer power = right.get(ModDataComponents.POWER.get());
+        if (power != null) {
+            output.set(ModDataComponents.POWER.get(), power);
         } else {
             output.remove(ModDataComponents.POWER.get());
-            scrollPower = 1;
+            power = 1;
         }
 
         event.setOutput(output);
         event.setMaterialCost(1);
-        event.setCost(2L*scrollPower);
+        event.setCost(2L*power);
     }
 }
