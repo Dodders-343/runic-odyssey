@@ -2,17 +2,23 @@ package com.dodsleystudio.doddercraft.spell.spells;
 
 import com.dodsleystudio.doddercraft.spell.Spell;
 import com.dodsleystudio.doddercraft.spell.SpellDomain;
+import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
+import com.dodsleystudio.doddercraft.spell.util.SpellUtil;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 
 public class CallLightningSpell implements Spell {
     private static final int COST = 2;
@@ -53,6 +59,21 @@ public class CallLightningSpell implements Spell {
                 level.addFreshEntity(lightning);
             }
         }
+    }
+
+    @Override
+    public void onCastTick(ServerLevel level, Player caster, LivingEntity target, int power, int remainingUseDuration) {
+        float progress = getCastingProgress(power, remainingUseDuration);
+
+        int particleCount = 1 + (int) (progress * 3.0F);
+
+        Vec3 handPosition = SpellUtil.getHandPosition(caster);
+        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, handPosition.x, handPosition.y, handPosition.z, particleCount,
+                0.15D, 0.25D, 0.15D, 0.01D
+        );
+
+        int elapsedTicks = getCastingTime(power) - remainingUseDuration;
+        SoundShapeUtil.risingOverTime(level, SoundEvents.LIGHTNING_BOLT_THUNDER, handPosition, elapsedTicks, progress);
     }
 
     @Override

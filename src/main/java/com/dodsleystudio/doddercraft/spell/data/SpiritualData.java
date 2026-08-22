@@ -15,7 +15,7 @@ public class SpiritualData {
     public static final int MAX_VALUE = 100;
 
     private int enlightenment; // TODO: IMPLEMENT ENLIGHTENMENT MECHANICS FOR SAGE DOMAIN
-    private int corruption;
+    private int corruption; // TODO: IMPLEMENT CORRUPTION MECHANICS FOR SCULK DOMAIN
 
     public SpiritualData() {
         this(0, 0);

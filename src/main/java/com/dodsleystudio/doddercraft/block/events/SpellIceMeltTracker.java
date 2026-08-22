@@ -1,6 +1,7 @@
-package com.dodsleystudio.doddercraft.entity.util;
+package com.dodsleystudio.doddercraft.block.events;
 
 import com.dodsleystudio.doddercraft.Doddercraft;
+import com.dodsleystudio.doddercraft.block.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -12,7 +13,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import java.util.*;
 
 @EventBusSubscriber(modid = Doddercraft.MODID)
-public class IceMeltScheduler {
+public class SpellIceMeltTracker {
     private static final int CHECK_INTERVAL = 20;   // re-evaluate once per second, not every tick
     private static final int MELT_THRESHOLD = 300;  // total "thaw points" needed before a block melts
 
@@ -42,7 +43,7 @@ public class IceMeltScheduler {
                 BlockPos pos = entry.getKey();
 
                 // mined, replaced, or already melted elsewhere, stop tracking
-                if (!level.getBlockState(pos).is(Blocks.ICE)) {
+                if (!level.getBlockState(pos).is(ModBlocks.SPELL_ICE)) {
                     toRemove.add(pos);
                     continue;
                 }
@@ -67,7 +68,7 @@ public class IceMeltScheduler {
     private static int countFrozenNeighbors(ServerLevel level, BlockPos pos) {
         int count = 0;
         for (Direction dir : Direction.values()) {
-            if (level.getBlockState(pos.relative(dir)).is(Blocks.ICE)) count++;
+            if (level.getBlockState(pos.relative(dir)).is(ModBlocks.SPELL_ICE)) count++;
         }
         return count;
     }

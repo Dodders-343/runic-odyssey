@@ -1,5 +1,6 @@
 package com.dodsleystudio.doddercraft;
 
+import com.dodsleystudio.doddercraft.block.ModBlocks;
 import com.dodsleystudio.doddercraft.entity.ModEntities;
 import com.dodsleystudio.doddercraft.item.ModItems;
 import com.dodsleystudio.doddercraft.spell.ModAttachments;
@@ -16,6 +17,7 @@ public class Doddercraft {
     public static final String MODID = "doddercraft";
 
     public Doddercraft(IEventBus modEventBus) {
+        ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
         ModAttachments.register(modEventBus);
         ModEffects.register(modEventBus);

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/ice",
+  "textures": {
+    "particle": "minecraft:block/ice",
+    "all": "minecraft:block/ice"
+  }
+}

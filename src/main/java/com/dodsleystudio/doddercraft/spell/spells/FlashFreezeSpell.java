@@ -1,12 +1,17 @@
 package com.dodsleystudio.doddercraft.spell.spells;
 
-import com.dodsleystudio.doddercraft.entity.util.IceMeltScheduler;
+import com.dodsleystudio.doddercraft.block.ModBlocks;
+import com.dodsleystudio.doddercraft.block.events.SpellIceMeltTracker;
+import com.dodsleystudio.doddercraft.spell.ModEffects;
 import com.dodsleystudio.doddercraft.spell.Spell;
 import com.dodsleystudio.doddercraft.spell.SpellDomain;
+import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
+import com.dodsleystudio.doddercraft.spell.util.SpellUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -20,55 +25,70 @@ import net.minecraft.world.phys.Vec3;
 public class FlashFreezeSpell implements Spell {
     private static final int COST = 1;
     private static final int COOLDOWN = 10; // Half second cooldown
-    private static final int CASTING_TIME = 0;
+    private static final int CASTING_TIME = 10;
 
 
     @Override
     public void cast(ServerLevel level, Player player, int power) {
-        Vec3 origin = player.position();
-        Vec3 look = player.getLookAngle(); // continuous direction, not snapped to Direction enum
-        // Flatten to horizontal plane so pitch doesn't affect the cone shape
-        Vec3 lookFlat = new Vec3(look.x, 0, look.z).normalize();
+        Vec3 origin = player.position().add(0, player.getBbHeight() * 0.5, 0);
+        Vec3 look = player.getLookAngle().normalize(); // full 3D direction, pitch included
 
-        double range = 6.0 + power * 0.5; // tune per power level
-        double coneHalfAngleDeg = 40.0;    // total cone width = 80 degrees
+        double range = 6.0 + power * 0.5;
+        double coneHalfAngleDeg = 40.0;
         double coneHalfAngleCos = Math.cos(Math.toRadians(coneHalfAngleDeg));
 
         BlockPos center = player.blockPosition();
         int r = (int) Math.ceil(range);
 
-        //
         for (BlockPos pos : BlockPos.betweenClosed(
-                center.offset(-r, -1, -r), center.offset(r, 1, r))) {
+                center.offset(-r, -r, -r), center.offset(r, r, r))) {
+
             double dx = pos.getX() + 0.5 - origin.x;
+            double dy = pos.getY() + 0.5 - origin.y;
             double dz = pos.getZ() + 0.5 - origin.z;
-            double distSq = dx * dx + dz * dz;
+            double distSq = dx * dx + dy * dy + dz * dz;
             if (distSq > range * range || distSq < 0.01) continue;
 
-            Vec3 toBlock = new Vec3(dx, 0, dz).normalize();
-            double dot = toBlock.dot(lookFlat); // cosine of angle between vectors
+            Vec3 toBlock = new Vec3(dx, dy, dz).normalize();
+            double dot = toBlock.dot(look); // cosine of angle between full 3D vectors
 
             if (dot >= coneHalfAngleCos) {
                 applyFrostEffect(level, pos.immutable());
-            }
 
-            level.sendParticles(ParticleTypes.SNOWFLAKE,
-                    pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 10, 0.5, 1.0, 0.5, 0.05);
+                level.sendParticles(ParticleTypes.SNOWFLAKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                        3, 0.5, 0.5, 0.5, 0.05);
+            }
         }
 
         // Hit entities in the same cone
-        AABB searchBox = new AABB(origin.subtract(range, 2, range), origin.add(range, 2, range));
-        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, searchBox,
-                e -> e != player)) {
-            Vec3 toEntity = target.position().subtract(origin);
-            Vec3 flat = new Vec3(toEntity.x, 0, toEntity.z);
-            if (flat.lengthSqr() < 0.01 || flat.lengthSqr() > range * range) continue;
-            double dot = flat.normalize().dot(lookFlat);
+        AABB searchBox = new AABB(origin.subtract(range, range, range), origin.add(range, range, range));
+        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, searchBox, e -> e != player)) {
+            Vec3 toEntity = target.position().add(0, target.getBbHeight() * 0.5, 0).subtract(origin);
+            double distSq = toEntity.lengthSqr();
+            if (distSq < 0.01 || distSq > range * range) continue;
+
+            double dot = toEntity.normalize().dot(look);
             if (dot >= coneHalfAngleCos) {
                 applyFrostEffectToEntity(level, target, power);
             }
         }
     }
+
+    @Override
+    public void onCastTick(ServerLevel level, Player caster, LivingEntity target, int power, int remainingUseDuration) {
+        float progress = getCastingProgress(power, remainingUseDuration);
+
+        int particleCount = 1 + (int) (progress * 3.0F);
+
+        Vec3 handPosition = SpellUtil.getHandPosition(caster);
+        level.sendParticles(ParticleTypes.SNOWFLAKE, handPosition.x, handPosition.y, handPosition.z, particleCount,
+                0.15D, 0.25D, 0.15D, 0.01D
+        );
+
+        int elapsedTicks = getCastingTime(power) - remainingUseDuration;
+        SoundShapeUtil.risingOverTime(level, SoundEvents.BREEZE_CHARGE, handPosition, elapsedTicks, progress);
+    }
+
     @Override
     public int getCost(int power) {
         return COST * power;
@@ -100,27 +120,29 @@ public class FlashFreezeSpell implements Spell {
             return;
         }
 
-        level.setBlockAndUpdate(pos, Blocks.ICE.defaultBlockState());
-
-        boolean naturalIceBiome = level.getBiome(pos).value().shouldFreeze(level, pos, false);
-        if (!naturalIceBiome) {
-            IceMeltScheduler.trackIce(level, pos);
-        }
+        level.setBlockAndUpdate(pos, ModBlocks.SPELL_ICE.get().defaultBlockState());
+        SpellIceMeltTracker.trackIce(level, pos);
     }
 
     private void applyFrostEffectToEntity(ServerLevel level, LivingEntity target, int power) {
         if (!target.canFreeze()) return;
 
-        target.hurt(level.damageSources().freeze(), 1.0F);
-
-        // Power scales freeze buildup: higher power pushes the entity further toward "fully frozen"
-        int ticksToAdd = 20 + (power * 15); // power 1 -> 35 ticks, power 8 -> 140 ticks (max freeze threshold for most entities)
-        int newTicks = Math.min(target.getTicksFrozen() + ticksToAdd, target.getTicksRequiredToFreeze());
-        target.setTicksFrozen(newTicks);
+        float damage = 1.0F;
+        if (target.isInWaterOrRain()) {
+            target.addEffect(new MobEffectInstance(ModEffects.FROZEN, 100, 0, false, true, true));
+            damage += 0.5F;
+        }
 
         // Slowness scales gently with power too, capped so it doesn't spiral
         int slowDuration = 40 + (power * 10);
         int slowAmplifier = Math.min(1 + power / 3, 4);
         target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slowDuration, slowAmplifier));
+
+        target.hurt(level.damageSources().freeze(), damage);
+
+        // Power scales freeze buildup: higher power pushes the entity further toward "fully frozen"
+        int ticksToAdd = 20 + (power * 15); // power 1 -> 35 ticks, power 8 -> 140 ticks (max freeze threshold for most entities)
+        int newTicks = Math.min(target.getTicksFrozen() + ticksToAdd, target.getTicksRequiredToFreeze());
+        target.setTicksFrozen(newTicks);
     }
 }
