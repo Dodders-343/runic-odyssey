@@ -2,16 +2,13 @@ package com.dodsleystudio.doddercraft.spell.spells;
 
 import com.dodsleystudio.doddercraft.spell.Spell;
 import com.dodsleystudio.doddercraft.spell.SpellDomain;
+import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import com.dodsleystudio.doddercraft.spell.util.SpellUtil;
-import net.minecraft.client.particle.Particle;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.LargeFireball;
@@ -41,9 +38,7 @@ public class FireballSpell implements Spell {
 
     @Override
     public void onCastTick(ServerLevel level, Player caster, LivingEntity target, int power, int remainingUseDuration) {
-        int castingTime = getCastingTime(power);
-        float progress = 1.0F - ((float) remainingUseDuration / castingTime);
-        progress = Mth.clamp(progress, 0.0F, 1.0F);
+        float progress = getCastingProgress(power, remainingUseDuration);
 
         ParticleOptions particleType = progress >= 0.75F ? ParticleTypes.FLAME : ParticleTypes.SMALL_FLAME;
         int particleCount = 1 + (int) (progress * 3.0F);
@@ -53,14 +48,8 @@ public class FireballSpell implements Spell {
                 0.15D, 0.25D, 0.15D, 0.01D
         );
 
-        int elapsedTicks = castingTime - remainingUseDuration;
-        if (elapsedTicks % 5 == 0) {
-            float volume = 0.4F + (progress * 0.6F);
-            float pitch = 0.8F + (progress * 0.4F);
-
-            level.playSound(null, handPosition.x, handPosition.y, handPosition.z,
-                    SoundEvents.BLAZE_BURN, SoundSource.PLAYERS, volume, pitch);
-        }
+        int elapsedTicks = getCastingTime(power) - remainingUseDuration;
+        SoundShapeUtil.risingOverTime(level, SoundEvents.BLAZE_BURN, handPosition, elapsedTicks, progress);
     }
 
     @Override

@@ -15,7 +15,7 @@ public class SpellCasting {
 
         float pitch = randomPitch(level);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                spell.getDomain().getCastSound(), SoundSource.PLAYERS, 1.0F, pitch);
+                spell.getDomain().getCastSound(), SoundSource.PLAYERS, 0.75F, pitch);
 
         player.giveExperienceLevels(-cost);
         spell.cast(level, player, power);
@@ -30,7 +30,7 @@ public class SpellCasting {
 
         float pitch = randomPitch(level);
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
-                spell.getDomain().getCastSound(), SoundSource.PLAYERS, 1.0F, pitch);
+                spell.getDomain().getCastSound(), SoundSource.PLAYERS, 0.75F, pitch);
 
         player.giveExperienceLevels(-cost);
         spell.castOnEntity(level, player, target, power);

@@ -2,12 +2,18 @@ package com.dodsleystudio.doddercraft.spell.spells;
 
 import com.dodsleystudio.doddercraft.spell.ModEffects;
 import com.dodsleystudio.doddercraft.spell.Spell;
+import com.dodsleystudio.doddercraft.spell.SpellCastModeEnum;
 import com.dodsleystudio.doddercraft.spell.SpellDomain;
+import com.dodsleystudio.doddercraft.util.ParticleShapeUtil;
+import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.Vec3;
 
 public class AquamorphSpell implements Spell {
     private static final int COST = 1;
@@ -26,11 +32,21 @@ public class AquamorphSpell implements Spell {
         applyEffects(target, power);
     }
 
-    private void applyEffects(LivingEntity target, int power) {
-        int durationCalc = EFFECT_DURATION * power;
-        int amplifier = Math.min((power-1)/3, MAX_AMPLIFIER);
+    @Override
+    public void onCastTick(ServerLevel level, Player caster, LivingEntity target, int power, int remainingUseDuration) {
+        LivingEntity affected = target != null ? target : caster;
 
-        target.addEffect(new MobEffectInstance(ModEffects.AQUAMORPHED, durationCalc, amplifier));
+        float progress = getCastingProgress(power, remainingUseDuration);
+        Vec3 center = affected.position();
+        int elapsedTicks = getCastingTime(power) - remainingUseDuration;
+
+        SoundShapeUtil.risingOverTime(level, SoundEvents.BUBBLE_COLUMN_WHIRLPOOL_INSIDE, center, elapsedTicks, progress, 10);
+        ParticleShapeUtil.helixRising(level, center, 0.75, 2.0, 3, 20, 1.5, ParticleTypes.DOLPHIN, level.getGameTime() * 0.1D, progress);
+    }
+
+    @Override
+    public SpellCastModeEnum getShiftCastMode() {
+        return SpellCastModeEnum.TARGET_ENTITY;
     }
 
     @Override
@@ -56,5 +72,12 @@ public class AquamorphSpell implements Spell {
     @Override
     public SpellDomain getDomain() {
         return SpellDomain.TIDE;
+    }
+
+    private void applyEffects(LivingEntity target, int power) {
+        int durationCalc = EFFECT_DURATION * power;
+        int amplifier = Math.min((power-1)/3, MAX_AMPLIFIER);
+
+        target.addEffect(new MobEffectInstance(ModEffects.AQUAMORPHED, durationCalc, amplifier));
     }
 }

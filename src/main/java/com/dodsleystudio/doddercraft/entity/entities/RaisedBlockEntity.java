@@ -2,6 +2,7 @@ package com.dodsleystudio.doddercraft.entity.entities;
 
 import com.dodsleystudio.doddercraft.entity.ModEntities;
 import com.dodsleystudio.doddercraft.entity.util.BlockLocker;
+import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -9,6 +10,8 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.Level;
@@ -95,6 +98,9 @@ public class RaisedBlockEntity extends Entity {
                 pushEntitiesAbove(newY);
                 setPos(getX(), newY, getZ());
 
+                SoundShapeUtil.risingOverTime((ServerLevel) level(), SoundEvents.GRINDSTONE_USE,
+                        position(), ticksInState, (float) progress);
+
                 if (progress >= 1.0) {
                     depositBlock();
                     state = State.HELD;
@@ -111,6 +117,9 @@ public class RaisedBlockEntity extends Entity {
             case FALLING -> {
                 double progress = Math.min(1.0, (double) ticksInState / FALL_TICKS);
                 setPos(getX(), targetY + (baseY - targetY) * progress, getZ());
+
+                SoundShapeUtil.loweringOverTime((ServerLevel) level(), SoundEvents.GRINDSTONE_USE,
+                        position(), ticksInState, (float) progress);
 
                 if (progress >= 1.0) {
                     level().setBlockAndUpdate(originalPos, getRenderState());

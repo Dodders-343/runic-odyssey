@@ -1,4 +1,6 @@
 {
+  "block.doddercraft.spell_ice": "Spell Ice",
+
   "item.doddercraft.blank_sage_rune": "Blank Sage Rune",
   "item.doddercraft.blank_flame_rune": "Blank Flame Rune",
   "item.doddercraft.blank_frost_rune": "Blank Frost Rune",
@@ -21,5 +23,6 @@
 
   "effect.doddercraft.overworld_tether": "Overworld Tether",
   "effect.doddercraft.aquamorphed": "Aquamorphed",
-  "effect.doddercraft.landsickness": "Landsickness"
+  "effect.doddercraft.landsickness": "Landsickness",
+  "effect.doddercraft.frozen": "Frozen"
 }

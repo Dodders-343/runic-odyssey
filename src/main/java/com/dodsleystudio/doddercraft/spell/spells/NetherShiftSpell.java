@@ -2,6 +2,8 @@ package com.dodsleystudio.doddercraft.spell.spells;
 
 import com.dodsleystudio.doddercraft.network.PortalWobblePacket;
 import com.dodsleystudio.doddercraft.spell.*;
+import com.dodsleystudio.doddercraft.util.ParticleShapeUtil;
+import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import com.dodsleystudio.doddercraft.spell.util.TeleportUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -10,19 +12,19 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 public class NetherShiftSpell implements Spell {
     private static final int COST = 2;
     private static final int COOLDOWN = 200;
     private static final int CASTING_TIME = 60;
+    private static final double RANGE = 5;
     private static final int BASE_TETHER_DURATION = 1200;
 
     @Override
@@ -36,51 +38,34 @@ public class NetherShiftSpell implements Spell {
     }
 
     @Override
-    public boolean canCastIn(ServerLevel level) {
-        return level.dimension() != Level.END;
-    }
-
-    @Override
     public void onCastTick(ServerLevel level, Player caster, LivingEntity target, int power, int remainingUseDuration) {
-        // If this is a targeted cast, affect the target.
-        // Otherwise, affect the caster.
         LivingEntity affected = target != null ? target : caster;
 
-        if (!affected.isAlive()) {
-            return;
-        }
+        if (!affected.isAlive()) { return; }
 
-        int castingTime = getCastingTime(power);
+        float progress = getCastingProgress(power, remainingUseDuration);
 
-        // 0.0 -> 1.0 as the spell approaches completion.
-        float progress = 1.0F - ((float) remainingUseDuration / castingTime);
-        progress = Mth.clamp(progress, 0.0F, 1.0F);
+        Vec3 center = affected.position();
+        double centerY = center.y + affected.getBbHeight() * 0.5D;
 
-        double centerY = affected.getY() + affected.getBbHeight() * 0.5D;
+        int elapsedTicks = getCastingTime(power) - remainingUseDuration;
+        SoundShapeUtil.risingOverTime(level, SoundEvents.PORTAL_AMBIENT, center, elapsedTicks, progress, 10);
 
         // === Growing portal particles ===
         int particleCount = 5 + (int) (progress * 30);
         level.sendParticles(ParticleTypes.PORTAL, affected.getX(), centerY, affected.getZ(), particleCount,
-                0.3D, affected.getBbHeight() * 0.5D, 0.3D, 0.05D);
+                0.3D, 0.3D, 0.3D, 0.05D);
 
+        // === Growing portal helix ===
+        double rotationOffset = level.getGameTime() * 0.25D;
+        ParticleShapeUtil.helixRising(level, center, 0.75, 2.0, 3, 20,
+                1.5, ParticleTypes.REVERSE_PORTAL, rotationOffset, progress);
 
-        // === Growing portal ring ===
-        double radius = 0.3D + (progress * 1.0D);
-
-        for (int i = 0; i < 8; i++) {
-            double angle = (level.getGameTime() * 0.25D) + ((Math.PI * 2.0D / 8.0D) * i);
-            double x = affected.getX() + Math.cos(angle) * radius;
-            double z = affected.getZ() + Math.sin(angle) * radius;
-
-            level.sendParticles(ParticleTypes.REVERSE_PORTAL, x, centerY, z, 1,
-                    0, 0, 0, 0);
-        }
 
         // === Screen wobble ===
         if (affected instanceof ServerPlayer affectedPlayer) {
             float intensity = progress * progress;
             PacketDistributor.sendToPlayer(affectedPlayer, new PortalWobblePacket(intensity));
-
             affected.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 10, 0, true, false, false));
         }
 
@@ -90,20 +75,15 @@ public class NetherShiftSpell implements Spell {
             float finalProgress = (progress - 0.8F) / 0.2F;
 
             int burstParticles = 10 + (int) (finalProgress * 30);
-
             level.sendParticles(ParticleTypes.PORTAL, affected.getX(), centerY, affected.getZ(), burstParticles,
                     0.5D, affected.getBbHeight() * 0.5D, 0.5D, 0.2D
             );
-
-            int elapsedTicks = castingTime - remainingUseDuration;
-            if (elapsedTicks % 5 == 0) {
-                float pitch = 1.0F + (finalProgress * 0.6F);
-                float volume = 0.7F + (finalProgress * 0.3F);
-
-                level.playSound(null, affected.getX(), affected.getY(), affected.getZ(),
-                        SoundEvents.PORTAL_TRIGGER, SoundSource.PLAYERS, volume, pitch);
-            }
         }
+    }
+
+    @Override
+    public boolean canCastIn(ServerLevel level) {
+        return level.dimension() != Level.END;
     }
 
     @Override
@@ -124,6 +104,11 @@ public class NetherShiftSpell implements Spell {
     @Override
     public int getCastingTime(int power) {
         return CASTING_TIME;
+    }
+
+    @Override
+    public double getTargetingRange(int power) {
+        return RANGE;
     }
 
     @Override

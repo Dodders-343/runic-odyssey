@@ -11,10 +11,10 @@ public enum SpellDomain {
     FLAME("FLAME", ChatFormatting.RED, SoundEvents.BLAZE_SHOOT),
     FROST("FROST", ChatFormatting.WHITE, ModSounds.CAST_FROST.get()),
     STORM("STORM", ChatFormatting.BLUE, SoundEvents.BREEZE_DEATH),
-    VOID("VOID", ChatFormatting.DARK_PURPLE, SoundEvents.EVOKER_CAST_SPELL),
+    VOID("VOID", ChatFormatting.DARK_PURPLE, SoundEvents.ENDERMAN_TELEPORT),
     TIDE("TIDE", ChatFormatting.AQUA, SoundEvents.CONDUIT_ACTIVATE),
     STONE("STONE", ChatFormatting.GRAY, ModSounds.CAST_STONE.get()),
-    SCULK("SCULK", ChatFormatting.DARK_AQUA, SoundEvents.SCULK_CATALYST_BLOOM);
+    SCULK("SCULK", ChatFormatting.DARK_AQUA, SoundEvents.SCULK_SHRIEKER_SHRIEK);
 
     private final String label;
     private final ChatFormatting colour;

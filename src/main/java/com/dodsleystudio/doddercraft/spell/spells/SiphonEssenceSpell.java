@@ -6,8 +6,9 @@ import com.dodsleystudio.doddercraft.spell.SpellCastModeEnum;
 import com.dodsleystudio.doddercraft.spell.SpellDomain;
 import com.dodsleystudio.doddercraft.spell.data.EssenceData;
 import com.dodsleystudio.doddercraft.spell.util.ExperienceCalcUtil;
+import com.dodsleystudio.doddercraft.util.ParticleShapeUtil;
+import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import com.dodsleystudio.doddercraft.spell.util.SpellUtil;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -16,7 +17,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
-import org.joml.Vector3f;
 
 public class SiphonEssenceSpell implements Spell {
     private static final int COST = 0;
@@ -66,7 +66,25 @@ public class SiphonEssenceSpell implements Spell {
     @Override
     public void onCastTick(ServerLevel level, Player caster, LivingEntity target, int power, int remainingUseDuration) {
         if (target == null || !target.isAlive()) { return; }
-        spawnEssenceStream(level, caster, target);
+
+        float progress = getCastingProgress(power, remainingUseDuration);
+        int elapsedTicks = getCastingTime(power) - remainingUseDuration;
+
+        SoundShapeUtil.risingOverTime(level, SoundEvents.WITHER_AMBIENT, caster.position(), elapsedTicks, progress, 5);
+
+        // Soul tether starts at chest height, End at caster's hand position
+        Vec3 start = target.position().add(0.0D, target.getBbHeight() * 0.65, 0.0D);
+        Vec3 end = SpellUtil.getHandPosition(caster);
+        ParticleShapeUtil.spawnParticleStream(level, start, end, ParticleTypes.SOUL_FIRE_FLAME, ParticleTypes.SCULK_SOUL);
+
+        // Essence leaking from the target
+        level.sendParticles(ParticleTypes.SCULK_SOUL, start.x, start.y, start.z, 4,
+                0.25D, 0.4D, 0.25D, 0.01D);
+
+        // Essence being absorbed by the caster
+        level.sendParticles(ParticleTypes.SCULK_SOUL, end.x, end.y, end.z, 1,
+                0.15D, 0.25D, 0.15D, 0.01D
+        );
     }
 
     @Override
@@ -127,61 +145,5 @@ public class SiphonEssenceSpell implements Spell {
             player.level().playSound(null, player.blockPosition(),
                     SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.7F, 0.45F + (player.getRandom().nextFloat() * 0.1F));
         }
-    }
-
-    private void spawnEssenceStream(ServerLevel level, Player caster, LivingEntity target) {
-        if (target == null) {
-            return;
-        }
-
-        // Soul tether starts at chest height.
-        Vec3 start = target.position().add(0.0D, target.getBbHeight() * 0.65, 0.0D);
-
-        // End at caster's hand position
-        Vec3 end = SpellUtil.getHandPosition(caster);
-
-        Vec3 direction = end.subtract(start);
-        double distance = direction.length();
-
-        if (distance <= 0.1D) {
-            return;
-        }
-
-        direction = direction.normalize();
-
-        // Main stream
-        for (double d = 0; d < distance; d += 0.3D) {
-            Vec3 position = start.add(direction.scale(d));
-
-            // Slight random movement
-            position = position.add(
-                    (level.random.nextDouble() - 0.5D) * 0.12D,
-                    (level.random.nextDouble() - 0.5D) * 0.12D,
-                    (level.random.nextDouble() - 0.5D) * 0.12D
-            );
-
-            level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, position.x, position.y, position.z, 1,
-                    0, 0, 0, 0);
-        }
-
-        level.playSound(null, target.getX(), target.getY(), target.getZ(),
-                SoundEvents.WITHER_AMBIENT, SoundSource.PLAYERS, 0.25F, 0.7F + (caster.getRandom().nextFloat() * 0.1F));
-
-        // Essence leaking from the target
-        level.sendParticles(ParticleTypes.SCULK_SOUL, start.x, start.y, start.z, 4,
-                0.25D, 0.4D, 0.25D, 0.01D);
-
-        // Essence travelling down the tether
-        if (level.random.nextFloat() < 0.35F) {
-            Vec3 soulPos = start.add(direction.scale(distance * level.random.nextDouble()));
-
-            level.sendParticles(ParticleTypes.SCULK_SOUL, soulPos.x, soulPos.y, soulPos.z, 1,
-                    0.02D, 0.02D, 0.02D, 0.0D);
-        }
-
-        // Essence being absorbed by the caster
-        level.sendParticles(ParticleTypes.SCULK_SOUL, end.x, end.y, end.z, 1,
-                0.15D, 0.25D, 0.15D, 0.01D
-        );
     }
 }

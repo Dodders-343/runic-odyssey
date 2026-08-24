@@ -2,6 +2,7 @@ package com.dodsleystudio.doddercraft.spell;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
@@ -27,7 +28,7 @@ public interface Spell {
     }
 
     default SpellCastModeEnum getShiftCastMode() {
-        return null;
+        return getPrimaryCastMode();
     }
 
     int getCost(int power);
@@ -37,6 +38,12 @@ public interface Spell {
     int getCastingTime(int power);
 
     default double getTargetingRange(int power) { return 0.0D; }
+
+    default float getCastingProgress(int power, int remainingUseDuration) {
+        int castingTime = getCastingTime(power);
+        float progress = 1.0F - ((float) remainingUseDuration / castingTime);
+        return Mth.clamp(progress, 0.0F, 1.0F);
+    }
 
     Component getDisplayName();
 
