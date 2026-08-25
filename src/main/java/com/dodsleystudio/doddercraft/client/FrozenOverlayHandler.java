@@ -1,5 +1,6 @@
 package com.dodsleystudio.doddercraft.client;
 
+import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.spell.ModEffects;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -14,7 +15,7 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
 public class FrozenOverlayHandler {
 
     private static final ResourceLocation FROZEN_OVERLAY =
-            ResourceLocation.fromNamespaceAndPath("doddercraft", "textures/misc/frozen_overlay.png");
+            ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/misc/frozen_overlay.png");
 
     @SubscribeEvent
     public static void onRenderGuiOverlay(RenderGuiEvent.Post event) {

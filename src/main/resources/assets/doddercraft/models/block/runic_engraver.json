@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "doddercraft:block/runic_engraver_top",
+    "bottom": "doddercraft:block/runic_engraver_bottom",
+    "side": "doddercraft:block/runic_engraver_side"
+  }
+}

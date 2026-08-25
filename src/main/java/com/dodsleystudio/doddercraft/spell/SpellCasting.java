@@ -1,5 +1,6 @@
 package com.dodsleystudio.doddercraft.spell;
 
+import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundSource;
@@ -13,7 +14,7 @@ public class SpellCasting {
             return false;
         }
 
-        float pitch = randomPitch(level);
+        float pitch = SoundShapeUtil.randomPitch(level);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
                 spell.getDomain().getCastSound(), SoundSource.PLAYERS, 0.75F, pitch);
 
@@ -28,7 +29,7 @@ public class SpellCasting {
             return false;
         }
 
-        float pitch = randomPitch(level);
+        float pitch = SoundShapeUtil.randomPitch(level);
         level.playSound(null, target.getX(), target.getY(), target.getZ(),
                 spell.getDomain().getCastSound(), SoundSource.PLAYERS, 0.75F, pitch);
 
@@ -50,10 +51,5 @@ public class SpellCasting {
         }
 
         return true;
-    }
-
-    private static float randomPitch(ServerLevel level) {
-        RandomSource random = level.getRandom();
-        return 0.7F + random.nextFloat() * 0.25F;
     }
 }

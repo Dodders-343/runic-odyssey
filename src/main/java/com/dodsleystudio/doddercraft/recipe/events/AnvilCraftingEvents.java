@@ -1,4 +1,4 @@
-package com.dodsleystudio.doddercraft.item.events;
+package com.dodsleystudio.doddercraft.recipe.events;
 
 import com.dodsleystudio.doddercraft.ModDataComponents;
 import com.dodsleystudio.doddercraft.item.RuneItem;
@@ -10,7 +10,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.AnvilUpdateEvent;
 
 @EventBusSubscriber(modid = "doddercraft")
-public class WandImbuingEvents {
+public class AnvilCraftingEvents {
     private static final int MAX_POWER = 8;
 
     @SubscribeEvent

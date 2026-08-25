@@ -1,6 +1,8 @@
 {
+  "block.doddercraft.runic_engraver": "Runic Engraver",
   "block.doddercraft.spell_ice": "Spell Ice",
 
+  "item.doddercraft.runic_engraver": "Runic Engraver",
   "item.doddercraft.blank_sage_rune": "Blank Sage Rune",
   "item.doddercraft.blank_flame_rune": "Blank Flame Rune",
   "item.doddercraft.blank_frost_rune": "Blank Frost Rune",
@@ -20,9 +22,10 @@
   "item.doddercraft.raise_wall_rune": "Raise Wall Rune",
   "item.doddercraft.siphon_essence_rune": "Siphon Essence Rune",
 
-
   "effect.doddercraft.overworld_tether": "Overworld Tether",
   "effect.doddercraft.aquamorphed": "Aquamorphed",
   "effect.doddercraft.landsickness": "Landsickness",
-  "effect.doddercraft.frozen": "Frozen"
+  "effect.doddercraft.frozen": "Frozen",
+
+  "container.doddercraft.runic_engraver": "Engrave Runestones"
 }

@@ -3,9 +3,15 @@ package com.dodsleystudio.doddercraft.util;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 
 public class SoundShapeUtil {
+
+    public static float randomPitch(ServerLevel level) {
+        RandomSource random = level.getRandom();
+        return 0.7F + random.nextFloat() * 0.25F;
+    }
 
     /**
      * Plays a sound that grows louder and rises in pitch as {@code progress} increases,

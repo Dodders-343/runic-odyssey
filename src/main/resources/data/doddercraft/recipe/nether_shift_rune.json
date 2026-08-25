@@ -1,0 +1,10 @@
+{
+  "type": "doddercraft:runic_engraving",
+  "domain": "VOID",
+  "catalyst": "minecraft:crying_obsidian",
+  "result": "doddercraft:nether_shift_rune",
+  "base_cost": 1,
+  "max_power": 8,
+  "power_scaling": 1.25,
+  "catalyst_per_power": 2
+}

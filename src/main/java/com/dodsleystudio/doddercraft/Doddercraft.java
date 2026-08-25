@@ -3,6 +3,8 @@ package com.dodsleystudio.doddercraft;
 import com.dodsleystudio.doddercraft.block.ModBlocks;
 import com.dodsleystudio.doddercraft.entity.ModEntities;
 import com.dodsleystudio.doddercraft.item.ModItems;
+import com.dodsleystudio.doddercraft.menu.ModMenus;
+import com.dodsleystudio.doddercraft.recipe.ModRecipeTypes;
 import com.dodsleystudio.doddercraft.spell.ModAttachments;
 import com.dodsleystudio.doddercraft.spell.ModEffects;
 import com.dodsleystudio.doddercraft.spell.ModSpells;
@@ -23,6 +25,8 @@ public class Doddercraft {
         ModEffects.register(modEventBus);
         ModDataComponents.register(modEventBus);
         ModEntities.register(modEventBus);
+        ModMenus.register(modEventBus);
+        ModRecipeTypes.register(modEventBus);
 
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(ModDefaultComponents::modify);
@@ -34,6 +38,10 @@ public class Doddercraft {
     }
 
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(ModItems.RUNIC_ENGRAVER);
+        }
+
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
             event.accept(ModItems.BLANK_SAGE_RUNE);
             event.accept(ModItems.BLANK_FLAME_RUNE);
