@@ -1,0 +1,284 @@
+package com.dodsleystudio.doddercraft.menu;
+
+import com.dodsleystudio.doddercraft.ModDataComponents;
+import com.dodsleystudio.doddercraft.block.ModBlocks;
+import com.dodsleystudio.doddercraft.item.BlankRuneItem;
+import com.dodsleystudio.doddercraft.menu.data.RunicEngravingPlan;
+import com.dodsleystudio.doddercraft.recipe.data.RunicEngravingRecipe;
+import com.dodsleystudio.doddercraft.recipe.RunicRecipeCache;
+import com.dodsleystudio.doddercraft.spell.SpellDomain;
+import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.Container;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+
+public class RunicEngraverMenu extends AbstractContainerMenu {
+    private final ContainerLevelAccess access;
+    private final Player player;
+    private final SimpleContainer inputs = new SimpleContainer(2); // 0 = rune, 1 = catalyst
+    private final ResultContainer output = new ResultContainer();
+    private final DataSlot desiredPowerSlot = DataSlot.standalone();
+    private final DataSlot xpCostSlot = DataSlot.standalone();
+
+    private RunicEngravingRecipe matchedRecipe;
+    private int desiredPower = 1;
+    private RunicEngravingPlan currentPlan = RunicEngravingPlan.empty();
+
+    public RunicEngraverMenu(int id, Inventory inventory, FriendlyByteBuf buf) {
+        this(id, inventory, ContainerLevelAccess.NULL);
+    }
+
+    public RunicEngraverMenu(int id, Inventory playerInv, ContainerLevelAccess access) {
+        super(ModMenus.RUNIC_ENGRAVER.get(), id);
+        this.access = access;
+        this.player = playerInv.player;
+
+        this.addDataSlot(desiredPowerSlot);
+        desiredPowerSlot.set(desiredPower);
+
+        this.addDataSlot(xpCostSlot);
+        xpCostSlot.set(0);
+
+        inputs.addListener(this::slotsChanged);
+
+        // Rune Slot
+        this.addSlot(new Slot(inputs, 0, 35, 40) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return stack.getItem() instanceof BlankRuneItem;
+            }
+        });
+
+        // Catalyst Slot
+        this.addSlot(new Slot(inputs, 1, 71, 40) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return true;
+            }
+        });
+
+        // Result Slot
+        this.addSlot(new Slot(output, 2, 125, 40) {
+            @Override
+            public boolean mayPlace(ItemStack stack) { return false; }
+
+            @Override
+            public boolean mayPickup(Player player) {
+                return RunicEngraverMenu.this.canAfford(player);
+            }
+
+            @Override
+            public void onTake(Player p, ItemStack stack) {
+                RunicEngraverMenu.this.onCraftTaken(p);
+                super.onTake(p, stack);
+            }
+        });
+
+        // Inventory
+        for (int row = 0; row < 3; ++row) {
+            for (int col = 0; col < 9; ++col) {
+                this.addSlot(new Slot(
+                        playerInv,
+                        col + row * 9 + 9,
+                        8 + col * 18,
+                        84 + row * 18
+                ));
+            }
+        }
+
+        // Hotbar
+        for (int col = 0; col < 9; ++col) {
+            this.addSlot(new Slot(
+                    playerInv,
+                    col,
+                    8 + col * 18,
+                    142
+            ));
+        }
+    }
+
+    @Override
+    public ItemStack quickMoveStack(Player player, int index) {
+        Slot slot = this.slots.get(index);
+
+        if (!slot.hasItem()) {
+            return ItemStack.EMPTY;
+        }
+
+        ItemStack stack = slot.getItem();
+        ItemStack original = stack.copy();
+
+        // Machine slot -> player inventory
+        if (index < 3) {
+            if (!this.moveItemStackTo(stack, 3, 39, true)) {
+                return ItemStack.EMPTY;
+            }
+
+            slot.onQuickCraft(stack, original);
+        } else {
+            // Blank rune
+            if (stack.getItem() instanceof BlankRuneItem) {
+                if (!this.moveItemStackTo(stack, 0, 1, false)) {
+                    return ItemStack.EMPTY;
+                }
+            } else if (!this.moveItemStackTo(stack, 1, 2, false)) {
+                return ItemStack.EMPTY;
+            }
+
+            // If there are leftovers, move between inventory/hotbar
+            if (stack.getCount() == original.getCount()) {
+                return ItemStack.EMPTY;
+            }
+        }
+
+        if (stack.isEmpty()) {
+            slot.setByPlayer(ItemStack.EMPTY);
+        } else {
+            slot.setChanged();
+        }
+
+        return original;
+    }
+
+    @Override
+    public void slotsChanged(Container container) {
+        if (!isServerSide()) return;
+        updateCraftState();
+    }
+
+    @Override
+    public void broadcastChanges() {
+        if (!isServerSide()) return;
+        updateCraftState();
+        super.broadcastChanges();
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (!isServerSide()) return false;
+        if (matchedRecipe == null) return false;
+
+        int clamped = Mth.clamp(id, 1, matchedRecipe.powerCurve().maxPower());
+        if (clamped == desiredPower) return false;
+
+        this.desiredPower = clamped;
+        updateCraftState();
+        return true;
+    }
+
+    @Override
+    public boolean stillValid(Player player) {
+        return stillValid(access, player, ModBlocks.RUNIC_ENGRAVER.get());
+    }
+
+    @Override
+    public void removed(Player player) {
+        super.removed(player);
+        this.access.execute((level, pos) -> this.clearContainer(player, this.inputs));
+    }
+
+    private void updateCraftState() {
+        ItemStack runeStack = inputs.getItem(0);
+        ItemStack catalystStack = inputs.getItem(1);
+
+        if (!(runeStack.getItem() instanceof BlankRuneItem blank) || catalystStack.isEmpty()) {
+            clearOutput();
+            return;
+        }
+
+        SpellDomain domain = blank.getDomain();
+        // TODO: IMPLEMENT KNOWN DOMAINS
+//        if (!player.getData(ModAttachments.KNOWN_DOMAINS).contains(domain)) {
+//            clearOutput();
+//            return;
+//        }
+
+        matchedRecipe = RunicRecipeCache.find(domain, catalystStack.getItem());
+        if (matchedRecipe == null) {
+            clearOutput();
+            return;
+        }
+
+        int effectivePower = desiredPower;
+        if (matchedRecipe.powerCurve().fixedPower().isEmpty()) {
+            int achievableMax = Math.max(1, catalystStack.getCount() / matchedRecipe.powerCurve().catalystPerPower());
+            int cappedMax = Math.min(matchedRecipe.powerCurve().maxPower(), achievableMax);
+            effectivePower = Math.min(desiredPower, cappedMax);
+        }
+
+        currentPlan = RunicEngravingPlan.compute(matchedRecipe, catalystStack.getCount(), runeStack.getCount(), effectivePower);
+        if (currentPlan.isEmpty()) {
+            clearOutput();
+            return;
+        }
+
+        ItemStack result = new ItemStack(matchedRecipe.result(), currentPlan.runesCraftable());
+        result.set(ModDataComponents.POWER.get(), currentPlan.power());
+        output.setItem(0, result);
+        desiredPowerSlot.set(currentPlan.power());
+        xpCostSlot.set(currentPlan.totalXpCost());
+    }
+
+    private void clearOutput() {
+        matchedRecipe = null;
+        currentPlan = RunicEngravingPlan.empty();
+        output.setItem(0, ItemStack.EMPTY);
+        desiredPower = 1;
+        desiredPowerSlot.set(desiredPower);
+        xpCostSlot.set(0);
+    }
+
+    private void onCraftTaken(Player taker) {
+        if (matchedRecipe == null || currentPlan.isEmpty()) return;
+        RunicEngravingPlan plan = currentPlan;
+
+        if (!taker.getAbilities().instabuild) {
+            taker.giveExperienceLevels(-plan.totalXpCost());
+        }
+
+        Level level = taker.level();
+        float pitch = SoundShapeUtil.randomPitch((ServerLevel) level);
+        level.playSound(null, taker.getX(), taker.getY(), taker.getZ(),
+                matchedRecipe.domain().getCastSound(), SoundSource.PLAYERS, 0.75F, pitch);
+
+        inputs.removeItem(0, plan.runesCraftable());
+        inputs.removeItem(1, plan.catalystUsed());
+    }
+
+    public int getSyncedPower() {
+        return desiredPowerSlot.get();
+    }
+
+    public int getSyncedXpCost() {
+        return xpCostSlot.get();
+    }
+
+    private boolean isServerSide() {
+        return !player.level().isClientSide();
+    }
+
+    public boolean canAfford(Player player) {
+        int cost = xpCostSlot.get();
+        if (cost <= 0) return false;
+        if (player.getAbilities().instabuild) return true;
+        return player.experienceLevel >= cost;
+    }
+
+    public boolean isInputEmpty() {
+        return inputs.getItem(0).isEmpty() || inputs.getItem(1).isEmpty();
+    }
+
+    public boolean hasResult() {
+        // Derived from server synched result output for the recipe
+        return !output.getItem(0).isEmpty();
+    }
+}

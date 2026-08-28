@@ -1,7 +1,10 @@
 package com.dodsleystudio.doddercraft.item;
 
 import com.dodsleystudio.doddercraft.Doddercraft;
+import com.dodsleystudio.doddercraft.block.ModBlocks;
+import com.dodsleystudio.doddercraft.spell.SpellDomain;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -10,46 +13,40 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Doddercraft.MODID);
 
+    public static final DeferredItem<BlockItem> RUNIC_ENGRAVER =
+            ITEMS.registerSimpleBlockItem("runic_engraver", ModBlocks.RUNIC_ENGRAVER);
 
     public static final DeferredItem<BlankRuneItem> BLANK_SAGE_RUNE =
-            ITEMS.registerItem("blank_sage_rune", BlankRuneItem::new,
-                    new Item.Properties()
-                            .stacksTo(64));
+            ITEMS.register("blank_sage_rune",
+                    () -> new BlankRuneItem(SpellDomain.SAGE, new Item.Properties().stacksTo(64)));
 
     public static final DeferredItem<BlankRuneItem> BLANK_FLAME_RUNE =
-            ITEMS.registerItem("blank_flame_rune", BlankRuneItem::new,
-                    new Item.Properties()
-                            .stacksTo(64));
+            ITEMS.register("blank_flame_rune",
+                    () -> new BlankRuneItem(SpellDomain.FLAME, new Item.Properties().stacksTo(64)));
 
     public static final DeferredItem<BlankRuneItem> BLANK_FROST_RUNE =
-            ITEMS.registerItem("blank_frost_rune", BlankRuneItem::new,
-                    new Item.Properties()
-                            .stacksTo(64));
+            ITEMS.register("blank_frost_rune",
+                    () -> new BlankRuneItem(SpellDomain.FROST, new Item.Properties().stacksTo(64)));
 
     public static final DeferredItem<BlankRuneItem> BLANK_STORM_RUNE =
-            ITEMS.registerItem("blank_storm_rune", BlankRuneItem::new,
-                    new Item.Properties()
-                            .stacksTo(64));
+            ITEMS.register("blank_storm_rune",
+                    () -> new BlankRuneItem(SpellDomain.STORM, new Item.Properties().stacksTo(64)));
 
     public static final DeferredItem<BlankRuneItem> BLANK_VOID_RUNE =
-            ITEMS.registerItem("blank_void_rune", BlankRuneItem::new,
-                    new Item.Properties()
-                            .stacksTo(64));
+            ITEMS.register("blank_void_rune",
+                    () -> new BlankRuneItem(SpellDomain.VOID, new Item.Properties().stacksTo(64)));
 
     public static final DeferredItem<BlankRuneItem> BLANK_TIDE_RUNE =
-            ITEMS.registerItem("blank_tide_rune", BlankRuneItem::new,
-                    new Item.Properties()
-                            .stacksTo(64));
+            ITEMS.register("blank_tide_rune",
+                    () -> new BlankRuneItem(SpellDomain.TIDE, new Item.Properties().stacksTo(64)));
 
     public static final DeferredItem<BlankRuneItem> BLANK_STONE_RUNE =
-            ITEMS.registerItem("blank_stone_rune", BlankRuneItem::new,
-                    new Item.Properties()
-                            .stacksTo(64));
+            ITEMS.register("blank_stone_rune",
+                    () -> new BlankRuneItem(SpellDomain.STONE, new Item.Properties().stacksTo(64)));
 
     public static final DeferredItem<BlankRuneItem> BLANK_SCULK_RUNE =
-            ITEMS.registerItem("blank_sculk_rune", BlankRuneItem::new,
-                    new Item.Properties()
-                            .stacksTo(64));
+            ITEMS.register("blank_sculk_rune",
+                    () -> new BlankRuneItem(SpellDomain.SCULK, new Item.Properties().stacksTo(64)));
 
     public static final DeferredItem<WandItem> WAND =
             ITEMS.registerItem("wand", WandItem::new,

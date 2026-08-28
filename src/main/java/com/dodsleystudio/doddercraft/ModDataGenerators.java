@@ -1,6 +1,6 @@
 package com.dodsleystudio.doddercraft;
 
-import com.dodsleystudio.doddercraft.item.ModRecipeProvider;
+import com.dodsleystudio.doddercraft.recipe.ModRecipeProvider;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;

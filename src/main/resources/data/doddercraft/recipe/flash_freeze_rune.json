@@ -1,0 +1,10 @@
+{
+  "type": "doddercraft:runic_engraving",
+  "domain": "FROST",
+  "catalyst": "minecraft:snowball",
+  "result": "doddercraft:flash_freeze_rune",
+  "base_cost": 1,
+  "max_power": 8,
+  "power_scaling": 1.0,
+  "catalyst_per_power": 1
+}

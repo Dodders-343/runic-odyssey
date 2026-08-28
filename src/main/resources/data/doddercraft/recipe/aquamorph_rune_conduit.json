@@ -1,0 +1,11 @@
+{
+  "type": "doddercraft:runic_engraving",
+  "domain": "TIDE",
+  "catalyst": "minecraft:conduit",
+  "result": "doddercraft:aquamorph_rune",
+  "base_cost": 1,
+  "max_power": 9,
+  "power_scaling": 1.0,
+  "catalyst_per_power": 1,
+  "fixed_power": 9
+}

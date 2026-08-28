@@ -9,11 +9,20 @@ import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
+import java.util.EnumSet;
+import java.util.Set;
 import java.util.function.Supplier;
 
 public class ModAttachments {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
             DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "doddercraft");
+
+    public static final Supplier<AttachmentType<Set<SpellDomain>>> KNOWN_DOMAINS =
+            ATTACHMENT_TYPES.register("known_domains",
+                    () -> AttachmentType.builder((Supplier<Set<SpellDomain>>) () -> EnumSet.noneOf(SpellDomain.class))
+                            .serialize(SpellDomain.SET_CODEC)
+                            .copyOnDeath()
+                            .build());
 
     public static final DeferredHolder<AttachmentType<?>,AttachmentType<ReturnLocation>> RETURN_LOCATION =
             ATTACHMENT_TYPES.register("return_location",
