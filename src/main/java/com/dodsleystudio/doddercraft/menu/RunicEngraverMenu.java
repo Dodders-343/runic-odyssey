@@ -6,10 +6,12 @@ import com.dodsleystudio.doddercraft.item.BlankRuneItem;
 import com.dodsleystudio.doddercraft.menu.data.RunicEngravingPlan;
 import com.dodsleystudio.doddercraft.recipe.data.RunicEngravingRecipe;
 import com.dodsleystudio.doddercraft.recipe.RunicRecipeCache;
+import com.dodsleystudio.doddercraft.spell.ModAttachments;
 import com.dodsleystudio.doddercraft.spell.SpellDomain;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -28,6 +30,7 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
     private final ResultContainer output = new ResultContainer();
     private final DataSlot desiredPowerSlot = DataSlot.standalone();
     private final DataSlot xpCostSlot = DataSlot.standalone();
+    private final DataSlot knownDomainsMaskSlot = DataSlot.standalone();
 
     private RunicEngravingRecipe matchedRecipe;
     private int desiredPower = 1;
@@ -47,6 +50,21 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
 
         this.addDataSlot(xpCostSlot);
         xpCostSlot.set(0);
+
+        // This is so the menu can display the player's known domains (synced client with server)
+        this.addDataSlot(knownDomainsMaskSlot);
+        if (!player.level().isClientSide()) {
+            int mask = 0;
+            ServerPlayer serverPlayer = (ServerPlayer) player;
+
+            for (SpellDomain domain : SpellDomain.values()) {
+                if (ModAttachments.hasKnownDomain(serverPlayer, domain)) {
+                    mask |= (1 << domain.ordinal());
+                }
+            }
+
+            knownDomainsMaskSlot.set(mask);
+        }
 
         inputs.addListener(this::slotsChanged);
 
@@ -196,11 +214,10 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
         }
 
         SpellDomain domain = blank.getDomain();
-        // TODO: IMPLEMENT KNOWN DOMAINS
-//        if (!player.getData(ModAttachments.KNOWN_DOMAINS).contains(domain)) {
-//            clearOutput();
-//            return;
-//        }
+        if (!knowsDomain(domain)) {
+            clearOutput();
+            return;
+        }
 
         matchedRecipe = RunicRecipeCache.find(domain, catalystStack.getItem());
         if (matchedRecipe == null) {
@@ -280,5 +297,9 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
     public boolean hasResult() {
         // Derived from server synched result output for the recipe
         return !output.getItem(0).isEmpty();
+    }
+
+    public boolean knowsDomain(SpellDomain domain) {
+        return (knownDomainsMaskSlot.get() & (1 << domain.ordinal())) != 0;
     }
 }

@@ -70,7 +70,7 @@ public class FireballSpell implements Spell {
 
     @Override
     public Component getDisplayName() {
-        return Component.literal("Fireball").withStyle(getDomain().getColor());
+        return Component.translatable("spell.doddercraft.fireball_spell").withStyle(getDomain().getColor());
     }
 
     @Override

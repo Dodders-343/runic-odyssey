@@ -1,7 +1,6 @@
-package com.dodsleystudio.doddercraft;
+package com.dodsleystudio.doddercraft.item;
 
-import com.dodsleystudio.doddercraft.item.ModItems;
-import com.dodsleystudio.doddercraft.item.RuneItem;
+import com.dodsleystudio.doddercraft.ModDataComponents;
 import com.dodsleystudio.doddercraft.spell.ModSpells;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
@@ -23,6 +22,9 @@ public class ModDefaultComponents {
         }
 
         // per-rune
+        event.modify(ModItems.MEDITATION_RUNE.get(), builder -> builder
+                .set(ModDataComponents.SPELL.get(), ModSpells.MEDITATION));
+
         event.modify(ModItems.PLANT_GROWTH_RUNE.get(), builder -> builder
                 .set(ModDataComponents.SPELL.get(), ModSpells.PLANT_GROWTH));
 

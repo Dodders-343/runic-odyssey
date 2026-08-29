@@ -1,0 +1,8 @@
+{
+  "type": "doddercraft:add_item",
+  "item": "doddercraft:meditation_rune",
+  "chance": 1.0,
+  "conditions": [
+    { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/village/village_temple" }
+  ]
+}

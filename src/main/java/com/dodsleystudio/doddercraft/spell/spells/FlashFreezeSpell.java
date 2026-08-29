@@ -106,7 +106,7 @@ public class FlashFreezeSpell implements Spell {
 
     @Override
     public Component getDisplayName() {
-        return Component.literal("Flash Freeze").withStyle(getDomain().getColor());
+        return Component.translatable("spell.doddercraft.flash_freeze_spell").withStyle(getDomain().getColor());
     }
 
     @Override

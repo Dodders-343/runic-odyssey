@@ -2,7 +2,7 @@ package com.dodsleystudio.doddercraft.spell.spells;
 
 import com.dodsleystudio.doddercraft.network.PortalWobblePacket;
 import com.dodsleystudio.doddercraft.spell.*;
-import com.dodsleystudio.doddercraft.util.ParticleShapeUtil;
+import com.dodsleystudio.doddercraft.particle.ParticleShapeUtil;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import com.dodsleystudio.doddercraft.spell.util.TeleportUtil;
 import net.minecraft.core.BlockPos;
@@ -113,7 +113,7 @@ public class NetherShiftSpell implements Spell {
 
     @Override
     public Component getDisplayName() {
-        return Component.literal("Nether Shift").withStyle(getDomain().getColor());
+        return Component.translatable("spell.doddercraft.nether_shift_spell").withStyle(getDomain().getColor());
     }
 
     @Override

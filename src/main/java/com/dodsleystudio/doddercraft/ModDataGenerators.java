@@ -16,8 +16,7 @@ public class ModDataGenerators {
         //var existingFileHelper = event.getExistingFileHelper();
 
         // Recipes
-        generator.addProvider(event.includeServer(),
-                new ModRecipeProvider(packOutput, lookupProvider));
+        generator.addProvider(event.includeServer(), new ModRecipeProvider(packOutput, lookupProvider));
 
         // For future addition when necessary
         // generator.addProvider(event.includeClient(), new ModItemModelProvider(packOutput, existingFileHelper));

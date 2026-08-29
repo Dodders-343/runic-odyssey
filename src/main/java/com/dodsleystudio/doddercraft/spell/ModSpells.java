@@ -1,5 +1,6 @@
 package com.dodsleystudio.doddercraft.spell;
 
+import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.spell.spells.*;
 import net.minecraft.resources.ResourceLocation;
 
@@ -10,48 +11,59 @@ public class ModSpells {
     private static final Map<ResourceLocation, Spell> REGISTRY = new HashMap<>();
 
     // === SAGE SPELLS ===
+    public static final ResourceLocation MEDITATION =
+            ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "meditation");
+
     public static final ResourceLocation PLANT_GROWTH =
-            ResourceLocation.fromNamespaceAndPath("doddercraft", "plant_growth");
+            ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "plant_growth");
 
     // === FLAME SPELLS
     public static final ResourceLocation FIREBALL =
-            ResourceLocation.fromNamespaceAndPath("doddercraft", "fireball");
+            ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "fireball");
 
     // === FROST SPELLS ===
     public static final ResourceLocation FLASH_FREEZE =
-            ResourceLocation.fromNamespaceAndPath("doddercraft", "flash_freeze");
+            ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "flash_freeze");
 
     // === STORM SPELLS ===
     public static final ResourceLocation CALL_LIGHTNING =
-            ResourceLocation.fromNamespaceAndPath("doddercraft", "call_lightning");
+            ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "call_lightning");
 
     // === VOID SPELLS ===
     public static final ResourceLocation NETHER_SHIFT =
-            ResourceLocation.fromNamespaceAndPath("doddercraft", "nether_shift");
+            ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "nether_shift");
     public static final ResourceLocation ENDER_POCKET =
-            ResourceLocation.fromNamespaceAndPath("doddercraft", "ender_pocket");
+            ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "ender_pocket");
 
     // === TIDE SPELLS ===
     public static final ResourceLocation AQUAMORPH =
-            ResourceLocation.fromNamespaceAndPath("doddercraft", "aquamorph");
+            ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "aquamorph");
 
     // === STONE SPELLS ===
     public static final ResourceLocation RAISE_WALL =
-            ResourceLocation.fromNamespaceAndPath("doddercraft", "raise_wall");
+            ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "raise_wall");
 
     // === SOUL SPELLS ===
     public static final ResourceLocation SIPHON_ESSENCE =
-            ResourceLocation.fromNamespaceAndPath("doddercraft", "siphon_essence");
+            ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "siphon_essence");
 
     public static void bootstrap() {
+        REGISTRY.put(MEDITATION, new MeditationSpell());
         REGISTRY.put(PLANT_GROWTH, new PlantGrowthSpell());
+
         REGISTRY.put(FIREBALL, new FireballSpell());
+
         REGISTRY.put(FLASH_FREEZE, new FlashFreezeSpell());
+
         REGISTRY.put(CALL_LIGHTNING, new CallLightningSpell());
+
         REGISTRY.put(NETHER_SHIFT, new NetherShiftSpell());
         REGISTRY.put(ENDER_POCKET, new EnderPocketSpell());
+
         REGISTRY.put(AQUAMORPH, new AquamorphSpell());
+
         REGISTRY.put(RAISE_WALL, new RaiseWallSpell());
+
         REGISTRY.put(SIPHON_ESSENCE, new SiphonEssenceSpell());
     }
 

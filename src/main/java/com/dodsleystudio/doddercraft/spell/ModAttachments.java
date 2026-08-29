@@ -3,13 +3,14 @@ package com.dodsleystudio.doddercraft.spell;
 import com.dodsleystudio.doddercraft.spell.data.EssenceData;
 import com.dodsleystudio.doddercraft.spell.data.ReturnLocation;
 import com.dodsleystudio.doddercraft.spell.data.SpiritualData;
+import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.attachment.AttachmentType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 
-import java.util.EnumSet;
+import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Supplier;
 
@@ -19,7 +20,7 @@ public class ModAttachments {
 
     public static final Supplier<AttachmentType<Set<SpellDomain>>> KNOWN_DOMAINS =
             ATTACHMENT_TYPES.register("known_domains",
-                    () -> AttachmentType.builder((Supplier<Set<SpellDomain>>) () -> EnumSet.noneOf(SpellDomain.class))
+                    () -> AttachmentType.builder((Supplier<Set<SpellDomain>>) HashSet::new)
                             .serialize(SpellDomain.SET_CODEC)
                             .copyOnDeath()
                             .build());
@@ -47,5 +48,19 @@ public class ModAttachments {
 
     public static void register(IEventBus modEventBus) {
         ATTACHMENT_TYPES.register(modEventBus);
+    }
+
+    public static void addKnownDomain(ServerPlayer player, SpellDomain domain) {
+        Set<SpellDomain> current = new HashSet<>(player.getData(KNOWN_DOMAINS.get()));
+        current.add(domain);
+        player.setData(KNOWN_DOMAINS.get(), current);
+    }
+
+    public static boolean hasKnownDomain(ServerPlayer player, SpellDomain domain) {
+        return player.getData(KNOWN_DOMAINS.get()).contains(domain);
+    }
+
+    public static int countKnownDomains(ServerPlayer player) {
+        return player.getData(KNOWN_DOMAINS.get()).size();
     }
 }

@@ -1,0 +1,23 @@
+{
+  "parent": "doddercraft:unlock_sage_domain",
+  "display": {
+    "icon": {
+      "id": "doddercraft:call_lightning_rune"
+    },
+    "title": {
+      "translate": "advancement.doddercraft.unlock_storm_domain.title"
+    },
+    "description": {
+      "translate": "advancement.doddercraft.unlock_storm_domain.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "storm_knowledge_gained": {
+      "trigger": "doddercraft:storm_knowledge_gained"
+    }
+  }
+}

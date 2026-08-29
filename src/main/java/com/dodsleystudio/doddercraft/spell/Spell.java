@@ -2,6 +2,7 @@ package com.dodsleystudio.doddercraft.spell;
 
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -36,6 +37,8 @@ public interface Spell {
     int getCooldown(int power);
 
     int getCastingTime(int power);
+
+    default SoundEvent getCastSound() { return getDomain().getCastSound(); }
 
     default double getTargetingRange(int power) { return 0.0D; }
 

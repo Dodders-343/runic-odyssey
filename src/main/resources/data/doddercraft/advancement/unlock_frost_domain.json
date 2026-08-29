@@ -1,0 +1,23 @@
+{
+  "parent": "doddercraft:unlock_sage_domain",
+  "display": {
+    "icon": {
+      "id": "doddercraft:flash_freeze_rune"
+    },
+    "title": {
+      "translate": "advancement.doddercraft.unlock_frost_domain.title"
+    },
+    "description": {
+      "translate": "advancement.doddercraft.unlock_frost_domain.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "frost_knowledge_gained": {
+      "trigger": "doddercraft:frost_knowledge_gained"
+    }
+  }
+}

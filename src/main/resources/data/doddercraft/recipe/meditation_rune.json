@@ -1,0 +1,11 @@
+{
+  "type": "doddercraft:runic_engraving",
+  "domain": "SAGE",
+  "catalyst": "minecraft:amethyst_shard",
+  "result": "doddercraft:meditation_rune",
+  "base_cost": 1,
+  "max_power": 1,
+  "power_scaling": 1.0,
+  "catalyst_per_power": 1,
+  "fixedPower": 1
+}

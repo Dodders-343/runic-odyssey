@@ -4,7 +4,7 @@ import com.dodsleystudio.doddercraft.spell.ModEffects;
 import com.dodsleystudio.doddercraft.spell.Spell;
 import com.dodsleystudio.doddercraft.spell.SpellCastModeEnum;
 import com.dodsleystudio.doddercraft.spell.SpellDomain;
-import com.dodsleystudio.doddercraft.util.ParticleShapeUtil;
+import com.dodsleystudio.doddercraft.particle.ParticleShapeUtil;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -66,7 +66,7 @@ public class AquamorphSpell implements Spell {
 
     @Override
     public Component getDisplayName() {
-        return Component.literal("Aquamorph").withStyle(getDomain().getColor());
+        return Component.translatable("spell.doddercraft.aquamorph_spell").withStyle(getDomain().getColor());
     }
 
     @Override

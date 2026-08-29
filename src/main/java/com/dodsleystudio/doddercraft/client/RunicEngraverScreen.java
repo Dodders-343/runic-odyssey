@@ -2,6 +2,7 @@ package com.dodsleystudio.doddercraft.client;
 
 import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.menu.RunicEngraverMenu;
+import com.dodsleystudio.doddercraft.spell.SpellDomain;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -9,12 +10,41 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
+import java.util.Map;
+
 public class RunicEngraverScreen extends AbstractContainerScreen<RunicEngraverMenu> {
     private static final ResourceLocation TEXTURE =
             ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/gui/container/runic_engraver.png");
 
     private static final ResourceLocation ERROR_SPRITE =
             ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "container/runic_engraver/error");
+
+    private static final Map<SpellDomain, ResourceLocation> DOMAIN_ICONS =
+            Map.of(
+                    SpellDomain.SAGE,
+                    ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/sage_rune.png"),
+
+                    SpellDomain.FLAME,
+                    ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/flame_rune.png"),
+
+                    SpellDomain.FROST,
+                    ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/frost_rune.png"),
+
+                    SpellDomain.STORM,
+                    ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/storm_rune.png"),
+
+                    SpellDomain.TIDE,
+                    ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/tide_rune.png"),
+
+                    SpellDomain.STONE,
+                    ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/stone_rune.png"),
+
+                    SpellDomain.VOID,
+                    ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/void_rune.png"),
+
+                    SpellDomain.SCULK,
+                    ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/sculk_rune.png")
+            );
 
     public RunicEngraverScreen(RunicEngraverMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
@@ -29,11 +59,11 @@ public class RunicEngraverScreen extends AbstractContainerScreen<RunicEngraverMe
         int y = (height - imageHeight) / 2;
 
         this.addRenderableWidget(Button.builder(Component.literal("-"), b -> sendPowerChange(-1))
-                .bounds(x + 51, y + 20, 10, 10)
+                .bounds(x + 27, y + 22, 10, 10)
                 .build());
 
         this.addRenderableWidget(Button.builder(Component.literal("+"), b -> sendPowerChange(1))
-                .bounds(x + 110, y + 20, 10, 10)
+                .bounds(x + 85, y + 22, 10, 10)
                 .build());
     }
 
@@ -59,7 +89,52 @@ public class RunicEngraverScreen extends AbstractContainerScreen<RunicEngraverMe
         super.render(graphics, mouseX, mouseY, partialTick);
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
-        graphics.drawString(font, "Power: " + menu.getSyncedPower(), x + 65, y + 21, 0xFFFFFF, false);
+
+        int startX = x + 125;
+        int startY = y + 11;
+
+        int index = 0;
+
+        for (SpellDomain domain : SpellDomain.values()) {
+            int iconX = startX + (index / 2) * 10;
+            int iconY = startY + (index % 2) * 10;
+
+            graphics.blit(
+                    DOMAIN_ICONS.get(domain),
+                    iconX, iconY,
+                    0, 0,
+                    8, 8,
+                    8, 8
+            );
+
+            boolean knowsDomain = menu.knowsDomain(domain);
+
+            if (!knowsDomain) {
+                // If not known, grey it out. Visual rep of player knowledge base.
+                graphics.fill(iconX, iconY, iconX + 8, iconY + 8, 0x66000000);
+            }
+
+            if (mouseX >= iconX && mouseX < iconX + 8 && mouseY >= iconY && mouseY < iconY + 8) {
+                if (!knowsDomain) {
+                    graphics.renderTooltip(
+                            font,
+                            Component.translatable("container.doddercraft.domain_locked_tooltip"),
+                            mouseX,
+                            mouseY
+                    );
+                } else {
+                    graphics.renderTooltip(
+                            font,
+                            domain.getDisplayName(),
+                            mouseX,
+                            mouseY);
+                }
+            }
+
+            index++;
+        }
+
+        graphics.drawString(font, "Power: " + menu.getSyncedPower(), x + 41, y + 23, 0xFFFFFF, false);
 
         int xpCost = menu.getSyncedXpCost();
         if (xpCost > 0) {

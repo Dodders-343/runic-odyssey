@@ -54,6 +54,12 @@ public class ModItems {
                             .stacksTo(1)
                             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
+    public static final DeferredItem<RuneItem> MEDITATION_RUNE =
+            ITEMS.registerItem("meditation_rune", RuneItem::new,
+                    new Item.Properties()
+                            .stacksTo(16)
+                            .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+
     public static final DeferredItem<RuneItem> PLANT_GROWTH_RUNE =
             ITEMS.registerItem("plant_growth_rune", RuneItem::new,
                     new Item.Properties()
