@@ -2,7 +2,7 @@ package com.dodsleystudio.doddercraft.spell.spells;
 
 import com.dodsleystudio.doddercraft.spell.Spell;
 import com.dodsleystudio.doddercraft.spell.SpellDomain;
-import com.dodsleystudio.doddercraft.util.ParticleShapeUtil;
+import com.dodsleystudio.doddercraft.particle.ParticleShapeUtil;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import com.dodsleystudio.doddercraft.spell.util.SpellUtil;
 import net.minecraft.core.BlockPos;
@@ -84,7 +84,7 @@ public class PlantGrowthSpell implements Spell {
 
     @Override
     public Component getDisplayName() {
-        return Component.literal("Plant Growth").withStyle(getDomain().getColor());
+        return Component.translatable("spell.doddercraft.plant_growth_spell").withStyle(getDomain().getColor());
     }
 
     @Override

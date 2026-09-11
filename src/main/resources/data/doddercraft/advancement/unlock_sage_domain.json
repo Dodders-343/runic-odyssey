@@ -1,0 +1,23 @@
+{
+  "parent": "doddercraft:root",
+  "display": {
+    "icon": {
+      "id": "doddercraft:meditation_rune"
+    },
+    "title": {
+      "translate": "advancement.doddercraft.unlock_sage_domain.title"
+    },
+    "description": {
+      "translate": "advancement.doddercraft.unlock_sage_domain.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "sage_knowledge_gained": {
+      "trigger": "doddercraft:sage_knowledge_gained"
+    }
+  }
+}

@@ -52,7 +52,7 @@ public class EnderPocketSpell implements Spell {
 
     @Override
     public Component getDisplayName() {
-        return Component.literal("Ender Pocket").withStyle(getDomain().getColor());
+        return Component.translatable("spell.doddercraft.ender_pocket_spell").withStyle(getDomain().getColor());
     }
 
     @Override

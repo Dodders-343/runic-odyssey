@@ -6,7 +6,7 @@ import com.dodsleystudio.doddercraft.spell.SpellCastModeEnum;
 import com.dodsleystudio.doddercraft.spell.SpellDomain;
 import com.dodsleystudio.doddercraft.spell.data.EssenceData;
 import com.dodsleystudio.doddercraft.spell.util.ExperienceCalcUtil;
-import com.dodsleystudio.doddercraft.util.ParticleShapeUtil;
+import com.dodsleystudio.doddercraft.particle.ParticleShapeUtil;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import com.dodsleystudio.doddercraft.spell.util.SpellUtil;
 import net.minecraft.core.particles.ParticleTypes;
@@ -114,7 +114,7 @@ public class SiphonEssenceSpell implements Spell {
 
     @Override
     public Component getDisplayName() {
-        return Component.literal("Siphon Essence").withStyle(getDomain().getColor());
+        return Component.translatable("spell.doddercraft.siphon_essence_spell").withStyle(getDomain().getColor());
     }
 
     @Override

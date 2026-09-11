@@ -105,7 +105,7 @@ public class CallLightningSpell implements Spell {
 
     @Override
     public Component getDisplayName() {
-        return Component.literal("Call Lightning").withStyle(getDomain().getColor());
+        return Component.translatable("spell.doddercraft.call_lightning_spell").withStyle(getDomain().getColor());
     }
 
     @Override

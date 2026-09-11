@@ -1,5 +1,6 @@
 package com.dodsleystudio.doddercraft.spell.events;
 
+import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.spell.ModAttachments;
 import com.dodsleystudio.doddercraft.spell.data.EssenceData;
 import net.minecraft.world.entity.LivingEntity;
@@ -11,7 +12,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 
-@EventBusSubscriber(modid = "doddercraft")
+@EventBusSubscriber(modid = Doddercraft.MODID)
 public class EssenceEvents {
 
     @SubscribeEvent

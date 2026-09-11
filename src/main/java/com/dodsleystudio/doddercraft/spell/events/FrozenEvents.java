@@ -1,5 +1,6 @@
 package com.dodsleystudio.doddercraft.spell.events;
 
+import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.block.ModBlocks;
 import com.dodsleystudio.doddercraft.spell.ModEffects;
 import net.minecraft.core.BlockPos;
@@ -16,18 +17,19 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.tick.EntityTickEvent;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
-@EventBusSubscriber(modid = "doddercraft")
+@EventBusSubscriber(modid = Doddercraft.MODID)
 public class FrozenEvents {
 
-    private static final Map<UUID, Vec3> frozenPositions = new HashMap<>();
+    private static final Map<UUID, Vec3> frozenPositions = new ConcurrentHashMap<>();
 
     @SubscribeEvent
     public static void onIncomingDamage(LivingIncomingDamageEvent event) {
         LivingEntity entity = event.getEntity();
+
+        if (entity.level().isClientSide()) { return; }
 
         if (entity.hasEffect(ModEffects.FROZEN)
                 && event.getSource().is(DamageTypes.IN_WALL)) {
@@ -40,6 +42,8 @@ public class FrozenEvents {
         if (!(event.getEntity() instanceof LivingEntity entity)) {
             return;
         }
+
+        if (entity.level().isClientSide()) { return; }
 
         if (!entity.hasEffect(ModEffects.FROZEN)) {
             frozenPositions.remove(entity.getUUID());
@@ -73,7 +77,7 @@ public class FrozenEvents {
         BlockPos min = BlockPos.containing(box.minX, box.minY, box.minZ);
         BlockPos max = BlockPos.containing(box.maxX, box.maxY, box.maxZ);
 
-        // Require at least one ice block still overlapping the entity's own bounding box.
+        // If at least one ice block still overlapping the entity's own bounding box -> still trapped.
         for (BlockPos pos : BlockPos.betweenClosed(min, max)) {
             BlockState state = level.getBlockState(pos);
             if (state.is(ModBlocks.SPELL_ICE)) {

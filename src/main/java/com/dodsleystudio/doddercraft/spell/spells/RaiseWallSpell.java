@@ -78,7 +78,7 @@ public class RaiseWallSpell implements Spell {
 
     @Override
     public Component getDisplayName() {
-        return Component.literal("Raise Wall").withStyle(getDomain().getColor());
+        return Component.translatable("spell.doddercraft.raise_wall_spell").withStyle(getDomain().getColor());
     }
 
     @Override

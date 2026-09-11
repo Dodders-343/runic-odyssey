@@ -1,8 +1,12 @@
 package com.dodsleystudio.doddercraft;
 
+import com.dodsleystudio.doddercraft.advancements.ModCriteriaTriggers;
 import com.dodsleystudio.doddercraft.block.ModBlocks;
+import com.dodsleystudio.doddercraft.command.ModCommands;
 import com.dodsleystudio.doddercraft.entity.ModEntities;
+import com.dodsleystudio.doddercraft.item.ModDefaultComponents;
 import com.dodsleystudio.doddercraft.item.ModItems;
+import com.dodsleystudio.doddercraft.loot.ModLootModifiers;
 import com.dodsleystudio.doddercraft.menu.ModMenus;
 import com.dodsleystudio.doddercraft.recipe.ModRecipeTypes;
 import com.dodsleystudio.doddercraft.spell.ModAttachments;
@@ -19,21 +23,31 @@ public class Doddercraft {
     public static final String MODID = "doddercraft";
 
     public Doddercraft(IEventBus modEventBus) {
+        // Core content registries
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
-        ModAttachments.register(modEventBus);
+        ModEntities.register(modEventBus);
+        ModSounds.register(modEventBus);
+
+        // Behavior registries
         ModEffects.register(modEventBus);
         ModDataComponents.register(modEventBus);
-        ModEntities.register(modEventBus);
-        ModMenus.register(modEventBus);
+        ModAttachments.register(modEventBus);
         ModRecipeTypes.register(modEventBus);
+        ModCriteriaTriggers.register(modEventBus);
+        ModLootModifiers.register(modEventBus);
 
+        // UI
+        ModMenus.register(modEventBus);
+
+        // Mod event bus listeners
         modEventBus.addListener(this::addCreative);
         modEventBus.addListener(ModDefaultComponents::modify);
 
+        // Game event bus listeners
         NeoForge.EVENT_BUS.addListener(ModCommands::register);
 
-        ModSounds.SOUND_EVENTS.register(modEventBus);
+        // Bootstrap / static init
         ModSpells.bootstrap();
     }
 
@@ -55,6 +69,7 @@ public class Doddercraft {
 
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.WAND);
+            event.accept(ModItems.MEDITATION_RUNE);
             event.accept(ModItems.PLANT_GROWTH_RUNE);
             event.accept(ModItems.FIREBALL_RUNE);
             event.accept(ModItems.FLASH_FREEZE_RUNE);

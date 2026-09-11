@@ -1,7 +1,9 @@
-package com.dodsleystudio.doddercraft.util;
+package com.dodsleystudio.doddercraft.particle;
 
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.phys.Vec3;
 
 public class ParticleShapeUtil {
@@ -163,5 +165,56 @@ public class ParticleShapeUtil {
      */
     public static void spawnParticleStream(ServerLevel level, Vec3 start, Vec3 end, ParticleOptions primaryParticles) {
         spawnParticleStream(level, start, end, primaryParticles, null);
+    }
+
+    /**
+     * Draws particles scattered around a center point that slowly converge inward as
+     * {@code progress} increases from 0.0 (fully scattered at {@code radius}) to 1.0 (gathered at
+     * center). Intended to be called once per tick throughout a cast's duration, with progress
+     * derived from how far through the cast the player currently is.
+     *
+     * <p>Each particle's starting angle/radius/height is derived deterministically from its index
+     * and the supplied {@code seed}, so a given particle follows a smooth, stable path inward across
+     * repeated calls rather than jumping to a new random position each tick.
+     *
+     * @param center     the point particles converge toward (typically the player's position).
+     * @param radius     how far out particles start, scattered with some randomness.
+     * @param height     vertical range particles are scattered across, centered on {@code center.y}
+     *                   (e.g. 2.0 scatters roughly ±1 block above/below center height).
+     * @param pointCount number of particles.
+     * @param particle   the particle type to draw.
+     * @param progress   0.0 to 1.0; how far through the gathering animation. Automatically clamped.
+     * @param seed       fixed seed so each particle's path stays consistent across ticks — derive
+     *                   this once per cast (e.g. from the caster's UUID) and reuse every tick.
+     */
+    public static void gatherInward(ServerLevel level, Vec3 center, double radius, double height,
+                                    int pointCount, ParticleOptions particle, float progress, long seed) {
+
+        progress = Mth.clamp(progress, 0.0F, 1.0F);
+        RandomSource random = RandomSource.create(seed);
+
+        for (int i = 0; i < pointCount; i++) {
+            double startAngle = random.nextDouble() * Math.PI * 2.0D;
+            double individualRadius = radius * (0.7D + random.nextDouble() * 0.3D);
+            double individualHeight = (random.nextDouble() - 0.5D) * height;
+            double individualDelay = random.nextDouble() * 0.4D; // stagger so they don't all move in lockstep
+
+            float localProgress = Mth.clamp((progress - (float) individualDelay) / (1.0F - (float) individualDelay), 0.0F, 1.0F);
+            if (localProgress <= 0.0F) {
+                continue;
+            }
+
+            // Radius shrinks toward center as progress increases
+            double currentRadius = individualRadius * (1.0D - localProgress);
+
+            // Slight orbit as it spirals inward, rather than a perfectly straight line to center
+            double angle = startAngle + localProgress * 1.5D;
+
+            double x = center.x + Math.cos(angle) * currentRadius;
+            double z = center.z + Math.sin(angle) * currentRadius;
+            double y = center.y + individualHeight * (1.0D - localProgress); // height also settles toward center.y
+
+            level.sendParticles(particle, x, y, z, 1, 0, 0, 0, 0);
+        }
     }
 }
