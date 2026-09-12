@@ -135,15 +135,35 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
         ItemStack stack = slot.getItem();
         ItemStack original = stack.copy();
 
-        // Machine slot -> player inventory
-        if (index < 3) {
-            if (!this.moveItemStackTo(stack, 3, 39, true)) {
-                return ItemStack.EMPTY;
+        if (index == 2) {
+            // Result slot: only allow if affordable, and charge/consume exactly like onTake does
+            if (matchedRecipe == null || currentPlan.isEmpty() || !canAfford(player)) return ItemStack.EMPTY;
+
+            // Item stack for runes is often 16, output is up to 64. This repeats until all stacks have been moved and separated.
+            boolean movedAny = false;
+            while (!stack.isEmpty()) {
+                boolean moved = this.moveItemStackTo(stack, 3, 39, true);
+                if (!moved) break;
+                movedAny = true;
             }
+            if (!movedAny) return ItemStack.EMPTY;
+
+            // stack here is the remaining amount in the slot after the partial move
+            int movedCount = original.getCount() - stack.getCount();
+            if (movedCount <= 0) return ItemStack.EMPTY;
+
+            onCraftTaken(player, movedCount, original.getCount());
+
+            // Whatever the player's inventory can't hold stays in the result slot.
+            output.setItem(0, stack.isEmpty() ? ItemStack.EMPTY : stack);
 
             slot.onQuickCraft(stack, original);
+
+        } else if (index < 2) {
+            if (!this.moveItemStackTo(stack, 3, 39, true)) return ItemStack.EMPTY;
+            slot.onQuickCraft(stack, original);
+
         } else {
-            // Blank rune
             if (stack.getItem() instanceof BlankRuneItem) {
                 if (!this.moveItemStackTo(stack, 0, 1, false)) {
                     return ItemStack.EMPTY;
@@ -153,9 +173,7 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
             }
 
             // If there are leftovers, move between inventory/hotbar
-            if (stack.getCount() == original.getCount()) {
-                return ItemStack.EMPTY;
-            }
+            if (stack.getCount() == original.getCount()) return ItemStack.EMPTY;
         }
 
         if (stack.isEmpty()) {
@@ -256,10 +274,34 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
 
     private void onCraftTaken(Player taker) {
         if (matchedRecipe == null || currentPlan.isEmpty()) return;
+        onCraftTaken(taker, currentPlan.runesCraftable(), currentPlan.runesCraftable());
+    }
+
+    private void onCraftTaken(Player taker, int takenCount, int fullCount) {
+        if (matchedRecipe == null || currentPlan.isEmpty() || takenCount <= 0) return;
         RunicEngravingPlan plan = currentPlan;
 
+        // Full count should never be less than 1 if the process gets here
+        fullCount = Math.max(fullCount, 1);
+
+        int catalystToConsume;
+        int xpToCharge;
+
+        if (takenCount >= fullCount) {
+            // Common case: everything was taken.
+            catalystToConsume = plan.catalystUsed();
+            xpToCharge = plan.totalXpCost();
+        } else {
+            // Partial pickup (inventory couldn't hold it all)
+            catalystToConsume = Mth.ceil(plan.catalystUsed() * (takenCount / (double) fullCount));
+            catalystToConsume = Math.min(catalystToConsume, plan.catalystUsed());
+
+            xpToCharge = Mth.ceil(plan.totalXpCost() * (takenCount / (double) fullCount));
+            xpToCharge = Math.min(xpToCharge, plan.totalXpCost());
+        }
+
         if (!taker.getAbilities().instabuild) {
-            taker.giveExperienceLevels(-plan.totalXpCost());
+            taker.giveExperienceLevels(-xpToCharge);
         }
 
         Level level = taker.level();
@@ -267,8 +309,8 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
         level.playSound(null, taker.getX(), taker.getY(), taker.getZ(),
                 matchedRecipe.domain().getCastSound(), SoundSource.PLAYERS, 0.75F, pitch);
 
-        inputs.removeItem(0, plan.runesCraftable());
-        inputs.removeItem(1, plan.catalystUsed());
+        inputs.removeItem(0, Math.min(takenCount, inputs.getItem(0).getCount()));
+        inputs.removeItem(1, Math.min(catalystToConsume, inputs.getItem(1).getCount()));
     }
 
     public int getSyncedPower() {
