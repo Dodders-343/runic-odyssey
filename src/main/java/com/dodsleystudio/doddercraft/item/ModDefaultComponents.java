@@ -37,6 +37,9 @@ public class ModDefaultComponents {
         event.modify(ModItems.CALL_LIGHTNING_RUNE.get(), builder -> builder
                 .set(ModDataComponents.SPELL.get(), ModSpells.CALL_LIGHTNING));
 
+        event.modify(ModItems.WINDWALK_RUNE.get(), builder -> builder
+                .set(ModDataComponents.SPELL.get(), ModSpells.WINDWALK));
+
         event.modify(ModItems.NETHER_SHIFT_RUNE.get(), builder -> builder
                 .set(ModDataComponents.SPELL.get(), ModSpells.NETHER_SHIFT));
 

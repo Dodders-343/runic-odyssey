@@ -109,6 +109,52 @@ public class ParticleShapeUtil {
     }
 
     /**
+     * Draws a multi-strand helix descending from a top anchor point, revealed progressively
+     * downward based on {@code progress} rather than being fully formed all at once. Intended
+     * to be redrawn each tick as {@code progress} increases from 0.0 to 1.0, e.g. looping
+     * repeatedly while some condition holds (such as a player being airborne).
+     *
+     * <p>Both the current depth and the particle density scale with {@code progress}, so the
+     * helix grows downward from {@code top} while staying visually consistent in density
+     * throughout, mirroring {@link #helixRising}. The twist tightness (turns per unit height)
+     * is held constant as it grows.
+     *
+     * @param top               the point at the top of the helix (start of descent).
+     * @param radius            horizontal distance of each strand from the central axis.
+     * @param maxDepth          the helix's total vertical span once fully formed (at progress 1.0).
+     * @param strandCount       number of separate rotating strands (evenly spaced around the axis).
+     * @param maxPointsPerStrand particle count per strand once fully formed.
+     * @param turns             how many full rotations the helix makes over its full depth.
+     * @param rotationOffset    base rotation angle in radians, shared starting point for all strands.
+     * @param progress          0.0 to 1.0; how much of the helix has descended so far. Automatically clamped.
+     */
+    public static void helixFalling(ServerLevel level, Vec3 top, double radius, double maxDepth,
+                                    int strandCount, int maxPointsPerStrand, double turns, ParticleOptions particle,
+                                    double rotationOffset, float progress) {
+
+        progress = Mth.clamp(progress, 0.0F, 1.0F);
+
+        double currentDepth = maxDepth * progress;
+        int currentPoints = 1 + (int) (maxPointsPerStrand * progress);
+
+        for (int strand = 0; strand < strandCount; strand++) {
+            double strandOffset = rotationOffset + (Math.PI * 2.0D / strandCount) * strand;
+
+            for (int i = 0; i < currentPoints; i++) {
+                double t = currentPoints == 1 ? 0.0 : (double) i / (currentPoints - 1);
+
+                double y = top.y - t * currentDepth;
+                double angle = strandOffset + (t * (currentDepth / maxDepth) * turns * Math.PI * 2.0D);
+
+                double x = top.x + Math.cos(angle) * radius;
+                double z = top.z + Math.sin(angle) * radius;
+
+                level.sendParticles(particle, x, y, z, 1, 0, 0, 0, 0);
+            }
+        }
+    }
+
+    /**
      * Draws a straight line of particles between two points, with slight per-particle
      * jitter, so it reads as an organic stream rather than a perfectly rigid line. Optionally
      * spawns a single stray "traveling" particle somewhere along the line each call, for a

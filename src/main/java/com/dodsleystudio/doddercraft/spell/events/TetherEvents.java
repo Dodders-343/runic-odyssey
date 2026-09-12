@@ -16,10 +16,8 @@ public class TetherEvents {
 
     @SubscribeEvent
     public static void onExpired(MobEffectEvent.Expired event) {
-        if (event.getEffectInstance() == null
-                || !event.getEffectInstance().getEffect().is(ModEffects.OVERWORLD_TETHER.getKey())) {
-            return;
-        }
+        if (isNotTetherEffect(event)) return;
+
         if (!(event.getEntity() instanceof LivingEntity target) || target.level().isClientSide) {
             return;
         }
@@ -39,4 +37,9 @@ public class TetherEvents {
     public static void onRemoved(MobEffectEvent.Remove event) {
         // intentionally empty, just let the tether lapse here
     }
+
+    private static boolean isNotTetherEffect(MobEffectEvent event) {
+        return event.getEffectInstance() == null || !event.getEffectInstance().getEffect().is(ModEffects.OVERWORLD_TETHER.getKey());
+    }
+
 }
