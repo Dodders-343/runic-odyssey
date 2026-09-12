@@ -84,6 +84,12 @@ public class ModItems {
                             .stacksTo(16)
                             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
+    public static final DeferredItem<RuneItem> WINDWALK_RUNE =
+            ITEMS.registerItem("windwalk_rune", RuneItem::new,
+                    new Item.Properties()
+                            .stacksTo(16)
+                            .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+
     public static final DeferredItem<RuneItem> NETHER_SHIFT_RUNE =
             ITEMS.registerItem("nether_shift_rune", RuneItem::new,
                     new Item.Properties()

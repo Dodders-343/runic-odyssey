@@ -74,6 +74,7 @@ public class Doddercraft {
             event.accept(ModItems.FIREBALL_RUNE);
             event.accept(ModItems.FLASH_FREEZE_RUNE);
             event.accept(ModItems.CALL_LIGHTNING_RUNE);
+            event.accept(ModItems.WINDWALK_RUNE);
             event.accept(ModItems.NETHER_SHIFT_RUNE);
             event.accept(ModItems.ENDER_POCKET_RUNE);
             event.accept(ModItems.AQUAMORPH_RUNE);

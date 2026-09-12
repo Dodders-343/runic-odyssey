@@ -1,14 +1,11 @@
 package com.dodsleystudio.doddercraft.spell;
 
-import com.dodsleystudio.doddercraft.spell.effects.AquamorphedEffect;
-import com.dodsleystudio.doddercraft.spell.effects.FrozenEffect;
-import com.dodsleystudio.doddercraft.spell.effects.OverworldTetherEffect;
+import com.dodsleystudio.doddercraft.spell.effects.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.effect.MobEffect;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import com.dodsleystudio.doddercraft.spell.effects.LandsicknessEffect;
 
 public class ModEffects {
     public static final DeferredRegister<MobEffect> MOB_EFFECTS =
@@ -25,6 +22,9 @@ public class ModEffects {
 
     public static final DeferredHolder<MobEffect, MobEffect> FROZEN =
             MOB_EFFECTS.register("frozen", FrozenEffect::new);
+
+    public static final DeferredHolder<MobEffect, MobEffect> WINDWALKING =
+            MOB_EFFECTS.register("windwalking", WindwalkingEffect::new);
 
     public static void register(IEventBus modEventBus) {
         MOB_EFFECTS.register(modEventBus);

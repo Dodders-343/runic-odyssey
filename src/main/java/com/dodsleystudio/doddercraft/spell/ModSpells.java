@@ -29,6 +29,9 @@ public class ModSpells {
     public static final ResourceLocation CALL_LIGHTNING =
             ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "call_lightning");
 
+    public static final ResourceLocation WINDWALK =
+            ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "windwalk");
+
     // === VOID SPELLS ===
     public static final ResourceLocation NETHER_SHIFT =
             ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "nether_shift");
@@ -56,6 +59,7 @@ public class ModSpells {
         REGISTRY.put(FLASH_FREEZE, new FlashFreezeSpell());
 
         REGISTRY.put(CALL_LIGHTNING, new CallLightningSpell());
+        REGISTRY.put(WINDWALK, new WindwalkSpell());
 
         REGISTRY.put(NETHER_SHIFT, new NetherShiftSpell());
         REGISTRY.put(ENDER_POCKET, new EnderPocketSpell());
