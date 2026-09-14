@@ -14,6 +14,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
@@ -38,10 +39,11 @@ public class SiphonEssenceSpell implements Spell {
         }
 
         int drained = drainExperience(target, power);
+        DamageSource indirectMagicFromCaster = level.damageSources().indirectMagic(caster, caster);
 
         if (drained > 0) {
             float damage = drained * 2.0f;
-            target.hurt(level.damageSources().magic(), damage);
+            target.hurt(indirectMagicFromCaster, damage);
 
             if (target instanceof Player) {
                 int levelAfterDrain = levelBeforeDrain - Math.min(levelBeforeDrain, power);
@@ -56,7 +58,7 @@ public class SiphonEssenceSpell implements Spell {
             }
 
         } else {
-            target.hurt(level.damageSources().magic(), power * 2.0f);
+            target.hurt(indirectMagicFromCaster, power * 3.0f);
         }
 
         // Build corruption as a Sculk spell
@@ -75,7 +77,7 @@ public class SiphonEssenceSpell implements Spell {
         // Soul tether starts at chest height, End at caster's hand position
         Vec3 start = target.position().add(0.0D, target.getBbHeight() * 0.65, 0.0D);
         Vec3 end = SpellUtil.getHandPosition(caster);
-        ParticleShapeUtil.spawnParticleStream(level, start, end, ParticleTypes.SOUL_FIRE_FLAME, ParticleTypes.SCULK_SOUL);
+        ParticleShapeUtil.spawnParticleStream(level, start, end, ParticleTypes.OMINOUS_SPAWNING, ParticleTypes.SCULK_SOUL);
 
         // Essence leaking from the target
         level.sendParticles(ParticleTypes.SCULK_SOUL, start.x, start.y, start.z, 4,
