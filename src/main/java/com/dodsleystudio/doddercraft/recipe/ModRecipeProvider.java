@@ -50,12 +50,6 @@ public class ModRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_runic_engraver", has(ModItems.RUNIC_ENGRAVER))
                 .save(output);
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.BLANK_VOID_RUNE.get())
-                .requires(Items.CLAY_BALL)
-                .requires(Items.ENDER_PEARL)
-                .unlockedBy("has_runic_engraver", has(ModItems.RUNIC_ENGRAVER))
-                .save(output);
-
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.BLANK_TIDE_RUNE.get())
                 .requires(Items.CLAY_BALL)
                 .requires(Items.KELP)
@@ -65,6 +59,12 @@ public class ModRecipeProvider extends RecipeProvider {
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.BLANK_STONE_RUNE.get())
                 .requires(Items.CLAY_BALL)
                 .requires(Items.FLINT)
+                .unlockedBy("has_runic_engraver", has(ModItems.RUNIC_ENGRAVER))
+                .save(output);
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.BLANK_VOID_RUNE.get())
+                .requires(Items.CLAY_BALL)
+                .requires(Items.CHORUS_FRUIT)
                 .unlockedBy("has_runic_engraver", has(ModItems.RUNIC_ENGRAVER))
                 .save(output);
 

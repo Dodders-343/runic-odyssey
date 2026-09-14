@@ -1,4 +1,4 @@
-package com.dodsleystudio.doddercraft.block.events;
+package com.dodsleystudio.doddercraft.spell.events;
 
 import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.block.ModBlocks;
@@ -13,7 +13,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import java.util.*;
 
 @EventBusSubscriber(modid = Doddercraft.MODID)
-public class SpellIceMeltTracker {
+public class SpellIceEventScheduler {
     private static final int CHECK_INTERVAL = 20;   // re-evaluate once per second, not every tick
     private static final int MELT_THRESHOLD = 300;  // total "thaw points" needed before a block melts
 
