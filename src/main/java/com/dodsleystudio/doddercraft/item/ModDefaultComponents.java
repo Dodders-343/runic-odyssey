@@ -52,6 +52,9 @@ public class ModDefaultComponents {
         event.modify(ModItems.RAISE_WALL_RUNE.get(), builder -> builder
                 .set(ModDataComponents.SPELL.get(), ModSpells.RAISE_WALL));
 
+        event.modify(ModItems.TUNNEL_BORE_RUNE.get(), builder -> builder
+                .set(ModDataComponents.SPELL.get(), ModSpells.TUNNEL_BORE));
+
         event.modify(ModItems.SIPHON_ESSENCE_RUNE.get(), builder -> builder
                 .set(ModDataComponents.SPELL.get(), ModSpells.SIPHON_ESSENCE));
     }

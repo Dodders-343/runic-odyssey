@@ -114,6 +114,12 @@ public class ModItems {
                             .stacksTo(16)
                             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
+    public static final DeferredItem<RuneItem> TUNNEL_BORE_RUNE =
+            ITEMS.registerItem("tunnel_bore_rune", RuneItem::new,
+                    new Item.Properties()
+                            .stacksTo(16)
+                            .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+
     public static final DeferredItem<RuneItem> SIPHON_ESSENCE_RUNE =
             ITEMS.registerItem("siphon_essence_rune", RuneItem::new,
                     new Item.Properties()

@@ -1,7 +1,6 @@
 package com.dodsleystudio.doddercraft.particle;
 
 import com.dodsleystudio.doddercraft.particle.effect.TickingParticleEffect;
-import net.minecraft.server.level.ServerLevel;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -42,7 +42,7 @@ import static com.dodsleystudio.doddercraft.util.PlayerUtil.isWearingLeather;
 
 public class MeditationSpell implements Spell {
     private static final int COST = 0;
-    private static final int COOLDOWN = 20; // TODO: FINALISE A VALUE WHEN TESTING COMPLETE
+    private static final int COOLDOWN = 400;
     private static final int CASTING_TIME = 200; // 200 for 10 Seconds
 
     @Override

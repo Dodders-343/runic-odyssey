@@ -13,7 +13,6 @@ public class ModSpells {
     // === SAGE SPELLS ===
     public static final ResourceLocation MEDITATION =
             ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "meditation");
-
     public static final ResourceLocation PLANT_GROWTH =
             ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "plant_growth");
 
@@ -28,7 +27,6 @@ public class ModSpells {
     // === STORM SPELLS ===
     public static final ResourceLocation CALL_LIGHTNING =
             ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "call_lightning");
-
     public static final ResourceLocation WINDWALK =
             ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "windwalk");
 
@@ -45,6 +43,8 @@ public class ModSpells {
     // === STONE SPELLS ===
     public static final ResourceLocation RAISE_WALL =
             ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "raise_wall");
+    public static final ResourceLocation TUNNEL_BORE =
+            ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "tunnel_bore");
 
     // === SOUL SPELLS ===
     public static final ResourceLocation SIPHON_ESSENCE =
@@ -67,6 +67,7 @@ public class ModSpells {
         REGISTRY.put(AQUAMORPH, new AquamorphSpell());
 
         REGISTRY.put(RAISE_WALL, new RaiseWallSpell());
+        REGISTRY.put(TUNNEL_BORE, new TunnelBoreSpell());
 
         REGISTRY.put(SIPHON_ESSENCE, new SiphonEssenceSpell());
     }

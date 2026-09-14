@@ -1,7 +1,7 @@
 package com.dodsleystudio.doddercraft.spell.spells;
 
 import com.dodsleystudio.doddercraft.block.ModBlocks;
-import com.dodsleystudio.doddercraft.block.events.SpellIceMeltTracker;
+import com.dodsleystudio.doddercraft.spell.events.SpellIceEventScheduler;
 import com.dodsleystudio.doddercraft.spell.ModEffects;
 import com.dodsleystudio.doddercraft.spell.Spell;
 import com.dodsleystudio.doddercraft.spell.SpellDomain;
@@ -121,7 +121,7 @@ public class FlashFreezeSpell implements Spell {
         }
 
         level.setBlockAndUpdate(pos, ModBlocks.SPELL_ICE.get().defaultBlockState());
-        SpellIceMeltTracker.trackIce(level, pos);
+        SpellIceEventScheduler.trackIce(level, pos);
     }
 
     private void applyFrostEffectToEntity(ServerLevel level, LivingEntity target, int power) {
