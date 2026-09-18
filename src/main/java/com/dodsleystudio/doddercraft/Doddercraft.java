@@ -81,6 +81,7 @@ public class Doddercraft {
             event.accept(ModItems.RAISE_WALL_RUNE);
             event.accept(ModItems.TUNNEL_BORE_RUNE);
             event.accept(ModItems.SIPHON_ESSENCE_RUNE);
+            event.accept(ModItems.BLINDNESS_RUNE);
         }
     }
 }

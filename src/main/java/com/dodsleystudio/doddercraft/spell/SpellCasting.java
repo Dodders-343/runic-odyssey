@@ -1,5 +1,6 @@
 package com.dodsleystudio.doddercraft.spell;
 
+import com.dodsleystudio.doddercraft.spell.util.MobAggroUtil;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -20,6 +21,7 @@ public class SpellCasting {
 
         player.giveExperienceLevels(-cost);
         spell.cast(level, player, power);
+        postCastConditionals(spell, level, player);
 
         return true;
     }
@@ -39,6 +41,7 @@ public class SpellCasting {
 
         player.giveExperienceLevels(-cost);
         spell.castOnEntity(level, player, target, power);
+        postCastConditionals(spell, level, player);
 
         return true;
     }
@@ -55,5 +58,12 @@ public class SpellCasting {
         }
 
         return true;
+    }
+
+    private static void postCastConditionals(Spell spell, ServerLevel level, Player player) {
+        if (spell.getDomain() == SpellDomain.SCULK) {
+            double alertRadius = player.isShiftKeyDown() ? 8.0D : 16.0D;
+            MobAggroUtil.alertNearbyIronGolems(level, player, alertRadius);
+        }
     }
 }

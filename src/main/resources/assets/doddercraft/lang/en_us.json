@@ -14,6 +14,7 @@
   "spell.doddercraft.raise_wall_spell" :  "Raise Wall",
   "spell.doddercraft.tunnel_bore_spell" :  "Tunnel Bore",
   "spell.doddercraft.siphon_essence_spell" :  "Siphon Essence",
+  "spell.doddercraft.blindness_spell" :  "Blindness",
 
   "item.doddercraft.runic_engraver": "Runic Engraver",
   "item.doddercraft.wand": "Wand",
@@ -37,6 +38,7 @@
   "item.doddercraft.raise_wall_rune": "Raise Wall Rune",
   "item.doddercraft.tunnel_bore_rune": "Tunnel Bore Rune",
   "item.doddercraft.siphon_essence_rune": "Siphon Essence Rune",
+  "item.doddercraft.blindness_rune": "Blindness Rune",
 
   "effect.doddercraft.overworld_tether": "Overworld Tether",
   "effect.doddercraft.aquamorphed": "Aquamorphed",
