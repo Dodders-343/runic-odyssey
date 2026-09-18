@@ -1,0 +1,10 @@
+{
+  "type": "doddercraft:runic_engraving",
+  "domain": "SCULK",
+  "catalyst": "minecraft:ink_sac",
+  "result": "doddercraft:blindness_rune",
+  "base_cost": 1,
+  "max_power": 8,
+  "power_scaling": 1.15,
+  "catalyst_per_power": 1
+}
