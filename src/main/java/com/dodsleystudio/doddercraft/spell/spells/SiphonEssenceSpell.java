@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 
 public class SiphonEssenceSpell implements Spell {
     private static final int COST = 0;
-    private static final int COOLDOWN = 20; // Half second cooldown
+    private static final int COOLDOWN = 20;
     private static final int CASTING_TIME = 30;
     private static final double RANGE = 16.0D;
 

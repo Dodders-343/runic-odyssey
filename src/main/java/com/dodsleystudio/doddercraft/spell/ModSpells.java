@@ -49,6 +49,8 @@ public class ModSpells {
     // === SOUL SPELLS ===
     public static final ResourceLocation SIPHON_ESSENCE =
             ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "siphon_essence");
+    public static final ResourceLocation BLINDNESS =
+            ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "blindness");
 
     public static void bootstrap() {
         REGISTRY.put(MEDITATION, new MeditationSpell());
@@ -70,6 +72,7 @@ public class ModSpells {
         REGISTRY.put(TUNNEL_BORE, new TunnelBoreSpell());
 
         REGISTRY.put(SIPHON_ESSENCE, new SiphonEssenceSpell());
+        REGISTRY.put(BLINDNESS, new BlindnessSpell());
     }
 
     public static Spell get(ResourceLocation id) {

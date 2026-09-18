@@ -57,5 +57,8 @@ public class ModDefaultComponents {
 
         event.modify(ModItems.SIPHON_ESSENCE_RUNE.get(), builder -> builder
                 .set(ModDataComponents.SPELL.get(), ModSpells.SIPHON_ESSENCE));
+
+        event.modify(ModItems.BLINDNESS_RUNE.get(), builder -> builder
+                .set(ModDataComponents.SPELL.get(), ModSpells.BLINDNESS));
     }
 }
