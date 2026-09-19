@@ -19,6 +19,8 @@ public class ModSpells {
     // === FLAME SPELLS
     public static final ResourceLocation FIREBALL =
             ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "fireball");
+    public static final ResourceLocation LAVA_BUBBLE =
+            ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "lava_bubble");
 
     // === FROST SPELLS ===
     public static final ResourceLocation FLASH_FREEZE =
@@ -39,6 +41,8 @@ public class ModSpells {
     // === TIDE SPELLS ===
     public static final ResourceLocation AQUAMORPH =
             ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "aquamorph");
+    public static final ResourceLocation WATER_BUBBLE =
+            ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "water_bubble");
 
     // === STONE SPELLS ===
     public static final ResourceLocation RAISE_WALL =
@@ -57,6 +61,7 @@ public class ModSpells {
         REGISTRY.put(PLANT_GROWTH, new PlantGrowthSpell());
 
         REGISTRY.put(FIREBALL, new FireballSpell());
+        REGISTRY.put(LAVA_BUBBLE, new LavaBubbleSpell());
 
         REGISTRY.put(FLASH_FREEZE, new FlashFreezeSpell());
 
@@ -67,6 +72,7 @@ public class ModSpells {
         REGISTRY.put(ENDER_POCKET, new EnderPocketSpell());
 
         REGISTRY.put(AQUAMORPH, new AquamorphSpell());
+        REGISTRY.put(WATER_BUBBLE, new WaterBubbleSpell());
 
         REGISTRY.put(RAISE_WALL, new RaiseWallSpell());
         REGISTRY.put(TUNNEL_BORE, new TunnelBoreSpell());

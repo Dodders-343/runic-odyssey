@@ -12,15 +12,18 @@ import com.dodsleystudio.doddercraft.recipe.ModRecipeTypes;
 import com.dodsleystudio.doddercraft.spell.ModAttachments;
 import com.dodsleystudio.doddercraft.spell.ModEffects;
 import com.dodsleystudio.doddercraft.spell.ModSpells;
+import com.mojang.logging.LogUtils;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
+import org.slf4j.Logger;
 
 @Mod(Doddercraft.MODID)
 public class Doddercraft {
     public static final String MODID = "doddercraft";
+    public static final Logger LOGGER = LogUtils.getLogger();
 
     public Doddercraft(IEventBus modEventBus) {
         // Core content registries
@@ -69,17 +72,27 @@ public class Doddercraft {
 
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
             event.accept(ModItems.WAND);
+
             event.accept(ModItems.MEDITATION_RUNE);
             event.accept(ModItems.PLANT_GROWTH_RUNE);
+
             event.accept(ModItems.FIREBALL_RUNE);
+            event.accept(ModItems.LAVA_BUBBLE_RUNE);
+
             event.accept(ModItems.FLASH_FREEZE_RUNE);
+
             event.accept(ModItems.CALL_LIGHTNING_RUNE);
             event.accept(ModItems.WINDWALK_RUNE);
+
             event.accept(ModItems.NETHER_SHIFT_RUNE);
             event.accept(ModItems.ENDER_POCKET_RUNE);
+
             event.accept(ModItems.AQUAMORPH_RUNE);
+            event.accept(ModItems.WATER_BUBBLE_RUNE);
+
             event.accept(ModItems.RAISE_WALL_RUNE);
             event.accept(ModItems.TUNNEL_BORE_RUNE);
+
             event.accept(ModItems.SIPHON_ESSENCE_RUNE);
             event.accept(ModItems.BLINDNESS_RUNE);
         }

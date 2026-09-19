@@ -72,6 +72,12 @@ public class ModItems {
                             .stacksTo(16)
                             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
 
+    public static final DeferredItem<RuneItem> LAVA_BUBBLE_RUNE =
+            ITEMS.registerItem("lava_bubble_rune", RuneItem::new,
+                    new Item.Properties()
+                            .stacksTo(16)
+                            .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+
     public static final DeferredItem<RuneItem> FLASH_FREEZE_RUNE =
             ITEMS.registerItem("flash_freeze_rune", RuneItem::new,
                     new Item.Properties()
@@ -104,6 +110,12 @@ public class ModItems {
 
     public static final DeferredItem<RuneItem> AQUAMORPH_RUNE =
             ITEMS.registerItem("aquamorph_rune", RuneItem::new,
+                    new Item.Properties()
+                            .stacksTo(16)
+                            .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+
+    public static final DeferredItem<RuneItem> WATER_BUBBLE_RUNE =
+            ITEMS.registerItem("water_bubble_rune", RuneItem::new,
                     new Item.Properties()
                             .stacksTo(16)
                             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));

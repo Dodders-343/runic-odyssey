@@ -1,0 +1,10 @@
+{
+  "type": "doddercraft:runic_engraving",
+  "domain": "FLAME",
+  "catalyst": "minecraft:bubble_coral_fan",
+  "result": "doddercraft:lava_bubble_rune",
+  "base_cost": 1,
+  "max_power": 8,
+  "power_scaling": 1.0,
+  "catalyst_per_power": 1
+}
