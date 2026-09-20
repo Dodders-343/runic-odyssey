@@ -2,10 +2,12 @@ package com.dodsleystudio.doddercraft.block;
 
 import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.block.blocks.RunicEngraverBlock;
+import com.dodsleystudio.doddercraft.block.blocks.SpellAirBlock;
 import com.dodsleystudio.doddercraft.block.blocks.SpellIceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -35,6 +37,19 @@ public class ModBlocks {
                     .isRedstoneConductor((state, level, pos) -> false)
             )
     );
+
+    public static final DeferredBlock<SpellAirBlock> SPELL_AIR = BLOCKS.register("spell_air",
+            () -> new SpellAirBlock(BlockBehaviour.Properties.of()
+                    .noCollission()
+                    .noLootTable()
+                    .replaceable()
+                    .noOcclusion()
+                    .pushReaction(PushReaction.DESTROY)
+                    .isValidSpawn((state, level, pos, type) -> false)
+                    .isRedstoneConductor((state, level, pos) -> false)
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)
+            ));
 
     public static void register(IEventBus modEventBus) {
         BLOCKS.register(modEventBus);

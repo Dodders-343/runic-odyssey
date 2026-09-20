@@ -26,6 +26,12 @@ public class ModEffects {
     public static final DeferredHolder<MobEffect, MobEffect> WINDWALKING =
             MOB_EFFECTS.register("windwalking", WindwalkingEffect::new);
 
+    public static final DeferredHolder<MobEffect, MobEffect> WATER_BUBBLE =
+            MOB_EFFECTS.register("water_bubble", WaterBubbleEffect::new);
+
+    public static final DeferredHolder<MobEffect, MobEffect> LAVA_BUBBLE =
+            MOB_EFFECTS.register("lava_bubble", LavaBubbleEffect::new);
+
     public static void register(IEventBus modEventBus) {
         MOB_EFFECTS.register(modEventBus);
     }

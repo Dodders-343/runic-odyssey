@@ -31,6 +31,9 @@ public class ModDefaultComponents {
         event.modify(ModItems.FIREBALL_RUNE.get(), builder -> builder
                 .set(ModDataComponents.SPELL.get(), ModSpells.FIREBALL));
 
+        event.modify(ModItems.LAVA_BUBBLE_RUNE.get(), builder -> builder
+                .set(ModDataComponents.SPELL.get(), ModSpells.LAVA_BUBBLE));
+
         event.modify(ModItems.FLASH_FREEZE_RUNE.get(), builder -> builder
                 .set(ModDataComponents.SPELL.get(), ModSpells.FLASH_FREEZE));
 
@@ -48,6 +51,9 @@ public class ModDefaultComponents {
 
         event.modify(ModItems.AQUAMORPH_RUNE.get(), builder -> builder
                 .set(ModDataComponents.SPELL.get(), ModSpells.AQUAMORPH));
+
+        event.modify(ModItems.WATER_BUBBLE_RUNE.get(), builder -> builder
+                .set(ModDataComponents.SPELL.get(), ModSpells.WATER_BUBBLE));
 
         event.modify(ModItems.RAISE_WALL_RUNE.get(), builder -> builder
                 .set(ModDataComponents.SPELL.get(), ModSpells.RAISE_WALL));
