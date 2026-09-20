@@ -1,10 +1,10 @@
 package com.dodsleystudio.doddercraft.spell.spells;
 
 import com.dodsleystudio.doddercraft.block.ModBlockTags;
-import com.dodsleystudio.doddercraft.entity.util.BlockLocker;
+import com.dodsleystudio.doddercraft.spell.util.BlockLockerUtil;
 import com.dodsleystudio.doddercraft.spell.Spell;
-import com.dodsleystudio.doddercraft.spell.SpellDomain;
-import com.dodsleystudio.doddercraft.entity.entities.RaisedBlockEntity;
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.entities.RaisedBlockEntity;
 import com.dodsleystudio.doddercraft.spell.util.SpellUtil;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.core.BlockPos;
@@ -128,7 +128,7 @@ public class RaiseWallSpell implements Spell {
 
     private boolean isObstruction(ServerLevel level, BlockPos pos) {
         BlockState state = level.getBlockState(pos);
-        return (!state.getCollisionShape(level, pos).isEmpty() || BlockLocker.blockIsLocked(pos));
+        return (!state.getCollisionShape(level, pos).isEmpty() || BlockLockerUtil.blockIsLocked(pos));
     }
 
     private boolean isSurfaceBendable(ServerLevel level, BlockPos pos) {
@@ -187,7 +187,7 @@ public class RaiseWallSpell implements Spell {
         for (int d = 0; d < maxColumnHeight; d++) {
             BlockPos sourcePos = surfacePos.below(d);
 
-            if (BlockLocker.blockIsLocked(sourcePos)) break;
+            if (BlockLockerUtil.blockIsLocked(sourcePos)) break;
 
             BlockState state = level.getBlockState(sourcePos);
 

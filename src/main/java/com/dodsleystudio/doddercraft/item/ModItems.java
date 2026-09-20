@@ -2,7 +2,10 @@ package com.dodsleystudio.doddercraft.item;
 
 import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.block.ModBlocks;
-import com.dodsleystudio.doddercraft.spell.SpellDomain;
+import com.dodsleystudio.doddercraft.item.items.BlankRuneItem;
+import com.dodsleystudio.doddercraft.item.items.RuneItem;
+import com.dodsleystudio.doddercraft.item.items.WandItem;
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -80,6 +83,12 @@ public class ModItems {
 
     public static final DeferredItem<RuneItem> FLASH_FREEZE_RUNE =
             ITEMS.registerItem("flash_freeze_rune", RuneItem::new,
+                    new Item.Properties()
+                            .stacksTo(16)
+                            .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));
+
+    public static final DeferredItem<RuneItem> FREEZING_SPHERE_RUNE =
+            ITEMS.registerItem("freezing_sphere_rune", RuneItem::new,
                     new Item.Properties()
                             .stacksTo(16)
                             .component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true));

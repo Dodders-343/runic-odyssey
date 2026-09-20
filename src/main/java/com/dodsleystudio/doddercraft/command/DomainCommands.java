@@ -1,7 +1,7 @@
 package com.dodsleystudio.doddercraft.command;
 
-import com.dodsleystudio.doddercraft.spell.ModAttachments;
-import com.dodsleystudio.doddercraft.spell.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.ModSpellAttachments;
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
@@ -45,7 +45,7 @@ public class DomainCommands {
 
     private static int listDomains(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
-        Set<SpellDomain> known = player.getData(ModAttachments.KNOWN_DOMAINS.get());
+        Set<SpellDomain> known = player.getData(ModSpellAttachments.KNOWN_DOMAINS.get());
 
         ctx.getSource().sendSuccess(() -> Component.literal(
                 "Known domains: " + (known.isEmpty() ? "none" : known.toString())
@@ -58,7 +58,7 @@ public class DomainCommands {
 
     private static int resetDomains(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
-        player.setData(ModAttachments.KNOWN_DOMAINS.get(), EnumSet.noneOf(SpellDomain.class));
+        player.setData(ModSpellAttachments.KNOWN_DOMAINS.get(), EnumSet.noneOf(SpellDomain.class));
 
         ctx.getSource().sendSuccess(() -> Component.literal("Known domains reset."), true);
         return 1;
@@ -75,7 +75,7 @@ public class DomainCommands {
             return 0;
         }
 
-        ModAttachments.addKnownDomain(player, domain);
+        ModSpellAttachments.addKnownDomain(player, domain);
 
         ctx.getSource().sendSuccess(() -> Component.literal("Added domain: " + domain), true);
         return 1;
@@ -92,9 +92,9 @@ public class DomainCommands {
             return 0;
         }
 
-        Set<SpellDomain> current = new HashSet<>(player.getData(ModAttachments.KNOWN_DOMAINS.get()));
+        Set<SpellDomain> current = new HashSet<>(player.getData(ModSpellAttachments.KNOWN_DOMAINS.get()));
         current.remove(domain);
-        player.setData(ModAttachments.KNOWN_DOMAINS.get(), current);
+        player.setData(ModSpellAttachments.KNOWN_DOMAINS.get(), current);
 
         ctx.getSource().sendSuccess(() -> Component.literal("Removed domain: " + domain), true);
         return 1;

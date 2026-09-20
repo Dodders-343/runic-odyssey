@@ -1,9 +1,9 @@
 package com.dodsleystudio.doddercraft.spell.spells;
 
-import com.dodsleystudio.doddercraft.spell.ModEffects;
+import com.dodsleystudio.doddercraft.spell.ModSpellEffects;
 import com.dodsleystudio.doddercraft.spell.Spell;
-import com.dodsleystudio.doddercraft.spell.SpellCastModeEnum;
-import com.dodsleystudio.doddercraft.spell.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.data.SpellCastModeEnum;
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
 import com.dodsleystudio.doddercraft.particle.ParticleShapeUtil;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.core.particles.ParticleTypes;
@@ -78,6 +78,6 @@ public class AquamorphSpell implements Spell {
         int durationCalc = EFFECT_DURATION * power;
         int amplifier = Math.min((power-1)/3, MAX_AMPLIFIER);
 
-        target.addEffect(new MobEffectInstance(ModEffects.AQUAMORPHED, durationCalc, amplifier));
+        target.addEffect(new MobEffectInstance(ModSpellEffects.AQUAMORPHED, durationCalc, amplifier));
     }
 }

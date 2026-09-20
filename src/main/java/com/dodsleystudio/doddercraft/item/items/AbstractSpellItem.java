@@ -1,7 +1,8 @@
-package com.dodsleystudio.doddercraft.item;
+package com.dodsleystudio.doddercraft.item.items;
 
 import com.dodsleystudio.doddercraft.ModDataComponents;
 import com.dodsleystudio.doddercraft.spell.*;
+import com.dodsleystudio.doddercraft.spell.data.SpellCastModeEnum;
 import com.dodsleystudio.doddercraft.spell.util.SpellUtil;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;

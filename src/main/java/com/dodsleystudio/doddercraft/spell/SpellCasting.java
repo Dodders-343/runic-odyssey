@@ -1,5 +1,6 @@
 package com.dodsleystudio.doddercraft.spell;
 
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
 import com.dodsleystudio.doddercraft.spell.util.MobAggroUtil;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.network.chat.Component;

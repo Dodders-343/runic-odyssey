@@ -1,5 +1,6 @@
 package com.dodsleystudio.doddercraft.spell;
 
+import com.dodsleystudio.doddercraft.spell.data.SpellCastModeEnum;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import java.util.HashMap;

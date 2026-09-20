@@ -6,6 +6,6 @@ import net.minecraft.world.effect.MobEffectCategory;
 public class FrozenEffect extends MobEffect {
 
     public FrozenEffect() {
-        super(MobEffectCategory.NEUTRAL, 0xC1ECF6);
+        super(MobEffectCategory.HARMFUL, 0xC1ECF6);
     }
 }

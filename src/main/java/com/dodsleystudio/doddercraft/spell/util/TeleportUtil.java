@@ -1,6 +1,6 @@
 package com.dodsleystudio.doddercraft.spell.util;
 
-import com.dodsleystudio.doddercraft.spell.ModAttachments;
+import com.dodsleystudio.doddercraft.spell.ModSpellAttachments;
 import com.dodsleystudio.doddercraft.spell.data.ReturnLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -77,7 +77,7 @@ public class TeleportUtil {
         int z = (int) (target.getZ() * scale);
         BlockPos safePos = findSafePos(destLevel, x, z);
 
-        target.setData(ModAttachments.RETURN_LOCATION.get(),
+        target.setData(ModSpellAttachments.RETURN_LOCATION.get(),
                 new ReturnLocation(level.dimension(), target.blockPosition(), target.getYRot(), target.getXRot()));
 
         teleport(level, destLevel, target, safePos, target.getYRot(), target.getXRot());
@@ -87,7 +87,7 @@ public class TeleportUtil {
 
     /** Reads the remembered ReturnLocation, teleports back there, and clears the tether. */
     public static void returnHome(LivingEntity target, Holder<MobEffect> tetherEffect) {
-        ReturnLocation home = target.getData(ModAttachments.RETURN_LOCATION.get());
+        ReturnLocation home = target.getData(ModSpellAttachments.RETURN_LOCATION.get());
         ServerLevel awayLevel = (ServerLevel) target.level();
 
         MinecraftServer server = awayLevel.getServer();

@@ -1,6 +1,6 @@
-package com.dodsleystudio.doddercraft.entity.renderers;
+package com.dodsleystudio.doddercraft.client.renderers;
 
-import com.dodsleystudio.doddercraft.entity.entities.RaisedBlockEntity;
+import com.dodsleystudio.doddercraft.spell.entities.RaisedBlockEntity;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.ItemBlockRenderTypes;

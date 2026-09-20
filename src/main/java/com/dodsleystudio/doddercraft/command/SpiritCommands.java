@@ -1,6 +1,6 @@
 package com.dodsleystudio.doddercraft.command;
 
-import com.dodsleystudio.doddercraft.spell.ModAttachments;
+import com.dodsleystudio.doddercraft.spell.ModSpellAttachments;
 import com.dodsleystudio.doddercraft.spell.data.SpiritualData;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
@@ -27,7 +27,7 @@ public class SpiritCommands {
 
     private static int showSummary(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
-        SpiritualData data = player.getData(ModAttachments.SPIRITUAL_DATA);
+        SpiritualData data = player.getData(ModSpellAttachments.SPIRITUAL_DATA);
 
         ctx.getSource().sendSuccess(() -> Component.literal(
                 "Enlightenment: " + data.getEnlightenment() + " / " + data.getMaxEnlightenment()
@@ -40,7 +40,7 @@ public class SpiritCommands {
 
     private static int resetAll(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
-        SpiritualData data = player.getData(ModAttachments.SPIRITUAL_DATA);
+        SpiritualData data = player.getData(ModSpellAttachments.SPIRITUAL_DATA);
 
         data.setCorruption(0);
         data.setEnlightenment(0);
@@ -65,7 +65,7 @@ public class SpiritCommands {
 
     private static int showCorruption(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
-        SpiritualData data = player.getData(ModAttachments.SPIRITUAL_DATA);
+        SpiritualData data = player.getData(ModSpellAttachments.SPIRITUAL_DATA);
 
         ctx.getSource().sendSuccess(() -> Component.literal(
                 "Corruption: " + data.getCorruption() + " / " + data.getMaxCorruption()
@@ -78,7 +78,7 @@ public class SpiritCommands {
     private static int setCorruption(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
         int amount = IntegerArgumentType.getInteger(ctx, "amount");
-        SpiritualData data = player.getData(ModAttachments.SPIRITUAL_DATA);
+        SpiritualData data = player.getData(ModSpellAttachments.SPIRITUAL_DATA);
 
         data.setCorruption(amount);
 
@@ -89,7 +89,7 @@ public class SpiritCommands {
     private static int addCorruption(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
         int amount = IntegerArgumentType.getInteger(ctx, "amount");
-        SpiritualData data = player.getData(ModAttachments.SPIRITUAL_DATA);
+        SpiritualData data = player.getData(ModSpellAttachments.SPIRITUAL_DATA);
 
         data.addCorruption(amount);
 
@@ -102,7 +102,7 @@ public class SpiritCommands {
 
     private static int resetCorruption(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
-        SpiritualData data = player.getData(ModAttachments.SPIRITUAL_DATA);
+        SpiritualData data = player.getData(ModSpellAttachments.SPIRITUAL_DATA);
 
         data.setCorruption(0);
 
@@ -126,7 +126,7 @@ public class SpiritCommands {
 
     private static int showEnlightenment(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
-        SpiritualData data = player.getData(ModAttachments.SPIRITUAL_DATA);
+        SpiritualData data = player.getData(ModSpellAttachments.SPIRITUAL_DATA);
 
         ctx.getSource().sendSuccess(() -> Component.literal(
                 "Enlightenment: " + data.getEnlightenment() + " / " + data.getMaxEnlightenment()
@@ -138,7 +138,7 @@ public class SpiritCommands {
     private static int setEnlightenment(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
         int amount = IntegerArgumentType.getInteger(ctx, "amount");
-        SpiritualData data = player.getData(ModAttachments.SPIRITUAL_DATA);
+        SpiritualData data = player.getData(ModSpellAttachments.SPIRITUAL_DATA);
 
         data.setEnlightenment(amount);
 
@@ -149,7 +149,7 @@ public class SpiritCommands {
     private static int addEnlightenment(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
         int amount = IntegerArgumentType.getInteger(ctx, "amount");
-        SpiritualData data = player.getData(ModAttachments.SPIRITUAL_DATA);
+        SpiritualData data = player.getData(ModSpellAttachments.SPIRITUAL_DATA);
 
         data.addEnlightenment(amount);
 
@@ -162,7 +162,7 @@ public class SpiritCommands {
 
     private static int resetEnlightenment(com.mojang.brigadier.context.CommandContext<CommandSourceStack> ctx) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer player = ctx.getSource().getPlayerOrException();
-        SpiritualData data = player.getData(ModAttachments.SPIRITUAL_DATA);
+        SpiritualData data = player.getData(ModSpellAttachments.SPIRITUAL_DATA);
 
         data.setEnlightenment(0);
 

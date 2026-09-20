@@ -2,6 +2,7 @@ package com.dodsleystudio.doddercraft.spell;
 
 import com.dodsleystudio.doddercraft.spell.data.EssenceData;
 import com.dodsleystudio.doddercraft.spell.data.ReturnLocation;
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
 import com.dodsleystudio.doddercraft.spell.data.SpiritualData;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
@@ -14,7 +15,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Supplier;
 
-public class ModAttachments {
+public class ModSpellAttachments {
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENT_TYPES =
             DeferredRegister.create(NeoForgeRegistries.Keys.ATTACHMENT_TYPES, "doddercraft");
 

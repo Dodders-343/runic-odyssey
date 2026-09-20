@@ -4,11 +4,11 @@ import com.dodsleystudio.doddercraft.advancements.ModCriteriaTriggers;
 import com.dodsleystudio.doddercraft.biome.ModBiomeTags;
 import com.dodsleystudio.doddercraft.particle.ParticleEffectManager;
 import com.dodsleystudio.doddercraft.particle.ParticleShapeUtil;
-import com.dodsleystudio.doddercraft.particle.effect.HelixRisingEffect;
-import com.dodsleystudio.doddercraft.spell.ModAttachments;
+import com.dodsleystudio.doddercraft.particle.effect.HelixEffect;
+import com.dodsleystudio.doddercraft.spell.ModSpellAttachments;
 import com.dodsleystudio.doddercraft.spell.Spell;
-import com.dodsleystudio.doddercraft.spell.SpellDomain;
-import com.dodsleystudio.doddercraft.spell.data.SpiritualData;
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.util.FrostDomainUtil;
 import com.dodsleystudio.doddercraft.util.PlayerUtil;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.core.BlockPos;
@@ -58,7 +58,7 @@ public class MeditationSpell implements Spell {
             List<BlockPos> flames = checkFlameConditions(level, serverPlayer);
             boolean isInNether = level.dimension() == Level.NETHER;
 
-            if (!ModAttachments.hasKnownDomain(serverPlayer, SpellDomain.FLAME)
+            if (!ModSpellAttachments.hasKnownDomain(serverPlayer, SpellDomain.FLAME)
                     && (!flames.isEmpty() || isInNether)) {
                 handleFlameUnlock(level, serverPlayer, flames);
                 return;
@@ -114,14 +114,14 @@ public class MeditationSpell implements Spell {
 
             List<BlockPos> flames = checkFlameConditions(level, serverPlayer);
             boolean isInNether = level.dimension() == Level.NETHER;
-            if (!ModAttachments.hasKnownDomain(serverPlayer, SpellDomain.FLAME)
+            if (!ModSpellAttachments.hasKnownDomain(serverPlayer, SpellDomain.FLAME)
                     && (!flames.isEmpty() || isInNether)) {
                 chargeUpDomainParticleEffect(level, serverPlayer, ParticleTypes.SMALL_FLAME, progress, seed);
                 return;
             }
 
             if (checkFrostConditions(level, serverPlayer)) {
-                applyArtificialFreeze(serverPlayer);
+                FrostDomainUtil.applyArtificialFreeze(serverPlayer, 4);
                 chargeUpDomainParticleEffect(level, serverPlayer, ParticleTypes.SNOWFLAKE, progress, seed);
                 return;
             }
@@ -188,13 +188,13 @@ public class MeditationSpell implements Spell {
 
     // === SAGE DOMAIN ===
     private boolean checkSageConditions(ServerLevel level, ServerPlayer player) {
-        return !ModAttachments.hasKnownDomain(player, SpellDomain.SAGE)
+        return !ModSpellAttachments.hasKnownDomain(player, SpellDomain.SAGE)
                 && level.dimension() == Level.OVERWORLD;
     }
 
     private void handleSageUnlock(ServerLevel level, ServerPlayer player) {
         // Mechanical
-        ModAttachments.addKnownDomain(player, SpellDomain.SAGE);
+        ModSpellAttachments.addKnownDomain(player, SpellDomain.SAGE);
         ModCriteriaTriggers.SAGE_KNOWLEDGE_GAINED.get().trigger(player);
 
         // Visual
@@ -213,7 +213,7 @@ public class MeditationSpell implements Spell {
     private List<BlockPos> checkFlameConditions(ServerLevel level, ServerPlayer player) {
         List<BlockPos> matches = new ArrayList<>();
 
-        if (ModAttachments.hasKnownDomain(player, SpellDomain.FLAME)) {
+        if (ModSpellAttachments.hasKnownDomain(player, SpellDomain.FLAME)) {
             return matches; // already known, nothing to check
         }
 
@@ -253,7 +253,7 @@ public class MeditationSpell implements Spell {
 
         if (flames.size() >= 4 || level.dimension() == Level.NETHER) {
             // Mechanical
-            ModAttachments.addKnownDomain(player, SpellDomain.FLAME);
+            ModSpellAttachments.addKnownDomain(player, SpellDomain.FLAME);
             ModCriteriaTriggers.FLAME_KNOWLEDGE_GAINED.get().trigger(player);
 
             // Visual
@@ -276,7 +276,7 @@ public class MeditationSpell implements Spell {
 
     // === FROST DOMAIN ===
     private boolean checkFrostConditions(ServerLevel level, ServerPlayer player) {
-        if (ModAttachments.hasKnownDomain(player, SpellDomain.FROST)) {
+        if (ModSpellAttachments.hasKnownDomain(player, SpellDomain.FROST)) {
             return false; // already known, nothing to check
         }
 
@@ -296,7 +296,7 @@ public class MeditationSpell implements Spell {
 
     private void handleFrostUnlock(ServerLevel level, ServerPlayer player) {
         // Mechanical
-        ModAttachments.addKnownDomain(player, SpellDomain.FROST);
+        ModSpellAttachments.addKnownDomain(player, SpellDomain.FROST);
         ModCriteriaTriggers.FROST_KNOWLEDGE_GAINED.get().trigger(player);
 
         // Visual
@@ -313,7 +313,7 @@ public class MeditationSpell implements Spell {
 
     // === STORM DOMAIN ===
     private boolean checkStormConditions(ServerLevel level, ServerPlayer player) {
-        if (ModAttachments.hasKnownDomain(player, SpellDomain.STORM)) {
+        if (ModSpellAttachments.hasKnownDomain(player, SpellDomain.STORM)) {
             return false; // already known, nothing to check
         }
 
@@ -329,7 +329,7 @@ public class MeditationSpell implements Spell {
 
     private void handleStormUnlock(ServerLevel level, ServerPlayer player) {
         // Mechanical
-        ModAttachments.addKnownDomain(player, SpellDomain.STORM);
+        ModSpellAttachments.addKnownDomain(player, SpellDomain.STORM);
         ModCriteriaTriggers.STORM_KNOWLEDGE_GAINED.get().trigger(player);
 
         // Visual
@@ -353,7 +353,7 @@ public class MeditationSpell implements Spell {
 
     // === TIDE DOMAIN ===
     private boolean checkTideConditions(ServerLevel level, ServerPlayer player) {
-        if (ModAttachments.hasKnownDomain(player, SpellDomain.TIDE)) {
+        if (ModSpellAttachments.hasKnownDomain(player, SpellDomain.TIDE)) {
             return false; // already known, nothing to check
         }
 
@@ -367,7 +367,7 @@ public class MeditationSpell implements Spell {
 
     private void handleTideUnlock(ServerLevel level, ServerPlayer player) {
         // Mechanical
-        ModAttachments.addKnownDomain(player, SpellDomain.TIDE);
+        ModSpellAttachments.addKnownDomain(player, SpellDomain.TIDE);
         ModCriteriaTriggers.TIDE_KNOWLEDGE_GAINED.get().trigger(player);
 
         // Visual
@@ -384,7 +384,7 @@ public class MeditationSpell implements Spell {
 
     // === STONE DOMAIN ===
     private boolean checkStoneConditions(ServerLevel level, ServerPlayer player) {
-        if (ModAttachments.hasKnownDomain(player, SpellDomain.STONE)) {
+        if (ModSpellAttachments.hasKnownDomain(player, SpellDomain.STONE)) {
             return false; // already known, nothing to check
         }
 
@@ -399,7 +399,7 @@ public class MeditationSpell implements Spell {
 
     private void handleStoneUnlock(ServerLevel level, ServerPlayer player) {
         // Mechanical
-        ModAttachments.addKnownDomain(player, SpellDomain.STONE);
+        ModSpellAttachments.addKnownDomain(player, SpellDomain.STONE);
         ModCriteriaTriggers.STONE_KNOWLEDGE_GAINED.get().trigger(player);
 
         // Visual
@@ -420,7 +420,7 @@ public class MeditationSpell implements Spell {
 
     // === VOID DOMAIN ===
     private boolean checkVoidConditions(ServerLevel level, ServerPlayer player) {
-        if (ModAttachments.hasKnownDomain(player, SpellDomain.VOID)) {
+        if (ModSpellAttachments.hasKnownDomain(player, SpellDomain.VOID)) {
             return false; // already known, nothing to check
         }
 
@@ -444,7 +444,7 @@ public class MeditationSpell implements Spell {
 
     private void handleVoidUnlock(ServerLevel level, ServerPlayer player) {
         // Mechanical
-        ModAttachments.addKnownDomain(player, SpellDomain.VOID);
+        ModSpellAttachments.addKnownDomain(player, SpellDomain.VOID);
         ModCriteriaTriggers.VOID_KNOWLEDGE_GAINED.get().trigger(player);
 
         // Visual
@@ -461,7 +461,7 @@ public class MeditationSpell implements Spell {
 
     // === SCULK DOMAIN ===
     private boolean checkSculkConditions(ServerLevel level, ServerPlayer player) {
-        if (ModAttachments.hasKnownDomain(player, SpellDomain.SCULK)) {
+        if (ModSpellAttachments.hasKnownDomain(player, SpellDomain.SCULK)) {
             return false; // already known, nothing to check
         }
 
@@ -479,7 +479,7 @@ public class MeditationSpell implements Spell {
 
     private void handleSculkUnlock(ServerLevel level, ServerPlayer player) {
         // Mechanical
-        ModAttachments.addKnownDomain(player, SpellDomain.SCULK);
+        ModSpellAttachments.addKnownDomain(player, SpellDomain.SCULK);
         ModCriteriaTriggers.SCULK_KNOWLEDGE_GAINED.get().trigger(player);
 
         // Visual
@@ -502,7 +502,7 @@ public class MeditationSpell implements Spell {
     }
 
     private void unlockDomainParticleEffect(ServerLevel level, ServerPlayer player, ParticleOptions particle) {
-        ParticleEffectManager.register(new HelixRisingEffect(
+        ParticleEffectManager.register(new HelixEffect(
                 level,
                 player.position(),
                 0.75D,
@@ -516,15 +516,6 @@ public class MeditationSpell implements Spell {
         ));
     }
 
-    private void applyArtificialFreeze(ServerPlayer serverPlayer) {
-        int ticksToFreeze = serverPlayer.getTicksRequiredToFreeze();
-        int current = serverPlayer.getTicksFrozen();
-        int increment = 4;
-
-        serverPlayer.setTicksFrozen(Math.min(current + increment, ticksToFreeze));
-        serverPlayer.setIsInPowderSnow(true);
-    }
-
     private void playUnlockSound(ServerLevel level, ServerPlayer player, SpellDomain domain) {
         float pitch = SoundShapeUtil.randomPitch(level);
         level.playSound(null, player.getX(), player.getY(), player.getZ(),
@@ -532,13 +523,13 @@ public class MeditationSpell implements Spell {
     }
 
     private void grantUnlockDomainHint(ServerPlayer player) {
-        int domainCount = ModAttachments.countKnownDomains(player);
+        int domainCount = ModSpellAttachments.countKnownDomains(player);
         if (domainCount >= 8) {
             player.displayClientMessage(Component.translatable("message.doddercraft.all_domains_unlocked"), false);
             return;
         }
 
-        if (!ModAttachments.hasKnownDomain(player, SpellDomain.FLAME)) {
+        if (!ModSpellAttachments.hasKnownDomain(player, SpellDomain.FLAME)) {
             player.displayClientMessage(
                     Component.translatable("advancement.doddercraft.unlock_flame_domain.description").withStyle(SpellDomain.FLAME.getColor()),
                     false
@@ -546,7 +537,7 @@ public class MeditationSpell implements Spell {
             return;
         }
 
-        if (!ModAttachments.hasKnownDomain(player, SpellDomain.FROST)) {
+        if (!ModSpellAttachments.hasKnownDomain(player, SpellDomain.FROST)) {
             player.displayClientMessage(
                     Component.translatable("advancement.doddercraft.unlock_frost_domain.description").withStyle(SpellDomain.FROST.getColor()),
                     false
@@ -554,7 +545,7 @@ public class MeditationSpell implements Spell {
             return;
         }
 
-        if (!ModAttachments.hasKnownDomain(player, SpellDomain.STORM)) {
+        if (!ModSpellAttachments.hasKnownDomain(player, SpellDomain.STORM)) {
             player.displayClientMessage(
                     Component.translatable("advancement.doddercraft.unlock_storm_domain.description").withStyle(SpellDomain.STORM.getColor()),
                     false
@@ -562,7 +553,7 @@ public class MeditationSpell implements Spell {
             return;
         }
 
-        if (!ModAttachments.hasKnownDomain(player, SpellDomain.TIDE)) {
+        if (!ModSpellAttachments.hasKnownDomain(player, SpellDomain.TIDE)) {
             player.displayClientMessage(
                     Component.translatable("advancement.doddercraft.unlock_tide_domain.description").withStyle(SpellDomain.TIDE.getColor()),
                     false
@@ -570,7 +561,7 @@ public class MeditationSpell implements Spell {
             return;
         }
 
-        if (!ModAttachments.hasKnownDomain(player, SpellDomain.STONE)) {
+        if (!ModSpellAttachments.hasKnownDomain(player, SpellDomain.STONE)) {
             player.displayClientMessage(
                     Component.translatable("advancement.doddercraft.unlock_stone_domain.description").withStyle(SpellDomain.STONE.getColor()),
                     false
@@ -578,7 +569,7 @@ public class MeditationSpell implements Spell {
             return;
         }
 
-        if (!ModAttachments.hasKnownDomain(player, SpellDomain.VOID)) {
+        if (!ModSpellAttachments.hasKnownDomain(player, SpellDomain.VOID)) {
             player.displayClientMessage(
                     Component.translatable("advancement.doddercraft.unlock_void_domain.description").withStyle(SpellDomain.VOID.getColor()),
                     false
@@ -586,7 +577,7 @@ public class MeditationSpell implements Spell {
             return;
         }
 
-        if (domainCount == 7 && !ModAttachments.hasKnownDomain(player, SpellDomain.SCULK)) {
+        if (domainCount == 7 && !ModSpellAttachments.hasKnownDomain(player, SpellDomain.SCULK)) {
             player.displayClientMessage(
                     Component.translatable("advancement.doddercraft.unlock_sculk_domain.description").withStyle(SpellDomain.SCULK.getColor()),
                     false

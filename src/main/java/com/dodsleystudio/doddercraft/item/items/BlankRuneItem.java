@@ -1,6 +1,6 @@
-package com.dodsleystudio.doddercraft.item;
+package com.dodsleystudio.doddercraft.item.items;
 
-import com.dodsleystudio.doddercraft.spell.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
 import net.minecraft.world.item.Item;
 
 public class BlankRuneItem extends Item {

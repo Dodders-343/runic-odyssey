@@ -1,5 +1,7 @@
 package com.dodsleystudio.doddercraft.spell;
 
+import com.dodsleystudio.doddercraft.spell.data.SpellCastModeEnum;
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;

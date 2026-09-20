@@ -1,7 +1,7 @@
 package com.dodsleystudio.doddercraft.recipe;
 
 import com.dodsleystudio.doddercraft.recipe.data.RunicEngravingRecipe;
-import com.dodsleystudio.doddercraft.spell.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;

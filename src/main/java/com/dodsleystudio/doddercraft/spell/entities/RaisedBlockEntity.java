@@ -1,7 +1,7 @@
-package com.dodsleystudio.doddercraft.entity.entities;
+package com.dodsleystudio.doddercraft.spell.entities;
 
-import com.dodsleystudio.doddercraft.entity.ModEntities;
-import com.dodsleystudio.doddercraft.entity.util.BlockLocker;
+import com.dodsleystudio.doddercraft.spell.ModSpellEntities;
+import com.dodsleystudio.doddercraft.spell.util.BlockLockerUtil;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
@@ -44,7 +44,7 @@ public class RaisedBlockEntity extends Entity {
     }
 
     public static RaisedBlockEntity create(Level level, BlockPos originalPos, BlockPos targetPos, BlockState blockState, int delayTicks) {
-        RaisedBlockEntity entity = new RaisedBlockEntity(ModEntities.RAISED_BLOCK.get(), level);
+        RaisedBlockEntity entity = new RaisedBlockEntity(ModSpellEntities.RAISED_BLOCK.get(), level);
         entity.originalPos = originalPos;
         entity.targetPos = targetPos;
         entity.baseY = originalPos.getY();
@@ -52,8 +52,8 @@ public class RaisedBlockEntity extends Entity {
         entity.setPos(originalPos.getX() + 0.5, entity.baseY, originalPos.getZ() + 0.5);
         entity.entityData.set(DATA_BLOCK_STATE, blockState);
 
-        BlockLocker.lockBlock(originalPos);
-        BlockLocker.lockBlock(targetPos);
+        BlockLockerUtil.lockBlock(originalPos);
+        BlockLockerUtil.lockBlock(targetPos);
 
         return entity;
     }
@@ -124,8 +124,8 @@ public class RaisedBlockEntity extends Entity {
                 if (progress >= 1.0) {
                     level().setBlockAndUpdate(originalPos, getRenderState());
 
-                    BlockLocker.unlockBlock(originalPos);
-                    BlockLocker.unlockBlock(targetPos);
+                    BlockLockerUtil.unlockBlock(originalPos);
+                    BlockLockerUtil.unlockBlock(targetPos);
 
                     discard();
                 }

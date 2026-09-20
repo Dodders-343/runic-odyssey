@@ -2,7 +2,7 @@ package com.dodsleystudio.doddercraft.recipe;
 
 import com.dodsleystudio.doddercraft.recipe.data.PowerCurve;
 import com.dodsleystudio.doddercraft.recipe.data.RunicEngravingRecipe;
-import com.dodsleystudio.doddercraft.spell.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;

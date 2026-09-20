@@ -1,4 +1,4 @@
-package com.dodsleystudio.doddercraft.spell;
+package com.dodsleystudio.doddercraft.spell.data;
 
 public enum SpellCastModeEnum {
     SELF,

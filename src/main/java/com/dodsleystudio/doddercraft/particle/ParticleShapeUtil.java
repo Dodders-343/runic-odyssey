@@ -263,4 +263,31 @@ public class ParticleShapeUtil {
             level.sendParticles(particle, x, y, z, 1, 0, 0, 0, 0);
         }
     }
+
+    /**
+     * Draws particles scattered uniformly throughout a sphere's volume (not just its
+     * surface), using a random point each call per particle. Intended to be called
+     * periodically (e.g. every few ticks) for an ambient cloud effect around a
+     * point, rather than for a shape that needs a stable path over time.
+     *
+     * @param center     the center of the sphere.
+     * @param radius     radius of the sphere particles are scattered within.
+     * @param pointCount number of particles to draw this call.
+     * @param particle   the particle type to draw.
+     */
+    public static void ambientSphereAt(ServerLevel level, Vec3 center, double radius, int pointCount, ParticleOptions particle) {
+        RandomSource random = level.random;
+
+        for (int i = 0; i < pointCount; i++) {
+            double theta = random.nextDouble() * Math.PI * 2.0D;
+            double phi = Math.acos(2.0D * random.nextDouble() - 1.0D);
+            double r = radius * Math.cbrt(random.nextDouble());
+
+            double x = center.x + r * Math.sin(phi) * Math.cos(theta);
+            double y = center.y + r * Math.sin(phi) * Math.sin(theta);
+            double z = center.z + r * Math.cos(phi);
+
+            level.sendParticles(particle, x, y, z, 1, 0, 0, 0, 0.005D);
+        }
+    }
 }

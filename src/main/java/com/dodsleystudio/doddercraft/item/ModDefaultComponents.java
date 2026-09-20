@@ -1,6 +1,7 @@
 package com.dodsleystudio.doddercraft.item;
 
 import com.dodsleystudio.doddercraft.ModDataComponents;
+import com.dodsleystudio.doddercraft.item.items.RuneItem;
 import com.dodsleystudio.doddercraft.spell.ModSpells;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.Item;
@@ -36,6 +37,9 @@ public class ModDefaultComponents {
 
         event.modify(ModItems.FLASH_FREEZE_RUNE.get(), builder -> builder
                 .set(ModDataComponents.SPELL.get(), ModSpells.FLASH_FREEZE));
+
+        event.modify(ModItems.FREEZING_SPHERE_RUNE.get(), builder -> builder
+                .set(ModDataComponents.SPELL.get(), ModSpells.FREEZING_SPHERE));
 
         event.modify(ModItems.CALL_LIGHTNING_RUNE.get(), builder -> builder
                 .set(ModDataComponents.SPELL.get(), ModSpells.CALL_LIGHTNING));

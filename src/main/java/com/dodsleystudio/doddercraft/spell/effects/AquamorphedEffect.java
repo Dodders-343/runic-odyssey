@@ -1,7 +1,6 @@
 package com.dodsleystudio.doddercraft.spell.effects;
 
-import com.dodsleystudio.doddercraft.spell.ModEffects;
-import net.minecraft.server.level.ServerLevel;
+import com.dodsleystudio.doddercraft.spell.ModSpellEffects;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -44,7 +43,7 @@ public class AquamorphedEffect extends MobEffect {
         }
 
         if (amplifier < 2) {
-            entity.addEffect(new MobEffectInstance(ModEffects.LANDSICKNESS,60, 0, true, true, true));
+            entity.addEffect(new MobEffectInstance(ModSpellEffects.LANDSICKNESS,60, 0, true, true, true));
         }
 
         return true;

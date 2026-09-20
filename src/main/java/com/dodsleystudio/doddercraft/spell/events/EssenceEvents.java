@@ -1,7 +1,7 @@
 package com.dodsleystudio.doddercraft.spell.events;
 
 import com.dodsleystudio.doddercraft.Doddercraft;
-import com.dodsleystudio.doddercraft.spell.ModAttachments;
+import com.dodsleystudio.doddercraft.spell.ModSpellAttachments;
 import com.dodsleystudio.doddercraft.spell.data.EssenceData;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.animal.Animal;
@@ -25,12 +25,12 @@ public class EssenceEvents {
             return;
         }
 
-        if (livingEntity.hasData(ModAttachments.ESSENCE_DATA)) {
+        if (livingEntity.hasData(ModSpellAttachments.ESSENCE_DATA)) {
             return;
         }
 
         EssenceData data =
-                livingEntity.getData(ModAttachments.ESSENCE_DATA);
+                livingEntity.getData(ModSpellAttachments.ESSENCE_DATA);
 
         data.setEssence(getInitialEssence(livingEntity));
     }

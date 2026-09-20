@@ -1,7 +1,7 @@
 package com.dodsleystudio.doddercraft.spell.events;
 
 import com.dodsleystudio.doddercraft.Doddercraft;
-import com.dodsleystudio.doddercraft.spell.ModEffects;
+import com.dodsleystudio.doddercraft.spell.ModSpellEffects;
 import com.dodsleystudio.doddercraft.spell.util.TeleportUtil;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -22,14 +22,14 @@ public class TetherEvents {
             return;
         }
 
-        TeleportUtil.returnHome(target, ModEffects.OVERWORLD_TETHER);
+        TeleportUtil.returnHome(target, ModSpellEffects.OVERWORLD_TETHER);
     }
 
     @SubscribeEvent
     public static void onDimensionChange(PlayerEvent.PlayerChangedDimensionEvent event) {
         Player player = event.getEntity();
-        if (event.getTo() == Level.OVERWORLD && player.hasEffect(ModEffects.OVERWORLD_TETHER)) {
-            player.removeEffect(ModEffects.OVERWORLD_TETHER);
+        if (event.getTo() == Level.OVERWORLD && player.hasEffect(ModSpellEffects.OVERWORLD_TETHER)) {
+            player.removeEffect(ModSpellEffects.OVERWORLD_TETHER);
         }
     }
 
@@ -39,7 +39,7 @@ public class TetherEvents {
     }
 
     private static boolean isNotTetherEffect(MobEffectEvent event) {
-        return event.getEffectInstance() == null || !event.getEffectInstance().getEffect().is(ModEffects.OVERWORLD_TETHER.getKey());
+        return event.getEffectInstance() == null || !event.getEffectInstance().getEffect().is(ModSpellEffects.OVERWORLD_TETHER.getKey());
     }
 
 }
