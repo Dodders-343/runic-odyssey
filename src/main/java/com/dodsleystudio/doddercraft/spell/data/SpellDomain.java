@@ -1,4 +1,4 @@
-package com.dodsleystudio.doddercraft.spell;
+package com.dodsleystudio.doddercraft.spell.data;
 
 import com.dodsleystudio.doddercraft.ModSounds;
 import com.mojang.serialization.Codec;

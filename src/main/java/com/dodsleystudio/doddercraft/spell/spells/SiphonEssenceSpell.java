@@ -1,9 +1,9 @@
 package com.dodsleystudio.doddercraft.spell.spells;
 
-import com.dodsleystudio.doddercraft.spell.ModAttachments;
+import com.dodsleystudio.doddercraft.spell.ModSpellAttachments;
 import com.dodsleystudio.doddercraft.spell.Spell;
-import com.dodsleystudio.doddercraft.spell.SpellCastModeEnum;
-import com.dodsleystudio.doddercraft.spell.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.data.SpellCastModeEnum;
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
 import com.dodsleystudio.doddercraft.spell.data.EssenceData;
 import com.dodsleystudio.doddercraft.spell.util.ExperienceCalcUtil;
 import com.dodsleystudio.doddercraft.particle.ParticleShapeUtil;
@@ -62,7 +62,7 @@ public class SiphonEssenceSpell implements Spell {
         }
 
         // Build corruption as a Sculk spell
-        caster.getData(ModAttachments.SPIRITUAL_DATA).addCorruption(power);
+        caster.getData(ModSpellAttachments.SPIRITUAL_DATA).addCorruption(power);
     }
 
     @Override
@@ -137,7 +137,7 @@ public class SiphonEssenceSpell implements Spell {
         }
 
         // NPCs -> drain essence
-        EssenceData data = target.getData(ModAttachments.ESSENCE_DATA);
+        EssenceData data = target.getData(ModSpellAttachments.ESSENCE_DATA);
         return data.removeEssence(amount);
     }
 

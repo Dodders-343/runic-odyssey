@@ -25,6 +25,8 @@ public class ModSpells {
     // === FROST SPELLS ===
     public static final ResourceLocation FLASH_FREEZE =
             ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "flash_freeze");
+    public static final ResourceLocation FREEZING_SPHERE =
+            ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "freezing_sphere");
 
     // === STORM SPELLS ===
     public static final ResourceLocation CALL_LIGHTNING =
@@ -64,6 +66,7 @@ public class ModSpells {
         REGISTRY.put(LAVA_BUBBLE, new LavaBubbleSpell());
 
         REGISTRY.put(FLASH_FREEZE, new FlashFreezeSpell());
+        REGISTRY.put(FREEZING_SPHERE, new FreezingSphereSpell());
 
         REGISTRY.put(CALL_LIGHTNING, new CallLightningSpell());
         REGISTRY.put(WINDWALK, new WindwalkSpell());

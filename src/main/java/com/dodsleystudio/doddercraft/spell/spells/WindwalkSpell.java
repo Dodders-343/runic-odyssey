@@ -1,10 +1,10 @@
 package com.dodsleystudio.doddercraft.spell.spells;
 
 import com.dodsleystudio.doddercraft.particle.ParticleShapeUtil;
-import com.dodsleystudio.doddercraft.spell.ModEffects;
+import com.dodsleystudio.doddercraft.spell.ModSpellEffects;
 import com.dodsleystudio.doddercraft.spell.Spell;
-import com.dodsleystudio.doddercraft.spell.SpellCastModeEnum;
-import com.dodsleystudio.doddercraft.spell.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.data.SpellCastModeEnum;
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
@@ -20,6 +20,7 @@ public class WindwalkSpell implements Spell {
     private static final int COOLDOWN = 10;
     private static final int CASTING_TIME = 20;
     private static final int EFFECT_DURATION = 2400;
+    private static final int MAX_AMPLIFIER = 2;
 
     @Override
     public void cast(ServerLevel level, Player player, int power) {
@@ -75,7 +76,8 @@ public class WindwalkSpell implements Spell {
 
     private void applyEffects(LivingEntity target, int power) {
         int durationCalc = EFFECT_DURATION * power;
+        int amplifier = Math.min((power-1)/3, MAX_AMPLIFIER);
 
-        target.addEffect(new MobEffectInstance(ModEffects.WINDWALKING, durationCalc, 0));
+        target.addEffect(new MobEffectInstance(ModSpellEffects.WINDWALKING, durationCalc, amplifier));
     }
 }

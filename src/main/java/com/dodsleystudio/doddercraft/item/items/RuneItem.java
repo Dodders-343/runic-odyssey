@@ -1,6 +1,7 @@
-package com.dodsleystudio.doddercraft.item;
+package com.dodsleystudio.doddercraft.item.items;
 
 import com.dodsleystudio.doddercraft.ModDataComponents;
+import com.dodsleystudio.doddercraft.item.items.AbstractSpellItem;
 import com.dodsleystudio.doddercraft.spell.ModSpells;
 import com.dodsleystudio.doddercraft.spell.Spell;
 import net.minecraft.ChatFormatting;
@@ -11,9 +12,9 @@ import net.minecraft.world.item.TooltipFlag;
 
 import java.util.List;
 
-public class WandItem extends AbstractSpellItem {
+public class RuneItem extends AbstractSpellItem {
 
-    public WandItem(Properties properties) {
+    public RuneItem(Properties properties) {
         super(properties);
     }
 
@@ -25,7 +26,6 @@ public class WandItem extends AbstractSpellItem {
         ChatFormatting displayColour = ChatFormatting.LIGHT_PURPLE;
 
         if (spell != null) {
-            tooltip.add(spell.getDisplayName());
             tooltip.add(spell.getDomain().getDisplayName());
             displayColour = spell.getDomain().getColor();
         }

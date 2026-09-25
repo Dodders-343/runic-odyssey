@@ -2,19 +2,16 @@ package com.dodsleystudio.doddercraft.spell.events;
 
 import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.block.ModBlocks;
-import com.dodsleystudio.doddercraft.spell.ModEffects;
+import com.dodsleystudio.doddercraft.spell.ModSpellEffects;
+import com.dodsleystudio.doddercraft.spell.util.EntityLookupUtil;
+import com.dodsleystudio.doddercraft.spell.util.SphereAoeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Block;
@@ -29,7 +26,6 @@ import net.neoforged.neoforge.event.entity.EntityLeaveLevelEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
-import net.neoforged.neoforge.server.ServerLifecycleHooks;
 
 import java.util.*;
 
@@ -41,7 +37,6 @@ public class BubbleEvents {
     private record BubbleState(FluidMode mode, int amplifier, Map<BlockPos, BlockState> hollowed) {}
 
     private static final int BASE_RADIUS = 3;
-    private static final double DRIP_CHANCE_PER_TICK = 0.05;
     private static final Map<UUID, BubbleState> active = new HashMap<>();
 
     // === Event handlers ===
@@ -54,9 +49,9 @@ public class BubbleEvents {
         int amplifier = effectInstance.getAmplifier();
 
 
-        if (effect == ModEffects.WATER_BUBBLE.get()) {
+        if (effect == ModSpellEffects.WATER_BUBBLE.get()) {
             start(entity, FluidMode.WATER, amplifier);
-        } else if (effect == ModEffects.LAVA_BUBBLE.get()) {
+        } else if (effect == ModSpellEffects.LAVA_BUBBLE.get()) {
             start(entity, FluidMode.LAVA, amplifier);
         }
     }
@@ -68,7 +63,7 @@ public class BubbleEvents {
         MobEffect effect = event.getEffectInstance().getEffect().value();
         LivingEntity entity = event.getEntity();
 
-        if (effect == ModEffects.WATER_BUBBLE.get() || effect == ModEffects.LAVA_BUBBLE.get()) {
+        if (effect == ModSpellEffects.WATER_BUBBLE.get() || effect == ModSpellEffects.LAVA_BUBBLE.get()) {
             stop(entity);
         }
     }
@@ -97,7 +92,7 @@ public class BubbleEvents {
         Iterator<Map.Entry<UUID, BubbleState>> bubbleBlocks = active.entrySet().iterator();
         while (bubbleBlocks.hasNext()) {
             Map.Entry<UUID, BubbleState> bubbleBlock = bubbleBlocks.next();
-            LivingEntity entity = resolveEntity(bubbleBlock.getKey());
+            LivingEntity entity = EntityLookupUtil.resolveLivingEntity(bubbleBlock.getKey());
 
             if (entity == null || !entity.isAlive() || !(entity.level() instanceof ServerLevel level)) {
                 if (entity != null && entity.level() instanceof ServerLevel level) {
@@ -128,8 +123,8 @@ public class BubbleEvents {
 
         if (existing != null) {
             Holder<MobEffect> opposing = (existing.mode() == FluidMode.WATER)
-                    ? ModEffects.WATER_BUBBLE
-                    : ModEffects.LAVA_BUBBLE;
+                    ? ModSpellEffects.WATER_BUBBLE
+                    : ModSpellEffects.LAVA_BUBBLE;
             entity.removeEffect(opposing);
         }
 
@@ -146,8 +141,8 @@ public class BubbleEvents {
     private static void resync(Player entity) {
         if (!(entity instanceof ServerPlayer player)) return;
 
-        MobEffectInstance water = player.getEffect(ModEffects.WATER_BUBBLE);
-        MobEffectInstance lava = player.getEffect(ModEffects.LAVA_BUBBLE);
+        MobEffectInstance water = player.getEffect(ModSpellEffects.WATER_BUBBLE);
+        MobEffectInstance lava = player.getEffect(ModSpellEffects.LAVA_BUBBLE);
 
         if (water != null) {
             start(player, FluidMode.WATER, water.getAmplifier());
@@ -158,21 +153,9 @@ public class BubbleEvents {
         }
     }
 
-    private static LivingEntity resolveEntity(UUID uuid) {
-        MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
-        if (server == null) return null;
-
-        for (ServerLevel level : server.getAllLevels()) {
-            Entity entity = level.getEntity(uuid);
-            if (entity instanceof LivingEntity living) return living;
-        }
-        return null;
-    }
-
     private static void updateBubble(ServerLevel level, LivingEntity entity, BubbleState state) {
         Map<BlockPos, BlockState> tracked = state.hollowed();
-        Set<BlockPos> desired = computeBubblePositions(entity.blockPosition(), getRadius(state.amplifier()));
-
+        Set<BlockPos> desired = SphereAoeUtil.computeSpherePositions(entity.blockPosition(), getRadius(state.amplifier()));
 
         Iterator<Map.Entry<BlockPos, BlockState>> it = tracked.entrySet().iterator();
         while (it.hasNext()) {
@@ -233,19 +216,5 @@ public class BubbleEvents {
         for (Map.Entry<BlockPos, BlockState> entry : hollowed.entrySet()) {
             restoreBlock(level, entry.getKey(), entry.getValue());
         }
-    }
-
-    private static Set<BlockPos> computeBubblePositions(BlockPos center, int radius) {
-        Set<BlockPos> positions = new HashSet<>();
-        for (int x = -radius; x <= radius; x++) {
-            for (int y = -radius; y <= radius; y++) {
-                for (int z = -radius; z <= radius; z++) {
-                    if (x * x + y * y + z * z <= radius * radius) {
-                        positions.add(center.offset(x, y, z));
-                    }
-                }
-            }
-        }
-        return positions;
     }
 }

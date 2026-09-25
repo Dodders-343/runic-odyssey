@@ -3,6 +3,8 @@ package com.dodsleystudio.doddercraft.spell.spells;
 import com.dodsleystudio.doddercraft.network.PortalWobblePacket;
 import com.dodsleystudio.doddercraft.spell.*;
 import com.dodsleystudio.doddercraft.particle.ParticleShapeUtil;
+import com.dodsleystudio.doddercraft.spell.data.SpellCastModeEnum;
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import com.dodsleystudio.doddercraft.spell.util.TeleportUtil;
 import net.minecraft.core.BlockPos;
@@ -140,6 +142,6 @@ public class NetherShiftSpell implements Spell {
 
 
         int additionalDuration = (power > 1) ? (BASE_TETHER_DURATION * (power*2)) : 0;
-        TeleportUtil.sendAway(level, target, Level.NETHER, ModEffects.OVERWORLD_TETHER, BASE_TETHER_DURATION + additionalDuration);
+        TeleportUtil.sendAway(level, target, Level.NETHER, ModSpellEffects.OVERWORLD_TETHER, BASE_TETHER_DURATION + additionalDuration);
     }
 }

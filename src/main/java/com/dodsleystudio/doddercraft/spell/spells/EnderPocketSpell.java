@@ -1,7 +1,7 @@
 package com.dodsleystudio.doddercraft.spell.spells;
 
 import com.dodsleystudio.doddercraft.spell.Spell;
-import com.dodsleystudio.doddercraft.spell.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
 import com.dodsleystudio.doddercraft.spell.util.SpellUtil;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;

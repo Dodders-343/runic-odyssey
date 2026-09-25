@@ -1,4 +1,4 @@
-package com.dodsleystudio.doddercraft.entity.util;
+package com.dodsleystudio.doddercraft.spell.util;
 
 import net.minecraft.core.BlockPos;
 
@@ -9,7 +9,7 @@ import java.util.Set;
 /** The BlockLocked is used to prevent certain positions from being altered by spells and effects.
  * This is especially useful for preventing duplication exploits regarding spells in the STONE domain.
  */
-public class BlockLocker {
+public class BlockLockerUtil {
     private static final Set<BlockPos> LOCKED = Collections.synchronizedSet(new HashSet<>());
 
     public static boolean blockIsLocked(BlockPos pos) {

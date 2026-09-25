@@ -1,17 +1,15 @@
 package com.dodsleystudio.doddercraft.spell.spells;
 
 import com.dodsleystudio.doddercraft.block.ModBlocks;
-import com.dodsleystudio.doddercraft.spell.events.SpellIceEventScheduler;
-import com.dodsleystudio.doddercraft.spell.ModEffects;
+import com.dodsleystudio.doddercraft.block.events.SpellIceEventScheduler;
+import com.dodsleystudio.doddercraft.spell.ModSpellEffects;
 import com.dodsleystudio.doddercraft.spell.Spell;
-import com.dodsleystudio.doddercraft.spell.SpellDomain;
-import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
-import com.dodsleystudio.doddercraft.spell.util.SpellUtil;
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.util.FrostDomainUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -77,16 +75,9 @@ public class FlashFreezeSpell implements Spell {
     @Override
     public void onCastTick(ServerLevel level, Player caster, LivingEntity target, int power, int remainingUseDuration) {
         float progress = getCastingProgress(power, remainingUseDuration);
-
-        int particleCount = 1 + (int) (progress * 3.0F);
-
-        Vec3 handPosition = SpellUtil.getHandPosition(caster);
-        level.sendParticles(ParticleTypes.SNOWFLAKE, handPosition.x, handPosition.y, handPosition.z, particleCount,
-                0.15D, 0.25D, 0.15D, 0.01D
-        );
-
         int elapsedTicks = getCastingTime(power) - remainingUseDuration;
-        SoundShapeUtil.risingOverTime(level, SoundEvents.BREEZE_CHARGE, handPosition, elapsedTicks, progress);
+
+        FrostDomainUtil.basicFrostOnCastTick(level, caster, progress, elapsedTicks);
     }
 
     @Override
@@ -120,29 +111,35 @@ public class FlashFreezeSpell implements Spell {
             return;
         }
 
+        SpellIceEventScheduler.trackIce(level, pos, state); // capture BEFORE overwriting
         level.setBlockAndUpdate(pos, ModBlocks.SPELL_ICE.get().defaultBlockState());
-        SpellIceEventScheduler.trackIce(level, pos);
     }
 
     private void applyFrostEffectToEntity(ServerLevel level, LivingEntity target, int power) {
         if (!target.canFreeze()) return;
 
         float damage = 1.0F;
+        int encasementThreshold = 100;
+
         if (target.isInWaterOrRain()) {
-            target.addEffect(new MobEffectInstance(ModEffects.FROZEN, 100, 0, false, true, true));
+            target.addEffect(new MobEffectInstance(ModSpellEffects.FROZEN, 100, 0, false, true, true));
             damage += 0.5F;
+            encasementThreshold = encasementThreshold / 2;
         }
 
-        // Slowness scales gently with power too, capped so it doesn't spiral
+        // Slowness scales gently with power too, capped, so it doesn't spiral
         int slowDuration = 40 + (power * 10);
         int slowAmplifier = Math.min(1 + power / 3, 4);
         target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slowDuration, slowAmplifier));
 
-        target.hurt(level.damageSources().freeze(), damage);
+        target.hurt(level.damageSources().freeze(), damage * power);
 
         // Power scales freeze buildup: higher power pushes the entity further toward "fully frozen"
         int ticksToAdd = 20 + (power * 15); // power 1 -> 35 ticks, power 8 -> 140 ticks (max freeze threshold for most entities)
-        int newTicks = Math.min(target.getTicksFrozen() + ticksToAdd, target.getTicksRequiredToFreeze());
-        target.setTicksFrozen(newTicks);
+        FrostDomainUtil.applyArtificialFreeze(target, ticksToAdd);
+
+        if (target.getTicksFrozen() >= encasementThreshold) {
+            FrostDomainUtil.encaseInSpellIce(target);
+        }
     }
 }

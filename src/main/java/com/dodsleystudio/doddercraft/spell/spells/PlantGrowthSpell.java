@@ -1,7 +1,7 @@
 package com.dodsleystudio.doddercraft.spell.spells;
 
 import com.dodsleystudio.doddercraft.spell.Spell;
-import com.dodsleystudio.doddercraft.spell.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
 import com.dodsleystudio.doddercraft.particle.ParticleShapeUtil;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import com.dodsleystudio.doddercraft.spell.util.SpellUtil;

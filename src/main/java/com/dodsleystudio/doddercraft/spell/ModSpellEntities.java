@@ -1,6 +1,7 @@
-package com.dodsleystudio.doddercraft.entity;
+package com.dodsleystudio.doddercraft.spell;
 
-import com.dodsleystudio.doddercraft.entity.entities.RaisedBlockEntity;
+import com.dodsleystudio.doddercraft.spell.entities.FreezingSphereProjectile;
+import com.dodsleystudio.doddercraft.spell.entities.RaisedBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -8,7 +9,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
-public class ModEntities {
+public class ModSpellEntities {
     public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
             DeferredRegister.create(Registries.ENTITY_TYPE, "doddercraft");
 
@@ -17,6 +18,14 @@ public class ModEntities {
                     .sized(0.95F, 0.95F)
                     .clientTrackingRange(10)
                     .build("raised_block"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FreezingSphereProjectile>> FREEZING_SPHERE_PROJECTILE =
+            ENTITY_TYPES.register("freezing_sphere_projectile", () ->
+                    EntityType.Builder.<FreezingSphereProjectile>of(FreezingSphereProjectile::new, MobCategory.MISC)
+                            .sized(0.25F, 0.25F)
+                            .clientTrackingRange(10)
+                            .updateInterval(10)
+                            .build("freezing_sphere_projectile"));
 
     public static void register(IEventBus modEventBus) {
         ENTITY_TYPES.register(modEventBus);

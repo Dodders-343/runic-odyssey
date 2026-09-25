@@ -3,14 +3,14 @@ package com.dodsleystudio.doddercraft;
 import com.dodsleystudio.doddercraft.advancements.ModCriteriaTriggers;
 import com.dodsleystudio.doddercraft.block.ModBlocks;
 import com.dodsleystudio.doddercraft.command.ModCommands;
-import com.dodsleystudio.doddercraft.entity.ModEntities;
+import com.dodsleystudio.doddercraft.spell.ModSpellEntities;
 import com.dodsleystudio.doddercraft.item.ModDefaultComponents;
 import com.dodsleystudio.doddercraft.item.ModItems;
 import com.dodsleystudio.doddercraft.loot.ModLootModifiers;
 import com.dodsleystudio.doddercraft.menu.ModMenus;
 import com.dodsleystudio.doddercraft.recipe.ModRecipeTypes;
-import com.dodsleystudio.doddercraft.spell.ModAttachments;
-import com.dodsleystudio.doddercraft.spell.ModEffects;
+import com.dodsleystudio.doddercraft.spell.ModSpellAttachments;
+import com.dodsleystudio.doddercraft.spell.ModSpellEffects;
 import com.dodsleystudio.doddercraft.spell.ModSpells;
 import com.mojang.logging.LogUtils;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -29,13 +29,13 @@ public class Doddercraft {
         // Core content registries
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);
-        ModEntities.register(modEventBus);
+        ModSpellEntities.register(modEventBus);
         ModSounds.register(modEventBus);
 
         // Behavior registries
-        ModEffects.register(modEventBus);
+        ModSpellEffects.register(modEventBus);
         ModDataComponents.register(modEventBus);
-        ModAttachments.register(modEventBus);
+        ModSpellAttachments.register(modEventBus);
         ModRecipeTypes.register(modEventBus);
         ModCriteriaTriggers.register(modEventBus);
         ModLootModifiers.register(modEventBus);
@@ -80,6 +80,7 @@ public class Doddercraft {
             event.accept(ModItems.LAVA_BUBBLE_RUNE);
 
             event.accept(ModItems.FLASH_FREEZE_RUNE);
+            event.accept(ModItems.FREEZING_SPHERE_RUNE);
 
             event.accept(ModItems.CALL_LIGHTNING_RUNE);
             event.accept(ModItems.WINDWALK_RUNE);

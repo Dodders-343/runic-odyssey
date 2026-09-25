@@ -2,19 +2,18 @@ package com.dodsleystudio.doddercraft.menu;
 
 import com.dodsleystudio.doddercraft.ModDataComponents;
 import com.dodsleystudio.doddercraft.block.ModBlocks;
-import com.dodsleystudio.doddercraft.item.BlankRuneItem;
+import com.dodsleystudio.doddercraft.item.items.BlankRuneItem;
 import com.dodsleystudio.doddercraft.menu.data.RunicEngravingPlan;
 import com.dodsleystudio.doddercraft.recipe.data.RunicEngravingRecipe;
 import com.dodsleystudio.doddercraft.recipe.RunicRecipeCache;
-import com.dodsleystudio.doddercraft.spell.ModAttachments;
-import com.dodsleystudio.doddercraft.spell.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.ModSpellAttachments;
+import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -58,7 +57,7 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
             ServerPlayer serverPlayer = (ServerPlayer) player;
 
             for (SpellDomain domain : SpellDomain.values()) {
-                if (ModAttachments.hasKnownDomain(serverPlayer, domain)) {
+                if (ModSpellAttachments.hasKnownDomain(serverPlayer, domain)) {
                     mask |= (1 << domain.ordinal());
                 }
             }
