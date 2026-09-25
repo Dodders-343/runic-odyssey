@@ -1,7 +1,7 @@
 package com.dodsleystudio.doddercraft.recipe.data;
 
 import com.dodsleystudio.doddercraft.recipe.ModRecipeTypes;
-import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;

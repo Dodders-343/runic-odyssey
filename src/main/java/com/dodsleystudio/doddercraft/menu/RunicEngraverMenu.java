@@ -1,13 +1,13 @@
 package com.dodsleystudio.doddercraft.menu;
 
-import com.dodsleystudio.doddercraft.ModDataComponents;
 import com.dodsleystudio.doddercraft.block.ModBlocks;
 import com.dodsleystudio.doddercraft.item.items.BlankRuneItem;
 import com.dodsleystudio.doddercraft.menu.data.RunicEngravingPlan;
-import com.dodsleystudio.doddercraft.recipe.data.RunicEngravingRecipe;
 import com.dodsleystudio.doddercraft.recipe.RunicRecipeCache;
-import com.dodsleystudio.doddercraft.spell.ModSpellAttachments;
-import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
+import com.dodsleystudio.doddercraft.recipe.data.RunicEngravingRecipe;
+import com.dodsleystudio.doddercraft.registry.ModDataComponents;
+import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.registry.ModSpellAttachments;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerLevel;
@@ -242,14 +242,7 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
             return;
         }
 
-        int effectivePower = desiredPower;
-        if (matchedRecipe.powerCurve().fixedPower().isEmpty()) {
-            int achievableMax = Math.max(1, catalystStack.getCount() / matchedRecipe.powerCurve().catalystPerPower());
-            int cappedMax = Math.min(matchedRecipe.powerCurve().maxPower(), achievableMax);
-            effectivePower = Math.min(desiredPower, cappedMax);
-        }
-
-        currentPlan = RunicEngravingPlan.compute(matchedRecipe, catalystStack.getCount(), runeStack.getCount(), effectivePower);
+        currentPlan = RunicEngravingPlan.compute(matchedRecipe, catalystStack.getCount(), runeStack.getCount(), desiredPower);
         if (currentPlan.isEmpty()) {
             clearOutput();
             return;
@@ -278,29 +271,10 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
 
     private void onCraftTaken(Player taker, int takenCount, int fullCount) {
         if (matchedRecipe == null || currentPlan.isEmpty() || takenCount <= 0) return;
-        RunicEngravingPlan plan = currentPlan;
-
-        // Full count should never be less than 1 if the process gets here
-        fullCount = Math.max(fullCount, 1);
-
-        int catalystToConsume;
-        int xpToCharge;
-
-        if (takenCount >= fullCount) {
-            // Common case: everything was taken.
-            catalystToConsume = plan.catalystUsed();
-            xpToCharge = plan.totalXpCost();
-        } else {
-            // Partial pickup (inventory couldn't hold it all)
-            catalystToConsume = Mth.ceil(plan.catalystUsed() * (takenCount / (double) fullCount));
-            catalystToConsume = Math.min(catalystToConsume, plan.catalystUsed());
-
-            xpToCharge = Mth.ceil(plan.totalXpCost() * (takenCount / (double) fullCount));
-            xpToCharge = Math.min(xpToCharge, plan.totalXpCost());
-        }
+        RunicEngravingPlan charged = currentPlan.portionTaken(takenCount, fullCount);
 
         if (!taker.getAbilities().instabuild) {
-            taker.giveExperienceLevels(-xpToCharge);
+            taker.giveExperienceLevels(-charged.totalXpCost());
         }
 
         Level level = taker.level();
@@ -309,7 +283,7 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
                 matchedRecipe.domain().getCastSound(), SoundSource.PLAYERS, 0.75F, pitch);
 
         inputs.removeItem(0, Math.min(takenCount, inputs.getItem(0).getCount()));
-        inputs.removeItem(1, Math.min(catalystToConsume, inputs.getItem(1).getCount()));
+        inputs.removeItem(1, Math.min(charged.catalystUsed(), inputs.getItem(1).getCount()));
     }
 
     public int getSyncedPower() {

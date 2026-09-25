@@ -1,13 +1,17 @@
 package com.dodsleystudio.doddercraft.item;
 
-import com.dodsleystudio.doddercraft.ModDataComponents;
 import com.dodsleystudio.doddercraft.item.items.RuneItem;
-import com.dodsleystudio.doddercraft.spell.ModSpells;
+import com.dodsleystudio.doddercraft.registry.ModDataComponents;
+import com.dodsleystudio.doddercraft.spell.registry.ModSpells;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
+import net.neoforged.neoforge.registries.DeferredItem;
 
 public class ModDefaultComponents {
+    private static final String RUNE_SUFFIX = "_rune";
+
     public static void modify(ModifyDefaultComponentsEvent event) {
         modifyRunes(event);
     }
@@ -22,53 +26,23 @@ public class ModDefaultComponents {
             }
         }
 
-        // per-rune
-        event.modify(ModItems.MEDITATION_RUNE.get(), builder -> builder
-                .set(ModDataComponents.SPELL.get(), ModSpells.MEDITATION));
+        // Each spell rune casts the spell sharing its id, e.g. doddercraft:fireball_rune -> doddercraft:fireball
+        for (DeferredItem<RuneItem> rune : ModItems.getSpellRunes()) {
+            ResourceLocation spellId = spellIdFor(rune.getId());
+            event.modify(rune.get(), builder -> builder
+                    .set(ModDataComponents.SPELL.get(), spellId));
+        }
+    }
 
-        event.modify(ModItems.PLANT_GROWTH_RUNE.get(), builder -> builder
-                .set(ModDataComponents.SPELL.get(), ModSpells.PLANT_GROWTH));
-
-        event.modify(ModItems.FIREBALL_RUNE.get(), builder -> builder
-                .set(ModDataComponents.SPELL.get(), ModSpells.FIREBALL));
-
-        event.modify(ModItems.LAVA_BUBBLE_RUNE.get(), builder -> builder
-                .set(ModDataComponents.SPELL.get(), ModSpells.LAVA_BUBBLE));
-
-        event.modify(ModItems.FLASH_FREEZE_RUNE.get(), builder -> builder
-                .set(ModDataComponents.SPELL.get(), ModSpells.FLASH_FREEZE));
-
-        event.modify(ModItems.FREEZING_SPHERE_RUNE.get(), builder -> builder
-                .set(ModDataComponents.SPELL.get(), ModSpells.FREEZING_SPHERE));
-
-        event.modify(ModItems.CALL_LIGHTNING_RUNE.get(), builder -> builder
-                .set(ModDataComponents.SPELL.get(), ModSpells.CALL_LIGHTNING));
-
-        event.modify(ModItems.WINDWALK_RUNE.get(), builder -> builder
-                .set(ModDataComponents.SPELL.get(), ModSpells.WINDWALK));
-
-        event.modify(ModItems.NETHER_SHIFT_RUNE.get(), builder -> builder
-                .set(ModDataComponents.SPELL.get(), ModSpells.NETHER_SHIFT));
-
-        event.modify(ModItems.ENDER_POCKET_RUNE.get(), builder -> builder
-                .set(ModDataComponents.SPELL.get(), ModSpells.ENDER_POCKET));
-
-        event.modify(ModItems.AQUAMORPH_RUNE.get(), builder -> builder
-                .set(ModDataComponents.SPELL.get(), ModSpells.AQUAMORPH));
-
-        event.modify(ModItems.WATER_BUBBLE_RUNE.get(), builder -> builder
-                .set(ModDataComponents.SPELL.get(), ModSpells.WATER_BUBBLE));
-
-        event.modify(ModItems.RAISE_WALL_RUNE.get(), builder -> builder
-                .set(ModDataComponents.SPELL.get(), ModSpells.RAISE_WALL));
-
-        event.modify(ModItems.TUNNEL_BORE_RUNE.get(), builder -> builder
-                .set(ModDataComponents.SPELL.get(), ModSpells.TUNNEL_BORE));
-
-        event.modify(ModItems.SIPHON_ESSENCE_RUNE.get(), builder -> builder
-                .set(ModDataComponents.SPELL.get(), ModSpells.SIPHON_ESSENCE));
-
-        event.modify(ModItems.BLINDNESS_RUNE.get(), builder -> builder
-                .set(ModDataComponents.SPELL.get(), ModSpells.BLINDNESS));
+    private static ResourceLocation spellIdFor(ResourceLocation runeId) {
+        String path = runeId.getPath();
+        if (path.endsWith(RUNE_SUFFIX)) {
+            ResourceLocation spellId = ResourceLocation.fromNamespaceAndPath(
+                    runeId.getNamespace(), path.substring(0, path.length() - RUNE_SUFFIX.length()));
+            if (ModSpells.get(spellId) != null) {
+                return spellId;
+            }
+        }
+        throw new IllegalStateException("No spell registered for rune " + runeId);
     }
 }

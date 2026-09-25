@@ -2,7 +2,7 @@ package com.dodsleystudio.doddercraft.client;
 
 import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.menu.RunicEngraverMenu;
-import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;

@@ -1,7 +1,7 @@
 package com.dodsleystudio.doddercraft.client;
 
 import com.dodsleystudio.doddercraft.client.renderers.RaisedBlockRenderer;
-import com.dodsleystudio.doddercraft.spell.ModSpellEntities;
+import com.dodsleystudio.doddercraft.spell.registry.ModSpellEntities;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;

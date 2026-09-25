@@ -1,8 +1,8 @@
 package com.dodsleystudio.doddercraft.recipe.events;
 
-import com.dodsleystudio.doddercraft.ModDataComponents;
 import com.dodsleystudio.doddercraft.item.items.RuneItem;
 import com.dodsleystudio.doddercraft.item.items.WandItem;
+import com.dodsleystudio.doddercraft.registry.ModDataComponents;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;

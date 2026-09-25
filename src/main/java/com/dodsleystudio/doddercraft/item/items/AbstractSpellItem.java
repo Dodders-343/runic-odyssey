@@ -1,9 +1,12 @@
 package com.dodsleystudio.doddercraft.item.items;
 
-import com.dodsleystudio.doddercraft.ModDataComponents;
-import com.dodsleystudio.doddercraft.spell.*;
-import com.dodsleystudio.doddercraft.spell.data.SpellCastModeEnum;
-import com.dodsleystudio.doddercraft.spell.util.SpellUtil;
+import com.dodsleystudio.doddercraft.registry.ModDataComponents;
+import com.dodsleystudio.doddercraft.spell.common.SpellUtil;
+import com.dodsleystudio.doddercraft.spell.core.Spell;
+import com.dodsleystudio.doddercraft.spell.core.SpellCastMode;
+import com.dodsleystudio.doddercraft.spell.core.SpellCastState;
+import com.dodsleystudio.doddercraft.spell.core.SpellCasting;
+import com.dodsleystudio.doddercraft.spell.registry.ModSpells;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -50,11 +53,11 @@ public abstract class AbstractSpellItem extends Item {
 
         int power = SpellUtil.determinePower(stack);
 
-        SpellCastModeEnum mode = player.isShiftKeyDown() ? spell.getShiftCastMode() : spell.getPrimaryCastMode();
+        SpellCastMode mode = player.isShiftKeyDown() ? spell.getShiftCastMode() : spell.getPrimaryCastMode();
         if (mode == null) { return InteractionResultHolder.fail(stack); }
         SpellCastState.setMode(player, mode);
 
-        if (mode == SpellCastModeEnum.TARGET_ENTITY) {
+        if (mode == SpellCastMode.TARGET_ENTITY) {
             double range = SpellUtil.determineTargetingRange(spell, power);
             LivingEntity target = SpellUtil.findTargetEntity(player, range);
 
@@ -91,7 +94,7 @@ public abstract class AbstractSpellItem extends Item {
         Spell spell = resolveSpell(stack);
         if (spell == null) return InteractionResult.PASS;
 
-        if (!player.isShiftKeyDown() || spell.getShiftCastMode() != SpellCastModeEnum.TARGET_ENTITY) {
+        if (!player.isShiftKeyDown() || spell.getShiftCastMode() != SpellCastMode.TARGET_ENTITY) {
             return InteractionResult.PASS;
         }
 
@@ -114,7 +117,7 @@ public abstract class AbstractSpellItem extends Item {
             return cast ? InteractionResult.SUCCESS : InteractionResult.FAIL;
         }
 
-        SpellCastState.setMode(player, SpellCastModeEnum.TARGET_ENTITY);
+        SpellCastState.setMode(player, SpellCastMode.TARGET_ENTITY);
         SpellCastState.setTarget(player, target);
         player.startUsingItem(hand);
         return InteractionResult.CONSUME;
@@ -131,11 +134,11 @@ public abstract class AbstractSpellItem extends Item {
 
         int power = SpellUtil.determinePower(stack);
 
-        SpellCastModeEnum mode = SpellCastState.getMode(player);
+        SpellCastMode mode = SpellCastState.getMode(player);
         LivingEntity target = SpellCastState.getTarget(player);
 
         // Only targeted spells require a target.
-        if (mode == SpellCastModeEnum.TARGET_ENTITY) {
+        if (mode == SpellCastMode.TARGET_ENTITY) {
             if (target == null || !target.isAlive()) {
                 player.stopUsingItem();
                 SpellCastState.clear(player);
@@ -180,7 +183,7 @@ public abstract class AbstractSpellItem extends Item {
                            InteractionHand hand, int cost, int power) {
         boolean cast;
 
-        if (SpellCastState.getMode(player) == SpellCastModeEnum.TARGET_ENTITY) {
+        if (SpellCastState.getMode(player) == SpellCastMode.TARGET_ENTITY) {
             LivingEntity target = SpellCastState.consumeTarget(player);
 
             if (target == null || !target.isAlive()) {

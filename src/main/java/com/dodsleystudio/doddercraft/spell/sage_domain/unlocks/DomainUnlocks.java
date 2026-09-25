@@ -1,0 +1,90 @@
+package com.dodsleystudio.doddercraft.spell.sage_domain.unlocks;
+
+import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.registry.ModSpellAttachments;
+import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
+
+/** The order Meditation attempts and hints at domain unlocks, plus Meditation's own sound */
+public final class DomainUnlocks {
+
+    // Deliberately not SpellDomain's declaration order - the first attemptable unlock wins
+    private static final List<DomainUnlock> ATTEMPT_ORDER = List.of(
+            new SageUnlock(),
+            new FlameUnlock(),
+            new FrostUnlock(),
+            new StormUnlock(),
+            new TideUnlock(),
+            new SculkUnlock(),
+            new StoneUnlock(),
+            new VoidUnlock()
+    );
+
+    // Sage is never hinted, and Sculk is only hinted once it's the last domain left
+    private static final List<SpellDomain> HINT_ORDER = List.of(
+            SpellDomain.FLAME,
+            SpellDomain.FROST,
+            SpellDomain.STORM,
+            SpellDomain.TIDE,
+            SpellDomain.STONE,
+            SpellDomain.VOID
+    );
+
+    /** Played when Sage is unlocked, or when a cast unlocks nothing */
+    public static final SoundEvent DEFAULT_SOUND = SoundEvents.EVOKER_CAST_SPELL;
+
+    private DomainUnlocks() {}
+
+    public static @Nullable DomainUnlock findAttemptable(ServerLevel level, ServerPlayer player) {
+        for (DomainUnlock unlock : ATTEMPT_ORDER) {
+            if (ModSpellAttachments.hasKnownDomain(player, unlock.domain())) continue;
+
+            if (unlock.isAttemptable(level, player)) {
+                return unlock;
+            }
+        }
+        return null;
+    }
+
+    public static void playDefaultSound(ServerLevel level, ServerPlayer player) {
+        float pitch = SoundShapeUtil.randomPitch(level);
+        level.playSound(null, player.getX(), player.getY(), player.getZ(),
+                DEFAULT_SOUND, SoundSource.PLAYERS, 0.75F, pitch);
+    }
+
+    public static void sendHint(ServerPlayer player) {
+        int domainCount = ModSpellAttachments.countKnownDomains(player);
+        int totalDomains = SpellDomain.values().length;
+
+        if (domainCount >= totalDomains) {
+            player.displayClientMessage(Component.translatable("message.doddercraft.all_domains_unlocked"), false);
+            return;
+        }
+
+        for (SpellDomain domain : HINT_ORDER) {
+            if (!ModSpellAttachments.hasKnownDomain(player, domain)) {
+                sendHint(player, domain);
+                return;
+            }
+        }
+
+        if (domainCount == totalDomains - 1 && !ModSpellAttachments.hasKnownDomain(player, SpellDomain.SCULK)) {
+            sendHint(player, SpellDomain.SCULK);
+        }
+    }
+
+    private static void sendHint(ServerPlayer player, SpellDomain domain) {
+        player.displayClientMessage(
+                Component.translatable("advancement.doddercraft.unlock_" + domain.getId() + "_domain.description").withStyle(domain.getColor()),
+                false
+        );
+    }
+}

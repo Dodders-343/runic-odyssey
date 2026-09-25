@@ -3,7 +3,7 @@ package com.dodsleystudio.doddercraft.block;
 import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.block.blocks.RunicEngraverBlock;
 import com.dodsleystudio.doddercraft.block.blocks.SpellAirBlock;
-import com.dodsleystudio.doddercraft.block.blocks.SpellIceBlock;
+import com.dodsleystudio.doddercraft.spell.frost_domain.SpellIceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;

@@ -1,0 +1,77 @@
+package com.dodsleystudio.doddercraft.spell.registry;
+
+import com.dodsleystudio.doddercraft.Doddercraft;
+import com.dodsleystudio.doddercraft.spell.core.Spell;
+import com.dodsleystudio.doddercraft.spell.flame_domain.FireballSpell;
+import com.dodsleystudio.doddercraft.spell.flame_domain.LavaBubbleSpell;
+import com.dodsleystudio.doddercraft.spell.frost_domain.FlashFreezeSpell;
+import com.dodsleystudio.doddercraft.spell.frost_domain.FreezingSphereSpell;
+import com.dodsleystudio.doddercraft.spell.sage_domain.MeditationSpell;
+import com.dodsleystudio.doddercraft.spell.sage_domain.PlantGrowthSpell;
+import com.dodsleystudio.doddercraft.spell.sculk_domain.BlindnessSpell;
+import com.dodsleystudio.doddercraft.spell.sculk_domain.SiphonEssenceSpell;
+import com.dodsleystudio.doddercraft.spell.stone_domain.RaiseWallSpell;
+import com.dodsleystudio.doddercraft.spell.stone_domain.TunnelBoreSpell;
+import com.dodsleystudio.doddercraft.spell.storm_domain.CallLightningSpell;
+import com.dodsleystudio.doddercraft.spell.storm_domain.WindwalkSpell;
+import com.dodsleystudio.doddercraft.spell.tide_domain.AquamorphSpell;
+import com.dodsleystudio.doddercraft.spell.tide_domain.WaterBubbleSpell;
+import com.dodsleystudio.doddercraft.spell.void_domain.EnderPocketSpell;
+import com.dodsleystudio.doddercraft.spell.void_domain.NetherShiftSpell;
+import net.minecraft.resources.ResourceLocation;
+
+import java.util.HashMap;
+import java.util.IdentityHashMap;
+import java.util.Map;
+
+public class ModSpells {
+    private static final Map<ResourceLocation, Spell> REGISTRY = new HashMap<>();
+    private static final Map<Spell, ResourceLocation> IDS = new IdentityHashMap<>();
+
+    // === SAGE SPELLS ===
+    public static final ResourceLocation MEDITATION = register("meditation", new MeditationSpell());
+    public static final ResourceLocation PLANT_GROWTH = register("plant_growth", new PlantGrowthSpell());
+
+    // === FLAME SPELLS ===
+    public static final ResourceLocation FIREBALL = register("fireball", new FireballSpell());
+    public static final ResourceLocation LAVA_BUBBLE = register("lava_bubble", new LavaBubbleSpell());
+
+    // === FROST SPELLS ===
+    public static final ResourceLocation FLASH_FREEZE = register("flash_freeze", new FlashFreezeSpell());
+    public static final ResourceLocation FREEZING_SPHERE = register("freezing_sphere", new FreezingSphereSpell());
+
+    // === STORM SPELLS ===
+    public static final ResourceLocation CALL_LIGHTNING = register("call_lightning", new CallLightningSpell());
+    public static final ResourceLocation WINDWALK = register("windwalk", new WindwalkSpell());
+
+    // === VOID SPELLS ===
+    public static final ResourceLocation NETHER_SHIFT = register("nether_shift", new NetherShiftSpell());
+    public static final ResourceLocation ENDER_POCKET = register("ender_pocket", new EnderPocketSpell());
+
+    // === TIDE SPELLS ===
+    public static final ResourceLocation AQUAMORPH = register("aquamorph", new AquamorphSpell());
+    public static final ResourceLocation WATER_BUBBLE = register("water_bubble", new WaterBubbleSpell());
+
+    // === STONE SPELLS ===
+    public static final ResourceLocation RAISE_WALL = register("raise_wall", new RaiseWallSpell());
+    public static final ResourceLocation TUNNEL_BORE = register("tunnel_bore", new TunnelBoreSpell());
+
+    // === SCULK SPELLS ===
+    public static final ResourceLocation SIPHON_ESSENCE = register("siphon_essence", new SiphonEssenceSpell());
+    public static final ResourceLocation BLINDNESS = register("blindness", new BlindnessSpell());
+
+    private static ResourceLocation register(String name, Spell spell) {
+        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, name);
+        REGISTRY.put(id, spell);
+        IDS.put(spell, id);
+        return id;
+    }
+
+    public static Spell get(ResourceLocation id) {
+        return REGISTRY.get(id);
+    }
+
+    public static ResourceLocation getId(Spell spell) {
+        return IDS.get(spell);
+    }
+}

@@ -1,0 +1,9 @@
+{
+  "type": "doddercraft:runic_engraving",
+  "base_cost": 1,
+  "catalyst": "minecraft:bone_meal",
+  "catalyst_per_power": 1,
+  "domain": "SAGE",
+  "max_power": 8,
+  "result": "doddercraft:plant_growth_rune"
+}

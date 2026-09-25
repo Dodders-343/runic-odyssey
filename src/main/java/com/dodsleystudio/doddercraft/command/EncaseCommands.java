@@ -1,6 +1,6 @@
 package com.dodsleystudio.doddercraft.command;
 
-import com.dodsleystudio.doddercraft.spell.util.FrostDomainUtil;
+import com.dodsleystudio.doddercraft.spell.frost_domain.FrostDomainUtil;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;

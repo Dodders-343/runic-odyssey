@@ -1,0 +1,9 @@
+{
+  "type": "doddercraft:runic_engraving",
+  "base_cost": 1,
+  "catalyst": "minecraft:bubble_coral_fan",
+  "catalyst_per_power": 1,
+  "domain": "TIDE",
+  "max_power": 8,
+  "result": "doddercraft:water_bubble_rune"
+}
