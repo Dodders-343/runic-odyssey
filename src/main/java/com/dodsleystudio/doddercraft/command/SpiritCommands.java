@@ -1,7 +1,7 @@
 package com.dodsleystudio.doddercraft.command;
 
-import com.dodsleystudio.doddercraft.spell.ModSpellAttachments;
-import com.dodsleystudio.doddercraft.spell.data.SpiritualData;
+import com.dodsleystudio.doddercraft.spell.core.SpiritualData;
+import com.dodsleystudio.doddercraft.spell.registry.ModSpellAttachments;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandSourceStack;

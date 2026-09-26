@@ -1,0 +1,61 @@
+package com.dodsleystudio.doddercraft.spell.core;
+
+import com.dodsleystudio.doddercraft.spell.registry.ModSpells;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+
+public interface Spell {
+    void cast(ServerLevel level, Player player, int power);
+
+    default void castOnEntity(ServerLevel level, Player caster, LivingEntity target, int power) {
+        // no-op by default - only spells that support targeting another entity override this
+        cast(level, caster, power);
+    }
+
+    default void onCastTick(ServerLevel level, Player caster, LivingEntity target, int power, int remainingUseDuration) {
+        // no-op by default - only spells that have a mid-cast effect override this
+    }
+
+    default boolean canCastIn(ServerLevel level) {
+        // no-op by default - only spells that support restrictions on casting based on dimension override this
+        return true;
+    }
+
+    default SpellCastMode getPrimaryCastMode() {
+        return SpellCastMode.SELF;
+    }
+
+    default SpellCastMode getShiftCastMode() {
+        return getPrimaryCastMode();
+    }
+
+    int getCost(int power);
+
+    int getCooldown(int power);
+
+    int getCastingTime(int power);
+
+    default SoundEvent getCastSound() { return getDomain().getCastSound(); }
+
+    default double getTargetingRange(int power) { return 0.0D; }
+
+    default float getCastingProgress(int power, int remainingUseDuration) {
+        int castingTime = getCastingTime(power);
+        float progress = 1.0F - ((float) remainingUseDuration / castingTime);
+        return Mth.clamp(progress, 0.0F, 1.0F);
+    }
+
+    default Component getDisplayName() {
+        // e.g. doddercraft:fireball -> spell.doddercraft.fireball_spell
+        ResourceLocation id = ModSpells.getId(this);
+        return Component.translatable("spell." + id.getNamespace() + "." + id.getPath() + "_spell")
+                .withStyle(getDomain().getColor());
+    }
+
+    SpellDomain getDomain();
+}

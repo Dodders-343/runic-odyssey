@@ -1,9 +1,8 @@
 package com.dodsleystudio.doddercraft.item.items;
 
-import com.dodsleystudio.doddercraft.ModDataComponents;
-import com.dodsleystudio.doddercraft.item.items.AbstractSpellItem;
-import com.dodsleystudio.doddercraft.spell.ModSpells;
-import com.dodsleystudio.doddercraft.spell.Spell;
+import com.dodsleystudio.doddercraft.registry.ModDataComponents;
+import com.dodsleystudio.doddercraft.spell.core.Spell;
+import com.dodsleystudio.doddercraft.spell.registry.ModSpells;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;

@@ -1,7 +1,7 @@
 package com.dodsleystudio.doddercraft.command;
 
-import com.dodsleystudio.doddercraft.spell.ModSpellAttachments;
-import com.dodsleystudio.doddercraft.spell.data.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.registry.ModSpellAttachments;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
