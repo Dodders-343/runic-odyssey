@@ -29,6 +29,10 @@ sourceSets.main.resources {
 
 repositories {
     // Add here additional repositories if required by some of the dependencies below.
+    maven {
+        name = "BlameJared" // JEI
+        url = "https://maven.blamejared.com/"
+    }
 }
 
 base {
@@ -61,7 +65,8 @@ neoForge {
 
         server {
             server()
-            programArgument '--nogui'
+            gameDirectory = project.file('run-server')   // own world, config and logs
+            // programArgument '--nogui'                 // keep the server window, so you can type commands
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id
         }
         // This run config launches GameTestServer and runs all registered gametests, then exits.
@@ -116,12 +121,11 @@ configurations {
 }
 
 dependencies {
-    // Example optional mod dependency with JEI
-    // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
-    // compileOnly "mezz.jei:jei-${mc_version}-common-api:${jei_version}"
-    // compileOnly "mezz.jei:jei-${mc_version}-neoforge-api:${jei_version}"
-    // We add the full version to localRuntime, not runtimeOnly, so that we do not publish a dependency on it
-    // localRuntime "mezz.jei:jei-${mc_version}-neoforge:${jei_version}"
+    // Optional JEI integration (compat/jei). The API is compile-time only; the full JEI runs in dev via localRuntime,
+    // which is not published, so JEI stays an optional dependency for players
+    compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    compileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    localRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
     // Example mod dependency using a mod jar from ./libs with a flat dir repository
     // This maps to ./libs/coolmod-${mc_version}-${coolmod_version}.jar

@@ -29,8 +29,20 @@ import java.util.*;
 
 @EventBusSubscriber(modid = Doddercraft.MODID)
 public class BubbleTracker {
+    private enum FluidMode {
+        WATER(ModSpellEffects.WATER_BUBBLE),
+        LAVA(ModSpellEffects.LAVA_BUBBLE);
 
-    public enum FluidMode { WATER, LAVA }
+        private final Holder<MobEffect> effect;
+
+        FluidMode(Holder<MobEffect> effect) {
+            this.effect = effect;
+        }
+
+        Holder<MobEffect> effect() {
+            return effect;
+        }
+    }
 
     private record BubbleState(FluidMode mode, int amplifier, Map<BlockPos, BlockState> hollowed) {}
 
@@ -55,15 +67,13 @@ public class BubbleTracker {
     }
 
     @SubscribeEvent
+    public static void onExpired(MobEffectEvent.Expired event) {
+        stopIfBubbleEffect(event);
+    }
+
+    @SubscribeEvent
     public static void onRemoved(MobEffectEvent.Remove event) {
-        if (event.getEffectInstance() == null) return;
-
-        MobEffect effect = event.getEffectInstance().getEffect().value();
-        LivingEntity entity = event.getEntity();
-
-        if (effect == ModSpellEffects.WATER_BUBBLE.get() || effect == ModSpellEffects.LAVA_BUBBLE.get()) {
-            stop(entity);
-        }
+        stopIfBubbleEffect(event);
     }
 
     @SubscribeEvent
@@ -90,17 +100,21 @@ public class BubbleTracker {
         Iterator<Map.Entry<UUID, BubbleState>> bubbleBlocks = active.entrySet().iterator();
         while (bubbleBlocks.hasNext()) {
             Map.Entry<UUID, BubbleState> bubbleBlock = bubbleBlocks.next();
+            BubbleState state = bubbleBlock.getValue();
             LivingEntity entity = EntityLookupUtil.resolveLivingEntity(bubbleBlock.getKey());
 
-            if (entity == null || !entity.isAlive() || !(entity.level() instanceof ServerLevel level)) {
+            // Also ends the bubble if its effect is gone, however it was removed (safety net for onExpired/onRemoved)
+            boolean bubbleEnded = entity == null || !entity.isAlive() || !entity.hasEffect(state.mode().effect());
+
+            if (bubbleEnded || !(entity.level() instanceof ServerLevel level)) {
                 if (entity != null && entity.level() instanceof ServerLevel level) {
-                    restoreAll(level, bubbleBlock.getValue().hollowed());
+                    restoreAll(level, state.hollowed());
                 }
                 bubbleBlocks.remove();
                 continue;
             }
 
-            updateBubble(level, entity, bubbleBlock.getValue());
+            updateBubble(level, entity, state);
         }
     }
 
@@ -120,13 +134,20 @@ public class BubbleTracker {
         }
 
         if (existing != null) {
-            Holder<MobEffect> opposing = (existing.mode() == FluidMode.WATER)
-                    ? ModSpellEffects.WATER_BUBBLE
-                    : ModSpellEffects.LAVA_BUBBLE;
-            entity.removeEffect(opposing);
+            // Switching bubble type: remove the other bubble's effect
+            entity.removeEffect(existing.mode().effect());
         }
 
         active.put(entity.getUUID(), new BubbleState(mode, amplifier, new HashMap<>()));
+    }
+
+    private static void stopIfBubbleEffect(MobEffectEvent event) {
+        MobEffectInstance effectInstance = event.getEffectInstance();
+        if (effectInstance == null) return;
+
+        if (effectInstance.is(ModSpellEffects.WATER_BUBBLE) || effectInstance.is(ModSpellEffects.LAVA_BUBBLE)) {
+            stop(event.getEntity());
+        }
     }
 
     private static void stop(LivingEntity entity) {

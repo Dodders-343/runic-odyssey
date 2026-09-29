@@ -9,6 +9,7 @@ A NeoForge mod for Minecraft **1.21.1** about runic magic. Players awaken eight 
 1. **Meditate.** Cast the **Meditation Rune** in the right place to unlock a domain: a snowy peak, a thunderstorm, an Ocean Monument, and so on. When no unlock is available, Meditation hints at the next domain to find.
 2. **Craft blank runes** at a crafting table. There's one per domain, made from clay and a themed ingredient.
 3. **Engrave at the Runic Engraver.** Combine a blank rune with a catalyst to make a spell rune. You choose the power (usually 1-8), and higher power costs more catalyst and XP. You can only engrave runes from domains you've unlocked.
+   - **Recipe panel:** once you know a domain, the book button on the engraver opens a panel listing every rune you can engrave, with its catalyst. Filter the list by domain, and hover a recipe to see its minimum catalyst, how power scales and its maximum power.
 4. **Cast.** A spell rune is used up when cast and costs no XP.
 5. **Imbue a wand.** Combine a **Wand** with a spell rune in an anvil to get a reusable caster. Wands pay each spell's XP cost every time they cast.
 
@@ -24,6 +25,16 @@ A NeoForge mod for Minecraft **1.21.1** about runic magic. Players awaken eight 
 | **Tide** | Aquamorph, Water Bubble |
 | **Stone** | Raise Wall, Tunnel Bore |
 | **Sculk** | Siphon Essence, Blindness |
+
+## Recipe viewers
+
+Doddercraft supports [JEI](https://www.curseforge.com/minecraft/mc-mods/jei) as an **optional** dependency. When JEI is installed:
+
+- every Runic Engraving recipe appears in its own **Runic Engraving** category, including domains the player hasn't unlocked yet (each recipe says which domain it needs)
+- the Runic Engraver is registered as the station, so looking up its uses lists every engraving
+- clicking the arrow between the engraver's catalyst and output slots opens the category
+
+The mod works normally without JEI.
 
 ## Project structure
 
@@ -42,7 +53,10 @@ spell/
   sage_domain/unlocks/    Meditation's domain unlocks: one DomainUnlock class per domain
 item/                     Wand, runes, blank runes, ModItems, default item components
 block/                    Runic Engraver and Spell Air blocks
-menu/  client/            Runic Engraver menu, screen and client renderers
+menu/                     Runic Engraver menu and engraving plan (costs for the chosen power)
+client/                   Client setup, entity renderers, client-side recipe cache updates
+  engraver/               Runic Engraver screen, recipe panel, domain filter buttons, shared recipe text
+compat/jei/               Optional JEI plugin and Runic Engraving category (only loaded by JEI)
 recipe/                   Runic Engraving recipe type, serializer, cache, anvil wand imbuing
 advancements/             Domain unlock advancement triggers
 particle/                 Particle shapes and ticking particle effects
@@ -60,6 +74,9 @@ util/                     General (non-spell) helpers
 - **Runes match their spells:** the item `doddercraft:<spell>_rune` casts the spell `doddercraft:<spell>`. The game refuses to start if a rune has no matching spell.
 - **Display names are automatic:** spells get theirs from the translation key `spell.doddercraft.<spell>_spell`.
 - **Domain IDs:** `SpellDomain.getId()` (`"frost"`) is used in registry names and translation keys. `getSerializedName()` (`"FROST"`) is the value used in recipe JSON.
+- **One source for recipe text:** the recipe panel's tooltips and the JEI category both build their cost lines with `EngravingRecipeText`, so they always show the same numbers.
+- **Recipes on both sides:** `RunicRecipeCache` is rebuilt on the server when datapacks load or `/reload` runs, and on the client whenever recipes are sent to it. That keeps the engraver and the recipe panel correct on dedicated servers too.
+- **Optional mods stay isolated:** code for optional mods lives under `compat/`, and nothing outside that folder refers to it.
 
 ## Adding a spell rune
 
@@ -71,6 +88,8 @@ util/                     General (non-spell) helpers
 6. Add the item model and texture under `assets/doddercraft/models/item/` and `textures/item/`. Colour palettes for each domain are in [`docs/rune_palettes.md`](docs/rune_palettes.md).
 7. Run `./gradlew runData` and commit the generated JSON.
 
+The new rune then appears in the engraver's recipe panel and in JEI without any further changes.
+
 ## Development
 
 You'll need **Java 21**. The Gradle wrapper handles everything else.
@@ -78,11 +97,22 @@ You'll need **Java 21**. The Gradle wrapper handles everything else.
 | Command | Purpose |
 |---|---|
 | `./gradlew runClient` | Launch a development client |
-| `./gradlew runServer` | Launch a development server |
+| `./gradlew runServer` | Launch a development dedicated server (in `run-server/`) |
 | `./gradlew runData` | Regenerate recipes into `src/generated/resources` |
 | `./gradlew build` | Build the mod jar into `build/libs/` |
 
 The generated resources in `src/generated/` **are committed**. After changing a recipe provider, run `runData` and commit the output. If your IDE is missing libraries, run `./gradlew --refresh-dependencies`.
+
+**JEI in development:** JEI runs in the dev client automatically (the `localRuntime` dependency in `build.gradle`), but it isn't published as a dependency. To check the mod still works without JEI, comment out that `localRuntime` line and run the client.
+
+### Testing on a dedicated server
+
+The server runs in its own `run-server/` folder, separate from the client's `run/`, so worlds, config and logs don't collide.
+
+1. Run `./gradlew runServer` once, so it creates `run-server/server.properties`. The EULA is accepted automatically in development.
+2. Set `online-mode=false` in that file, since the dev client uses an offline account, then start the server again.
+3. In the server window, run `op Dev` so the debug commands work.
+4. Run `./gradlew runClient` in a second terminal, then join **Multiplayer → Direct Connection → `127.0.0.1`**. Use `127.0.0.1` rather than `localhost`, which can resolve to an IPv6 address that fails.
 
 ### Debug commands
 

@@ -84,6 +84,15 @@ public class ModItems {
         return item;
     }
 
+    public static DeferredItem<BlankRuneItem> getBlankRune(SpellDomain domain) {
+        for (DeferredItem<BlankRuneItem> rune : BLANK_RUNES) {
+            if (rune.get().getDomain() == domain) {
+                return rune;
+            }
+        }
+        throw new IllegalArgumentException("No blank rune registered for domain " + domain);
+    }
+
     public static List<DeferredItem<BlankRuneItem>> getBlankRunes() {
         return Collections.unmodifiableList(BLANK_RUNES);
     }

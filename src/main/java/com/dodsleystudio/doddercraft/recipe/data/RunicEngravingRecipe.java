@@ -2,6 +2,7 @@ package com.dodsleystudio.doddercraft.recipe.data;
 
 import com.dodsleystudio.doddercraft.recipe.ModRecipeTypes;
 import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
@@ -33,8 +34,8 @@ public record RunicEngravingRecipe (
     }
 
     @Override
-    public ItemStack assemble(Input input, net.minecraft.core.HolderLookup.Provider registries) {
-        return ItemStack.EMPTY;
+    public ItemStack assemble(Input input, HolderLookup.Provider registries) {
+        return new ItemStack(result);
     }
 
     @Override
@@ -43,8 +44,8 @@ public record RunicEngravingRecipe (
     }
 
     @Override
-    public ItemStack getResultItem(net.minecraft.core.HolderLookup.Provider registries) {
-        return ItemStack.EMPTY;
+    public ItemStack getResultItem(HolderLookup.Provider registries) {
+        return new ItemStack(result);
     }
 
     @Override
