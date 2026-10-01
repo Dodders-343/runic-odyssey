@@ -33,7 +33,6 @@ public class RunicEngravingCategory implements IRecipeCategory<RecipeHolder<Runi
     private static final int HEIGHT = 72;
 
     // Slot row, centred: [blank rune] + [catalyst] -> [rune]. Positions are where each item is drawn;
-    // JEI's slot background sits 1px outside that.
     private static final int ROW_X = (WIDTH - 103) / 2; // the slot row is 103px wide
     private static final int SLOT_Y = 1;
     private static final int BLANK_RUNE_X = ROW_X + 1;
@@ -117,7 +116,7 @@ public class RunicEngravingCategory implements IRecipeCategory<RecipeHolder<Runi
         PowerCurve curve = recipe.powerCurve();
         List<Component> lines = new ArrayList<>();
 
-        // JEI shows every recipe, so say which domain has to be unlocked to engrave it
+        // JEI shows every recipe, so this part defines the part the player will have to unlock
         lines.add(Component.translatable("jei.doddercraft.runic_engraving.requires_domain", recipe.domain().getDisplayName()));
         lines.addAll(EngravingRecipeText.details(recipe));
 

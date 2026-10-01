@@ -37,12 +37,10 @@ public record PowerCurve(
             PowerCurve::new
     );
 
-    /** The lowest power this recipe can be engraved at */
     public int lowestPower() {
         return fixedPower.orElse(1);
     }
 
-    /** The highest power this recipe can be engraved at */
     public int highestPower() {
         return fixedPower.orElse(maxPower);
     }

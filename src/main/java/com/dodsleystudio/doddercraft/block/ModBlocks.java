@@ -32,6 +32,7 @@ public class ModBlocks {
                     .randomTicks()
                     .strength(0.5F)
                     .sound(SoundType.GLASS)
+                    .noLootTable()
                     .noOcclusion()
                     .isViewBlocking((state, level, pos) -> false)
                     .isRedstoneConductor((state, level, pos) -> false)
@@ -49,7 +50,8 @@ public class ModBlocks {
                     .isRedstoneConductor((state, level, pos) -> false)
                     .isSuffocating((state, level, pos) -> false)
                     .isViewBlocking((state, level, pos) -> false)
-            ));
+            )
+    );
 
     public static void register(IEventBus modEventBus) {
         BLOCKS.register(modEventBus);

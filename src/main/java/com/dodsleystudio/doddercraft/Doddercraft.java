@@ -58,6 +58,7 @@ public class Doddercraft {
         }
 
         if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
+            event.accept(ModItems.SCULK_DUST);
             ModItems.getBlankRunes().forEach(event::accept);
         }
 

@@ -27,6 +27,9 @@ public class ModItems {
     public static final DeferredItem<BlockItem> RUNIC_ENGRAVER =
             ITEMS.registerSimpleBlockItem("runic_engraver", ModBlocks.RUNIC_ENGRAVER);
 
+    // === MISC INGREDIENTS ===
+    public static final DeferredItem<Item> SCULK_DUST = ITEMS.register("sculk_dust", () -> new Item(new Item.Properties()));
+
     // === BLANK RUNES ===
     public static final DeferredItem<BlankRuneItem> BLANK_SAGE_RUNE = registerBlankRune("blank_sage_rune", SpellDomain.SAGE);
     public static final DeferredItem<BlankRuneItem> BLANK_FLAME_RUNE = registerBlankRune("blank_flame_rune", SpellDomain.FLAME);

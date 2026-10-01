@@ -70,7 +70,7 @@ public class CraftingRecipeProvider extends RecipeProvider {
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.BLANK_SCULK_RUNE.get())
                 .requires(Items.CLAY_BALL)
-                .requires(Items.ROTTEN_FLESH)
+                .requires(ModItems.SCULK_DUST)
                 .unlockedBy("has_runic_engraver", has(ModItems.RUNIC_ENGRAVER))
                 .save(output);
     }
