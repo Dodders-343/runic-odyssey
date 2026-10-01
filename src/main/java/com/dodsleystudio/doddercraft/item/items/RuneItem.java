@@ -31,7 +31,7 @@ public class RuneItem extends AbstractSpellItem {
 
         Integer power = stack.get(ModDataComponents.POWER.get());
         if (power != null) {
-            tooltip.add(Component.literal("Power: " + power).withStyle(displayColour));
+            tooltip.add(Component.translatable("general.doddercraft.power_tooltip", power).withStyle(displayColour));
         }
 
         super.appendHoverText(stack, context, tooltip, flag);

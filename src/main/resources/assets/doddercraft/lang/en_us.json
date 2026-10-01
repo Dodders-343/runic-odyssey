@@ -56,7 +56,18 @@
   "effect.doddercraft.lava_bubble": "Lava Bubble",
 
   "container.doddercraft.runic_engraver": "Engrave Runestones",
+  "container.doddercraft.runic_engraver.power": "Power: %s",
+  "container.doddercraft.runic_engraver.cost": "Enchantment Cost: %s",
   "container.doddercraft.domain_locked_tooltip": "Domain Locked",
+  "container.doddercraft.recipe_panel_toggle": "Show Engraving Recipes",
+  "container.doddercraft.recipe_panel.min_catalyst": "Minimum Catalyst: %s",
+  "container.doddercraft.recipe_panel.power_per_catalyst": "+1 Power per %s Catalyst",
+  "container.doddercraft.recipe_panel.fixed_power": "Fixed Power",
+  "container.doddercraft.recipe_panel.max_power": "Maximum Power: %s",
+  "container.doddercraft.recipe_panel.show_all": "All",
+  "container.doddercraft.recipe_panel.show_all.tooltip": "Show all known domains",
+  "container.doddercraft.recipe_panel.hide_all": "None",
+  "container.doddercraft.recipe_panel.hide_all.tooltip": "Hide all domains",
 
   "advancement.doddercraft.root.title": "Doddercraft",
   "advancement.doddercraft.root.description": "Walk the ancient path of the runes",
@@ -88,5 +99,10 @@
   "message.doddercraft.unlock_stone_domain.success": "Stone Runes Unlocked",
   "message.doddercraft.unlock_void_domain.success": "Void Runes Unlocked",
   "message.doddercraft.unlock_sculk_domain.success": "Sculk Domain Unlocked",
-  "message.doddercraft.all_domains_unlocked": "You sit in silence and peace of mind. No new riddles appear in your mind."
+  "message.doddercraft.all_domains_unlocked": "You sit in silence and peace of mind. No new riddles appear in your mind.",
+
+  "general.doddercraft.power_tooltip": "Power: %s",
+
+  "jei.doddercraft.runic_engraving": "Runic Engraving",
+  "jei.doddercraft.runic_engraving.requires_domain": "Requires the %s Domain"
 }
