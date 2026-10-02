@@ -1,7 +1,7 @@
 package com.dodsleystudio.doddercraft.spell.storm_domain;
 
 
-import com.dodsleystudio.doddercraft.particle.ParticleShapeUtil;
+import com.dodsleystudio.doddercraft.spell.common.CastVisualUtil;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -18,9 +18,7 @@ public class WindwalkingEffect extends MobEffect {
     private static final int HELIX_DURATION_TICKS = 20;
     private static final double HELIX_RADIUS = 0.75;
     private static final double HELIX_DEPTH = 1.5;
-    private static final int HELIX_STRANDS = 3;
     private static final int HELIX_MAX_POINTS = 15;
-    private static final double HELIX_TURNS = 1.5;
 
     private static final int GUST_CLUSTER_PARTICLES_PER_TICK = 4;
     private static final double GUST_CLUSTER_JITTER_RADIUS = 0.5D;
@@ -60,24 +58,22 @@ public class WindwalkingEffect extends MobEffect {
         int tick = entity.tickCount % HELIX_DURATION_TICKS;
         float progress = tick / (float) HELIX_DURATION_TICKS;
 
-        Vec3 waist = entity.position().add(0, entity.getBbHeight() * 0.25, 0);
+        Vec3 waist = CastVisualUtil.pointOnBody(entity, 0.25D);
 
-        ParticleShapeUtil.helixFalling(
-                level, waist, HELIX_RADIUS, HELIX_DEPTH,
-                HELIX_STRANDS, HELIX_MAX_POINTS, HELIX_TURNS,
-                ParticleTypes.SMALL_GUST, level.getGameTime() * 0.1D, progress
-        );
+        CastVisualUtil.helixFalling(level, entity, waist, ParticleTypes.SMALL_GUST, progress,
+                HELIX_RADIUS, HELIX_DEPTH, HELIX_MAX_POINTS);
 
-        spawnCentralGustCluster(level, waist);
+        spawnCentralGustCluster(level, entity, waist);
     }
 
-    private void spawnCentralGustCluster(ServerLevel level, Vec3 waist) {
+    private void spawnCentralGustCluster(ServerLevel level, LivingEntity entity, Vec3 waist) {
         RandomSource random = level.getRandom();
+        double scale = CastVisualUtil.scaleOf(entity);
 
-        for (int i = 0; i < GUST_CLUSTER_PARTICLES_PER_TICK; i++) {
-            double offsetX = (random.nextDouble() - 0.5) * 2.0 * GUST_CLUSTER_JITTER_RADIUS;
-            double offsetZ = (random.nextDouble() - 0.5) * 2.0 * GUST_CLUSTER_JITTER_RADIUS;
-            double offsetY = random.nextDouble() * -HELIX_DEPTH;
+        for (int i = 0; i < CastVisualUtil.scaledCount(entity, GUST_CLUSTER_PARTICLES_PER_TICK); i++) {
+            double offsetX = (random.nextDouble() - 0.5) * 2.0 * GUST_CLUSTER_JITTER_RADIUS * scale;
+            double offsetZ = (random.nextDouble() - 0.5) * 2.0 * GUST_CLUSTER_JITTER_RADIUS * scale;
+            double offsetY = random.nextDouble() * -HELIX_DEPTH * scale;
 
             double x = waist.x + offsetX;
             double y = waist.y + offsetY;

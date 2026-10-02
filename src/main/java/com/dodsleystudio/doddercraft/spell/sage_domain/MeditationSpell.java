@@ -1,6 +1,6 @@
 package com.dodsleystudio.doddercraft.spell.sage_domain;
 
-import com.dodsleystudio.doddercraft.particle.ParticleShapeUtil;
+import com.dodsleystudio.doddercraft.spell.common.CastVisualUtil;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
 import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
 import com.dodsleystudio.doddercraft.spell.sage_domain.unlocks.DomainUnlock;
@@ -82,9 +82,6 @@ public class MeditationSpell implements Spell {
 
     private void chargeUpDomainParticleEffect(ServerLevel level, ServerPlayer player,
                                               ParticleOptions particle, float progress, long seed) {
-        ParticleShapeUtil.gatherInward(
-                level, player.getEyePosition(), 5.0D, 2.5D,
-                20, particle, progress, seed
-        );
+        CastVisualUtil.gatherInward(level, player, particle, progress, seed);
     }
 }

@@ -7,6 +7,8 @@ import com.dodsleystudio.doddercraft.spell.flame_domain.LavaBubbleSpell;
 import com.dodsleystudio.doddercraft.spell.frost_domain.FlashFreezeSpell;
 import com.dodsleystudio.doddercraft.spell.frost_domain.FreezingSphereSpell;
 import com.dodsleystudio.doddercraft.spell.sage_domain.MeditationSpell;
+import com.dodsleystudio.doddercraft.spell.sage_domain.MegamorphSpell;
+import com.dodsleystudio.doddercraft.spell.sage_domain.MinimorphSpell;
 import com.dodsleystudio.doddercraft.spell.sage_domain.PlantGrowthSpell;
 import com.dodsleystudio.doddercraft.spell.sculk_domain.BlindnessSpell;
 import com.dodsleystudio.doddercraft.spell.sculk_domain.SiphonEssenceSpell;
@@ -31,6 +33,8 @@ public class ModSpells {
     // === SAGE SPELLS ===
     public static final ResourceLocation MEDITATION = register("meditation", new MeditationSpell());
     public static final ResourceLocation PLANT_GROWTH = register("plant_growth", new PlantGrowthSpell());
+    public static final ResourceLocation MINIMORPH = register("minimorph", new MinimorphSpell());
+    public static final ResourceLocation MEGAMORPH = register("megamorph", new MegamorphSpell());
 
     // === FLAME SPELLS ===
     public static final ResourceLocation FIREBALL = register("fireball", new FireballSpell());

@@ -9,9 +9,11 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
+import javax.annotation.Nullable;
+
 public class SpellCasting {
     public static boolean tryCast(Spell spell, ServerLevel level, Player player, int cost, int power) {
-        if(!canCast(spell, level, player, cost)) {
+        if(!canCast(spell, level, player, null, cost)) {
             return false;
         }
 
@@ -25,7 +27,7 @@ public class SpellCasting {
     }
 
     public static boolean tryCastOnEntity(Spell spell, ServerLevel level, Player player, LivingEntity target, int cost, int power) {
-        if(!canCast(spell, level, player, cost)) {
+        if(!canCast(spell, level, player, target, cost)) {
             return false;
         }
 
@@ -38,9 +40,15 @@ public class SpellCasting {
         return true;
     }
 
-    public static boolean canCast(Spell spell, ServerLevel level, Player player, int cost) {
+    public static boolean canCast(Spell spell, ServerLevel level, Player player, @Nullable LivingEntity target, int cost) {
         if (!spell.canCastIn(level)) {
             player.displayClientMessage(Component.translatable("message.doddercraft.cannot_cast_in_dimension"), true);
+            return false;
+        }
+
+        Component blockedReason = spell.getCastBlockedReason(player, target);
+        if (blockedReason != null) {
+            player.displayClientMessage(blockedReason, true);
             return false;
         }
 

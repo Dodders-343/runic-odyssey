@@ -2,6 +2,8 @@ package com.dodsleystudio.doddercraft.spell.registry;
 
 import com.dodsleystudio.doddercraft.spell.flame_domain.LavaBubbleEffect;
 import com.dodsleystudio.doddercraft.spell.frost_domain.FrozenEffect;
+import com.dodsleystudio.doddercraft.spell.sage_domain.MegamorphedEffect;
+import com.dodsleystudio.doddercraft.spell.sage_domain.MinimorphedEffect;
 import com.dodsleystudio.doddercraft.spell.storm_domain.WindwalkingEffect;
 import com.dodsleystudio.doddercraft.spell.tide_domain.AquamorphedEffect;
 import com.dodsleystudio.doddercraft.spell.tide_domain.LandsicknessEffect;
@@ -37,6 +39,12 @@ public class ModSpellEffects {
 
     public static final DeferredHolder<MobEffect, MobEffect> LAVA_BUBBLE =
             MOB_EFFECTS.register("lava_bubble", LavaBubbleEffect::new);
+
+    public static final DeferredHolder<MobEffect, MobEffect> MINIMORPHED =
+            MOB_EFFECTS.register("minimorphed", MinimorphedEffect::new);
+
+    public static final DeferredHolder<MobEffect, MobEffect> MEGAMORPHED =
+            MOB_EFFECTS.register("megamorphed", MegamorphedEffect::new);
 
     public static void register(IEventBus modEventBus) {
         MOB_EFFECTS.register(modEventBus);

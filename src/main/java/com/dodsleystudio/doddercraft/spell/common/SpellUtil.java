@@ -45,16 +45,17 @@ public class SpellUtil {
 
     public static Vec3 getHandPosition(Player player) {
         Vec3 eye = player.getEyePosition();
+        double scale = CastVisualUtil.scaleOf(player);
 
         Vec3 look = player.getViewVector(1.0F);
         Vec3 right = look.cross(new Vec3(0, 1, 0)).normalize();
 
-        double side = player.getUsedItemHand() == InteractionHand.MAIN_HAND ? 0.35D : -0.35D;
+        double side = (player.getUsedItemHand() == InteractionHand.MAIN_HAND ? 0.35D : -0.35D) * scale;
 
         return eye
-                .add(look.scale(0.15D))
+                .add(look.scale(0.15D * scale))
                 .add(right.scale(side))
-                .add(0, -0.35D, 0);
+                .add(0, -0.35D * scale, 0);
     }
 
     public static @Nullable LivingEntity findTargetEntity(Player player, double range) {

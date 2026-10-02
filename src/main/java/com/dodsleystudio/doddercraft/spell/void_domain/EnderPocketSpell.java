@@ -1,6 +1,6 @@
 package com.dodsleystudio.doddercraft.spell.void_domain;
 
-import com.dodsleystudio.doddercraft.spell.common.SpellUtil;
+import com.dodsleystudio.doddercraft.spell.common.CastVisualUtil;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
 import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
 import net.minecraft.core.particles.ParticleTypes;
@@ -10,7 +10,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ChestMenu;
-import net.minecraft.world.phys.Vec3;
 
 public class EnderPocketSpell implements Spell {
     private static final int COST = 0;
@@ -24,10 +23,7 @@ public class EnderPocketSpell implements Spell {
             return;
         }
 
-        Vec3 handPosition = SpellUtil.getHandPosition(player);
-        level.sendParticles(ParticleTypes.REVERSE_PORTAL, handPosition.x, handPosition.y, handPosition.z, 4,
-                0.15D, 0.25D, 0.15D, 0.01D
-        );
+        CastVisualUtil.handBurst(level, player, ParticleTypes.REVERSE_PORTAL, 4);
 
         serverPlayer.openMenu(new SimpleMenuProvider(
                 (id, inv, p) -> ChestMenu.threeRows(id, inv, serverPlayer.getEnderChestInventory()),

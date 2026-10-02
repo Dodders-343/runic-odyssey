@@ -1,6 +1,6 @@
 package com.dodsleystudio.doddercraft.spell.storm_domain;
 
-import com.dodsleystudio.doddercraft.spell.common.SpellUtil;
+import com.dodsleystudio.doddercraft.spell.common.CastVisualUtil;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
 import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
@@ -64,12 +64,7 @@ public class CallLightningSpell implements Spell {
     public void onCastTick(ServerLevel level, Player caster, LivingEntity target, int power, int remainingUseDuration) {
         float progress = getCastingProgress(power, remainingUseDuration);
 
-        int particleCount = 1 + (int) (progress * 3.0F);
-
-        Vec3 handPosition = SpellUtil.getHandPosition(caster);
-        level.sendParticles(ParticleTypes.ELECTRIC_SPARK, handPosition.x, handPosition.y, handPosition.z, particleCount,
-                0.15D, 0.25D, 0.15D, 0.01D
-        );
+        Vec3 handPosition = CastVisualUtil.handCharge(level, caster, ParticleTypes.ELECTRIC_SPARK, progress);
 
         int elapsedTicks = getCastingTime(power) - remainingUseDuration;
         SoundShapeUtil.risingOverTime(level, SoundEvents.LIGHTNING_BOLT_THUNDER, handPosition, elapsedTicks, progress);

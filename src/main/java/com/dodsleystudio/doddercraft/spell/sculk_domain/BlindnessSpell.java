@@ -1,6 +1,7 @@
 package com.dodsleystudio.doddercraft.spell.sculk_domain;
 
 import com.dodsleystudio.doddercraft.entity.ModEntityTags;
+import com.dodsleystudio.doddercraft.spell.common.CastVisualUtil;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
 import com.dodsleystudio.doddercraft.spell.core.SpellCastMode;
 import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
@@ -62,8 +63,7 @@ public class BlindnessSpell implements Spell {
         int particleCount = 1 + (int) (progress * 3.0F);
 
         // effect at target's eyes
-        level.sendParticles(ParticleTypes.SQUID_INK, eyes.x, eyes.y, eyes.z, particleCount,
-                0.25D, 0.25D, 0.25D, 0.01D);
+        CastVisualUtil.burst(level, eyes, target, ParticleTypes.SQUID_INK, particleCount, 0.25D, 0.25D, 0.25D, 0.01D);
     }
 
     @Override

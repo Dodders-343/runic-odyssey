@@ -17,7 +17,7 @@ A NeoForge mod for Minecraft **1.21.1** about runic magic. Players awaken eight 
 
 | Domain | Spells |
 |---|---|
-| **Sage** | Meditation, Plant Growth |
+| **Sage** | Meditation, Plant Growth, Minimorph, Megamorph |
 | **Flame** | Fireball, Lava Bubble |
 | **Frost** | Flash Freeze, Freezing Sphere |
 | **Storm** | Call Lightning, Windwalk |
@@ -51,6 +51,8 @@ spell/
   <name>_domain/          One folder per domain (sage, flame, frost, storm, tide, stone, sculk, void),
                           holding its spells, effects, entities, trackers and helpers
   sage_domain/unlocks/    Meditation's domain unlocks: one DomainUnlock class per domain
+  sage_domain/size/       Minimorph and Megamorph's size system: per-tier numbers (SizeProfile), attribute
+                          modifiers, eased transitions, and the events that react to being big or small
 item/                     Wand, runes, blank runes, ModItems, default item components
 block/                    Runic Engraver and Spell Air blocks
 menu/                     Runic Engraver menu and engraving plan (costs for the chosen power)
@@ -67,15 +69,18 @@ util/                     General (non-spell) helpers
 ### Conventions
 
 - **Where code goes:** code used by only one domain lives in that domain's folder. It moves to `spell/common/` once more than one domain uses it.
-- **Event class names:**
-  - `…Events` classes only react to events.
-  - `…Tracker` classes hold ongoing state and update it every tick (for example `FrozenTracker`).
+- **Event class names:** classes are named after the effect or spell they serve (or the concept, when several effects share one, like `BubbleTracker`).
+  - `…Events` classes only react to events and hold no state (for example `WindwalkingEvents`).
+  - `…Tracker` classes hold ongoing state and update it every tick (for example `FrozenTracker`). They also hold the event handlers that feed that state.
   - `…Scheduler` classes queue one-off actions to run after a delay (for example `TunnelBoreScheduler`).
+  - `…Util` classes are static helpers with no state of their own, and data holders are named for what they hold (`SphereState`, `EssenceData`).
 - **Runes match their spells:** the item `doddercraft:<spell>_rune` casts the spell `doddercraft:<spell>`. The game refuses to start if a rune has no matching spell.
 - **Display names are automatic:** spells get theirs from the translation key `spell.doddercraft.<spell>_spell`.
 - **Domain IDs:** `SpellDomain.getId()` (`"frost"`) is used in registry names and translation keys. `getSerializedName()` (`"FROST"`) is the value used in recipe JSON.
 - **One source for recipe text:** the recipe panel's tooltips and the JEI category both build their cost lines with `EngravingRecipeText`, so they always show the same numbers.
 - **Recipes on both sides:** `RunicRecipeCache` is rebuilt on the server when datapacks load or `/reload` runs, and on the client whenever recipes are sent to it. That keeps the engraver and the recipe panel correct on dedicated servers too.
+- **Size tuning lives in one place:** every number that changes with Minimorph's or Megamorph's amplifier (scale, speed, reach, sounds, mining radius, perks) is a row in `SizeProfile`. Change a tier there rather than in the event classes.
+- **Access transformer:** private Minecraft members the mod needs are exposed in `src/main/resources/META-INF/accesstransformer.cfg` (currently `ServerPlayerGameMode`'s mining state, used by Megamorph's area mining). The file is applied when Gradle sets up the project, so after editing it, refresh the Gradle project in your IDE.
 - **Optional mods stay isolated:** code for optional mods lives under `compat/`, and nothing outside that folder refers to it.
 
 ## Adding a spell rune
@@ -83,7 +88,7 @@ util/                     General (non-spell) helpers
 1. Create the spell class in `spell/<domain>_domain/`, implementing `Spell`.
 2. Register it in `spell/registry/ModSpells.java`, for example `register("my_spell", new MySpell())`.
 3. Register its rune in `item/ModItems.java` with `registerRune("my_spell_rune")`.
-4. Add its engraving recipe to `datagen/RunicEngravingRecipeProvider.java`. If you forget, datagen fails and names the rune.
+4. Add its engraving recipe to `datagen/RunicEngravingRecipeProvider.java`. If you forget, datagen fails and names the rune. Runes cap at power 8 by default; `scaling(powerScaling, catalystPerPower, maxPower)` sets a different cap (Minimorph and Megamorph use 9).
 5. Add translations to `assets/doddercraft/lang/en_us.json`: `spell.doddercraft.my_spell_spell` and `item.doddercraft.my_spell_rune`.
 6. Add the item model and texture under `assets/doddercraft/models/item/` and `textures/item/`. Colour palettes for each domain are in [`docs/rune_palettes.md`](docs/rune_palettes.md).
 7. Run `./gradlew runData` and commit the generated JSON.

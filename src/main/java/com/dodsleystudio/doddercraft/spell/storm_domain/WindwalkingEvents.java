@@ -2,18 +2,22 @@ package com.dodsleystudio.doddercraft.spell.storm_domain;
 
 import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.spell.registry.ModSpellEffects;
+import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+
+import javax.annotation.Nullable;
 
 @EventBusSubscriber(modid = Doddercraft.MODID)
 public class WindwalkingEvents {
@@ -28,50 +32,90 @@ public class WindwalkingEvents {
 
     @SubscribeEvent
     public static void onAdded(MobEffectEvent.Added event) {
-        if (isNotWindwalkingEffect(event)) return;
+        if (!affectsFlight(event)) return;
         if (event.getEntity() instanceof ServerPlayer player) {
-            enableFlight(player, event.getEffectInstance().getAmplifier());
+            updateFlight(player, event.getEffectInstance(), null, true, true);
         }
     }
 
     @SubscribeEvent
     public static void onLoggedIn(PlayerEvent.PlayerLoggedInEvent event) {
-        resync(event.getEntity());
+        if (event.getEntity() instanceof ServerPlayer player) {
+            updateFlight(player, null, null, false, false);
+        }
     }
 
     @SubscribeEvent
     public static void onRespawn(PlayerEvent.PlayerRespawnEvent event) {
-        resync(event.getEntity());
+        if (event.getEntity() instanceof ServerPlayer player) {
+            updateFlight(player, null, null, false, false);
+        }
     }
 
     @SubscribeEvent
     public static void onExpired(MobEffectEvent.Expired event) {
-        if (isNotWindwalkingEffect(event)) return;
+        if (!affectsFlight(event)) return;
         if (event.getEntity() instanceof ServerPlayer player) {
-            disableFlight(player);
+            updateFlight(player, null, event.getEffectInstance().getEffect(), true, false);
         }
     }
 
     @SubscribeEvent
     public static void onRemoved(MobEffectEvent.Remove event) {
-        if (isNotWindwalkingEffect(event)) return;
+        if (!affectsFlight(event)) return;
         if (event.getEntity() instanceof ServerPlayer player) {
-            disableFlight(player, false);
+            updateFlight(player, null, event.getEffectInstance().getEffect(), false, false);
         }
     }
 
-    private static boolean isNotWindwalkingEffect(MobEffectEvent event) {
-        return event.getEffectInstance() == null || !event.getEffectInstance().getEffect().is(ModSpellEffects.WINDWALKING.getKey());
+    private static boolean affectsFlight(MobEffectEvent event) {
+        MobEffectInstance instance = event.getEffectInstance();
+        if (instance == null) return false;
+
+        return instance.getEffect().is(ModSpellEffects.WINDWALKING.getKey())
+                || instance.getEffect().is(ModSpellEffects.MEGAMORPHED.getKey())
+                || instance.getEffect().is(ModSpellEffects.MINIMORPHED.getKey());
     }
 
-    private static void enableFlight(ServerPlayer player, int amplifier) {
+    private static void updateFlight(ServerPlayer player, @Nullable MobEffectInstance adding,
+                                     @Nullable Holder<MobEffect> ending, boolean safely, boolean notify) {
+        MobEffectInstance windwalking = activeEffect(player, ModSpellEffects.WINDWALKING, adding, ending);
+        boolean megamorphed = activeEffect(player, ModSpellEffects.MEGAMORPHED, adding, ending) != null;
+        boolean minimorphed = activeEffect(player, ModSpellEffects.MINIMORPHED, adding, ending) != null;
+
+        if (windwalking != null && !megamorphed) {
+            enableFlight(player, minimorphed ? CREATIVE_FLYING_SPEED : getFlightSpeed(windwalking.getAmplifier()));
+            return;
+        }
+
+        disableFlight(player, safely);
+
+        if (notify && windwalking != null) {
+            player.displayClientMessage(Component.translatable("message.doddercraft.too_heavy_to_fly"), true);
+        }
+    }
+
+    @Nullable
+    private static MobEffectInstance activeEffect(ServerPlayer player, Holder<MobEffect> effect,
+                                                  @Nullable MobEffectInstance adding, @Nullable Holder<MobEffect> ending) {
+        MobEffectInstance existing = player.getEffect(effect);
+
+        if (adding != null && adding.getEffect().is(effect.unwrapKey().orElseThrow())) {
+            // A weaker re-application doesn't replace a stronger running effect, so keep the stronger one.
+            return existing != null && existing.getAmplifier() > adding.getAmplifier() ? existing : adding;
+        }
+
+        if (ending != null && ending.is(effect.unwrapKey().orElseThrow())) return null;
+        return existing;
+    }
+
+    private static void enableFlight(ServerPlayer player, float speed) {
         AttributeInstance flight = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
         if (flight == null) return;
 
         flight.removeModifier(ENABLE_FLIGHT_RL);
         flight.addTransientModifier(ENABLE_FLIGHT);
 
-        float speed = getFlightSpeed(amplifier);
         player.getAbilities().setFlyingSpeed(speed);
         player.onUpdateAbilities();
     }
@@ -80,28 +124,14 @@ public class WindwalkingEvents {
         AttributeInstance flight = player.getAttribute(NeoForgeMod.CREATIVE_FLIGHT);
         if (flight == null) return;
 
+        boolean hadFlight = flight.getModifier(ENABLE_FLIGHT_RL) != null;
         flight.removeModifier(ENABLE_FLIGHT_RL);
 
         player.getAbilities().setFlyingSpeed(CREATIVE_FLYING_SPEED);
         player.onUpdateAbilities();
 
-        if (safely) {
+        if (safely && hadFlight) {
             player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 400, 0, true, false, true));
-        }
-    }
-
-    private static void disableFlight(ServerPlayer player) {
-        disableFlight(player, true);
-    }
-
-    private static void resync(Player entity) {
-        if (!(entity instanceof ServerPlayer player)) return;
-
-        MobEffectInstance instance = player.getEffect(ModSpellEffects.WINDWALKING);
-        if (instance != null) {
-            enableFlight(player, instance.getAmplifier());
-        } else {
-            disableFlight(player, false);
         }
     }
 

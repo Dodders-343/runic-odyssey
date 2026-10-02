@@ -1,7 +1,7 @@
 package com.dodsleystudio.doddercraft.spell.void_domain;
 
 import com.dodsleystudio.doddercraft.network.PortalWobblePacket;
-import com.dodsleystudio.doddercraft.particle.ParticleShapeUtil;
+import com.dodsleystudio.doddercraft.spell.common.CastVisualUtil;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
 import com.dodsleystudio.doddercraft.spell.core.SpellCastMode;
 import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
@@ -9,6 +9,7 @@ import com.dodsleystudio.doddercraft.spell.registry.ModSpellEffects;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,6 +21,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
+
+import javax.annotation.Nullable;
 
 public class NetherShiftSpell implements Spell {
     private static final int COST = 2;
@@ -47,21 +50,17 @@ public class NetherShiftSpell implements Spell {
         float progress = getCastingProgress(power, remainingUseDuration);
 
         Vec3 center = affected.position();
-        double centerY = center.y + affected.getBbHeight() * 0.5D;
+        Vec3 body = CastVisualUtil.pointOnBody(affected, 0.5D);
 
         int elapsedTicks = getCastingTime(power) - remainingUseDuration;
         SoundShapeUtil.risingOverTime(level, SoundEvents.PORTAL_AMBIENT, center, elapsedTicks, progress, 10);
 
         // === Growing portal particles ===
         int particleCount = 5 + (int) (progress * 30);
-        level.sendParticles(ParticleTypes.PORTAL, affected.getX(), centerY, affected.getZ(), particleCount,
-                0.3D, 0.3D, 0.3D, 0.05D);
+        CastVisualUtil.burst(level, body, affected, ParticleTypes.PORTAL, particleCount, 0.3D, 0.3D, 0.3D, 0.05D);
 
         // === Growing portal helix ===
-        double rotationOffset = level.getGameTime() * 0.25D;
-        ParticleShapeUtil.helixRising(level, center, 0.75, 2.0, 3, 20,
-                1.5, ParticleTypes.REVERSE_PORTAL, rotationOffset, progress);
-
+        CastVisualUtil.helixRising(level, affected, ParticleTypes.REVERSE_PORTAL, progress, 0.25D);
 
         // === Screen wobble ===
         if (affected instanceof ServerPlayer affectedPlayer) {
@@ -76,15 +75,25 @@ public class NetherShiftSpell implements Spell {
             float finalProgress = (progress - 0.8F) / 0.2F;
 
             int burstParticles = 10 + (int) (finalProgress * 30);
-            level.sendParticles(ParticleTypes.PORTAL, affected.getX(), centerY, affected.getZ(), burstParticles,
-                    0.5D, affected.getBbHeight() * 0.5D, 0.5D, 0.2D
-            );
+            CastVisualUtil.burst(level, body, affected, ParticleTypes.PORTAL, burstParticles,
+                    0.5D, CastVisualUtil.REFERENCE_HEIGHT * 0.5D, 0.5D, 0.2D);
         }
     }
 
     @Override
     public boolean canCastIn(ServerLevel level) {
         return level.dimension() != Level.END;
+    }
+
+    @Override
+    public @Nullable Component getCastBlockedReason(Player caster, @Nullable LivingEntity target) {
+        if (caster.hasEffect(ModSpellEffects.MEGAMORPHED)) {
+            return Component.translatable("message.doddercraft.nether_shift_caster_too_large");
+        }
+        if (target != null && target.hasEffect(ModSpellEffects.MEGAMORPHED)) {
+            return Component.translatable("message.doddercraft.nether_shift_target_too_large");
+        }
+        return null;
     }
 
     @Override

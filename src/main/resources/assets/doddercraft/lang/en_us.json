@@ -5,6 +5,8 @@
 
   "spell.doddercraft.meditation_spell" :  "Meditation",
   "spell.doddercraft.plant_growth_spell" :  "Plant Growth",
+  "spell.doddercraft.minimorph_spell" :  "Minimorph",
+  "spell.doddercraft.megamorph_spell" :  "Megamorph",
   "spell.doddercraft.fireball_spell" :  "Fireball",
   "spell.doddercraft.lava_bubble_spell" :  "Lava Bubble",
   "spell.doddercraft.flash_freeze_spell" :  "Flash Freeze",
@@ -33,6 +35,8 @@
   "item.doddercraft.blank_sculk_rune": "Blank Sculk Rune",
   "item.doddercraft.meditation_rune": "Meditation Rune",
   "item.doddercraft.plant_growth_rune": "Plant Growth Rune",
+  "item.doddercraft.minimorph_rune": "Minimorph Rune",
+  "item.doddercraft.megamorph_rune": "Megamorph Rune",
   "item.doddercraft.fireball_rune": "Fireball Rune",
   "item.doddercraft.lava_bubble_rune": "Lava Bubble Rune",
   "item.doddercraft.flash_freeze_rune": "Flash Freeze Rune",
@@ -55,6 +59,8 @@
   "effect.doddercraft.windwalking": "Windwalking",
   "effect.doddercraft.water_bubble": "Water Bubble",
   "effect.doddercraft.lava_bubble": "Lava Bubble",
+  "effect.doddercraft.minimorphed": "Minimorphed",
+  "effect.doddercraft.megamorphed": "Megamorphed",
 
   "container.doddercraft.runic_engraver": "Engrave Runestones",
   "container.doddercraft.runic_engraver.power": "Power: %s",
@@ -91,6 +97,9 @@
 
   "message.doddercraft.not_enough_exp": "Not enough experience!",
   "message.doddercraft.cannot_cast_in_dimension": "You speak the arcane words... to no effect",
+  "message.doddercraft.nether_shift_caster_too_large": "You are too large to slip between worlds",
+  "message.doddercraft.nether_shift_target_too_large": "Your target is too large to slip between worlds",
+  "message.doddercraft.too_heavy_to_fly": "You are too heavy to fly",
   "message.doddercraft.unlock_sage_domain.success": "Sage Runes Unlocked",
   "message.doddercraft.unlock_flame_domain.success": "Flame Runes Unlocked",
   "message.doddercraft.unlock_flame_domain.failure": "The heat is not enough...",

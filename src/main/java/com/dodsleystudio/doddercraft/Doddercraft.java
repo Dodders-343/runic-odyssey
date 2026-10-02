@@ -63,7 +63,7 @@ public class Doddercraft {
         }
 
         if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
-            event.accept(ModItems.WAND);
+            //event.accept(ModItems.WAND);
             ModItems.getSpellRunes().forEach(event::accept);
         }
     }

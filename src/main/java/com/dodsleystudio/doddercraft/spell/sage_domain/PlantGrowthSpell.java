@@ -1,6 +1,7 @@
 package com.dodsleystudio.doddercraft.spell.sage_domain;
 
 import com.dodsleystudio.doddercraft.particle.ParticleShapeUtil;
+import com.dodsleystudio.doddercraft.spell.common.CastVisualUtil;
 import com.dodsleystudio.doddercraft.spell.common.SpellUtil;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
 import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
@@ -54,9 +55,7 @@ public class PlantGrowthSpell implements Spell {
 
         Vec3 handPosition = SpellUtil.getHandPosition(caster);
 
-        level.sendParticles(ParticleTypes.HAPPY_VILLAGER, handPosition.x, handPosition.y, handPosition.z, 3,
-                0.2D, 0.2D, 0.2D, 0.0D
-        );
+        CastVisualUtil.burst(level, handPosition, caster, ParticleTypes.HAPPY_VILLAGER, 3, 0.2D, 0.2D, 0.2D, 0.0D);
 
         double ringRadius = progress * getRadius(power);
         double rotationOffset = level.getGameTime() * 0.25D;
@@ -91,7 +90,7 @@ public class PlantGrowthSpell implements Spell {
     }
 
     private void spawnReleaseRing(ServerLevel level, Player player, int radius) {
-        Vec3 center = player.position().add(0.0D, player.getBbHeight() * 0.5D, 0.0D);
+        Vec3 center = CastVisualUtil.pointOnBody(player, 0.5D);
         ParticleShapeUtil.ringAt(level, center, radius, 32, ParticleTypes.HAPPY_VILLAGER, 0);
     }
 }
