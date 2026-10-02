@@ -19,9 +19,11 @@ public class ModDataGenerators {
         generator.addProvider(event.includeServer(), new CraftingRecipeProvider(packOutput, lookupProvider));
         generator.addProvider(event.includeServer(), new RunicEngravingRecipeProvider(packOutput, lookupProvider));
 
+        // Loot Tables
+        generator.addProvider(event.includeServer(), new ModLootTableProvider(packOutput, lookupProvider));
+
         // For future addition when necessary
         // generator.addProvider(event.includeClient(), new ModItemModelProvider(packOutput, existingFileHelper));
-        // generator.addProvider(event.includeServer(), new ModLootTableProvider(packOutput, lookupProvider));
         // generator.addProvider(event.includeServer(), new ModAdvancementProvider(packOutput, lookupProvider, existingFileHelper));
     }
 }
