@@ -49,6 +49,8 @@ public class ModItems {
     // === SPELL RUNES ===
     public static final DeferredItem<RuneItem> MEDITATION_RUNE = registerRune("meditation_rune");
     public static final DeferredItem<RuneItem> PLANT_GROWTH_RUNE = registerRune("plant_growth_rune");
+    public static final DeferredItem<RuneItem> MINIMORPH_RUNE = registerRune("minimorph_rune");
+    public static final DeferredItem<RuneItem> MEGAMORPH_RUNE = registerRune("megamorph_rune");
 
     public static final DeferredItem<RuneItem> FIREBALL_RUNE = registerRune("fireball_rune");
     public static final DeferredItem<RuneItem> LAVA_BUBBLE_RUNE = registerRune("lava_bubble_rune");

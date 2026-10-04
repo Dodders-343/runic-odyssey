@@ -9,6 +9,8 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 
+import javax.annotation.Nullable;
+
 public interface Spell {
     void cast(ServerLevel level, Player player, int power);
 
@@ -24,6 +26,12 @@ public interface Spell {
     default boolean canCastIn(ServerLevel level) {
         // no-op by default - only spells that support restrictions on casting based on dimension override this
         return true;
+    }
+
+    @Nullable
+    default Component getCastBlockedReason(Player caster, @Nullable LivingEntity target) {
+        // null by default - only spells that can't be cast by or on certain entities override this
+        return null;
     }
 
     default SpellCastMode getPrimaryCastMode() {

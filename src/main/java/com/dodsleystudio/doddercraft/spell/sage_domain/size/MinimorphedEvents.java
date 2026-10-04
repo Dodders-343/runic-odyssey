@@ -1,0 +1,41 @@
+package com.dodsleystudio.doddercraft.spell.sage_domain.size;
+
+import com.dodsleystudio.doddercraft.Doddercraft;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.VanillaGameEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEvent;
+
+import java.util.List;
+
+@EventBusSubscriber(modid = Doddercraft.MODID)
+public class MinimorphedEvents {
+
+    private static final List<ResourceKey<GameEvent>> QUIET_EVENTS =
+            List.of(GameEvent.STEP.key(), GameEvent.HIT_GROUND.key(), GameEvent.SWIM.key());
+
+    // === Stealth ===
+
+    @SubscribeEvent
+    public static void onVisibility(LivingEvent.LivingVisibilityEvent event) {
+        SizeProfile profile = SizeProfile.of(event.getEntity());
+        if (profile == null) return;
+
+        event.modifyVisibility(profile.visibility());
+    }
+
+    @SubscribeEvent
+    public static void onGameEvent(VanillaGameEvent event) {
+        if (!(event.getCause() instanceof LivingEntity entity)) return;
+
+        SizeProfile profile = SizeProfile.of(entity);
+        if (profile == null || !profile.quietSteps()) return;
+
+        if (QUIET_EVENTS.stream().anyMatch(quiet -> event.getVanillaEvent().is(quiet))) {
+            event.setCanceled(true);
+        }
+    }
+}

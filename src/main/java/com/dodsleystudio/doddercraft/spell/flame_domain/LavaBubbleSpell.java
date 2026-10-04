@@ -1,6 +1,6 @@
 package com.dodsleystudio.doddercraft.spell.flame_domain;
 
-import com.dodsleystudio.doddercraft.particle.ParticleShapeUtil;
+import com.dodsleystudio.doddercraft.spell.common.CastVisualUtil;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
 import com.dodsleystudio.doddercraft.spell.core.SpellCastMode;
 import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
@@ -40,7 +40,7 @@ public class LavaBubbleSpell implements Spell {
         int elapsedTicks = getCastingTime(power) - remainingUseDuration;
 
         SoundShapeUtil.risingOverTime(level, SoundEvents.LAVA_POP, center, elapsedTicks, progress, 10);
-        ParticleShapeUtil.helixRising(level, center, 0.75, 2.0, 3, 20, 1.5, ParticleTypes.FALLING_LAVA, level.getGameTime() * 0.1D, progress);
+        CastVisualUtil.helixRising(level, affected, ParticleTypes.FALLING_LAVA, progress);
     }
 
     @Override

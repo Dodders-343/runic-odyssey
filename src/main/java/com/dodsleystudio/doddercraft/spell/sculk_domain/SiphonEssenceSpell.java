@@ -1,6 +1,7 @@
 package com.dodsleystudio.doddercraft.spell.sculk_domain;
 
 import com.dodsleystudio.doddercraft.particle.ParticleShapeUtil;
+import com.dodsleystudio.doddercraft.spell.common.CastVisualUtil;
 import com.dodsleystudio.doddercraft.spell.common.ExperienceCalcUtil;
 import com.dodsleystudio.doddercraft.spell.common.SpellUtil;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
@@ -73,18 +74,15 @@ public class SiphonEssenceSpell implements Spell {
         SoundShapeUtil.risingOverTime(level, SoundEvents.WITHER_AMBIENT, caster.position(), elapsedTicks, progress, 5);
 
         // Soul tether starts at chest height, End at caster's hand position
-        Vec3 start = target.position().add(0.0D, target.getBbHeight() * 0.65, 0.0D);
+        Vec3 start = CastVisualUtil.pointOnBody(target, 0.65D);
         Vec3 end = SpellUtil.getHandPosition(caster);
         ParticleShapeUtil.spawnParticleStream(level, start, end, ParticleTypes.OMINOUS_SPAWNING, ParticleTypes.SCULK_SOUL);
 
         // Essence leaking from the target
-        level.sendParticles(ParticleTypes.SCULK_SOUL, start.x, start.y, start.z, 4,
-                0.25D, 0.4D, 0.25D, 0.01D);
+        CastVisualUtil.burst(level, start, target, ParticleTypes.SCULK_SOUL, 4, 0.25D, 0.4D, 0.25D, 0.01D);
 
         // Essence being absorbed by the caster
-        level.sendParticles(ParticleTypes.SCULK_SOUL, end.x, end.y, end.z, 1,
-                0.15D, 0.25D, 0.15D, 0.01D
-        );
+        CastVisualUtil.burst(level, end, caster, ParticleTypes.SCULK_SOUL, 1, 0.15D, 0.25D, 0.15D, 0.01D);
     }
 
     @Override

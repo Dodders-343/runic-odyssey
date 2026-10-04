@@ -1,7 +1,7 @@
 package com.dodsleystudio.doddercraft.spell.frost_domain;
 
 import com.dodsleystudio.doddercraft.block.ModBlocks;
-import com.dodsleystudio.doddercraft.spell.common.SpellUtil;
+import com.dodsleystudio.doddercraft.spell.common.CastVisualUtil;
 import com.dodsleystudio.doddercraft.spell.registry.ModSpellEffects;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.core.BlockPos;
@@ -18,12 +18,7 @@ import net.minecraft.world.phys.Vec3;
 public class FrostDomainUtil {
     /**The basic mid-casting VFX and SFX for spells of the FROST domain.*/
     public static void basicFrostOnCastTick(ServerLevel level, Player caster, float progress, int elapsedTicks) {
-        int particleCount = 1 + (int) (progress * 3.0F);
-
-        Vec3 handPosition = SpellUtil.getHandPosition(caster);
-        level.sendParticles(ParticleTypes.SNOWFLAKE, handPosition.x, handPosition.y, handPosition.z, particleCount,
-                0.15D, 0.25D, 0.15D, 0.01D
-        );
+        Vec3 handPosition = CastVisualUtil.handCharge(level, caster, ParticleTypes.SNOWFLAKE, progress);
 
         SoundShapeUtil.risingOverTime(level, SoundEvents.BREEZE_CHARGE, handPosition, elapsedTicks, progress);
     }

@@ -63,6 +63,8 @@ public class RunicEngravingRecipeProvider implements DataProvider {
         // === SAGE ===
         runicEngraving(output, "meditation_rune", SpellDomain.SAGE, Items.AMETHYST_SHARD, ModItems.MEDITATION_RUNE, fixed(1));
         runicEngraving(output, "plant_growth_rune", SpellDomain.SAGE, Items.BONE_MEAL, ModItems.PLANT_GROWTH_RUNE, scaling(1.0F, 1));
+        runicEngraving(output, "minimorph_rune", SpellDomain.SAGE, Items.RED_MUSHROOM, ModItems.MINIMORPH_RUNE, scaling(1.0F, 1, 9));
+        runicEngraving(output, "megamorph_rune", SpellDomain.SAGE, Items.RED_MUSHROOM_BLOCK, ModItems.MEGAMORPH_RUNE, scaling(1.0F, 1, 9));
 
         // === FLAME ===
         runicEngraving(output, "fireball_rune", SpellDomain.FLAME, Items.FIRE_CHARGE, ModItems.FIREBALL_RUNE, scaling(1.25F, 4));
@@ -122,7 +124,11 @@ public class RunicEngravingRecipeProvider implements DataProvider {
 
     /** Power 1-8 chosen by the player; XP cost grows as power ^ powerScaling */
     private static PowerCurve scaling(float powerScaling, int catalystPerPower) {
-        return new PowerCurve(1, 8, powerScaling, catalystPerPower, Optional.empty());
+        return scaling(powerScaling, catalystPerPower, 8);
+    }
+
+    private static PowerCurve scaling(float powerScaling, int catalystPerPower, int maxPower) {
+        return new PowerCurve(1, maxPower, powerScaling, catalystPerPower, Optional.empty());
     }
 
     /** Always engraves at the given power, consuming one catalyst per rune */

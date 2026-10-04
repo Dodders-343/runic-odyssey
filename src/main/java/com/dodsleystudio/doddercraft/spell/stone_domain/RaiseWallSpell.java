@@ -2,7 +2,7 @@ package com.dodsleystudio.doddercraft.spell.stone_domain;
 
 import com.dodsleystudio.doddercraft.block.ModBlockTags;
 import com.dodsleystudio.doddercraft.spell.common.BlockLockerUtil;
-import com.dodsleystudio.doddercraft.spell.common.SpellUtil;
+import com.dodsleystudio.doddercraft.spell.common.CastVisualUtil;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
 import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
@@ -46,14 +46,8 @@ public class RaiseWallSpell implements Spell {
     public void onCastTick(ServerLevel level, Player caster, LivingEntity target, int power, int remainingUseDuration) {
         float progress = getCastingProgress(power, remainingUseDuration);
 
-        int particleCount = 1 + (int) (progress * 3.0F);
-
-        Vec3 handPosition = SpellUtil.getHandPosition(caster);
-
         DustParticleOptions stoneDust = new DustParticleOptions(new Vector3f(0.6902F, 0.7529F, 0.7804F), 1.2F);
-        level.sendParticles(stoneDust, handPosition.x, handPosition.y, handPosition.z, particleCount,
-                0.15D, 0.25D, 0.15D, 0.01D
-        );
+        Vec3 handPosition = CastVisualUtil.handCharge(level, caster, stoneDust, progress);
 
         int elapsedTicks = getCastingTime(power) - remainingUseDuration;
         SoundShapeUtil.risingOverTime(level, SoundEvents.DEEPSLATE_BREAK, handPosition, elapsedTicks, progress, 2);

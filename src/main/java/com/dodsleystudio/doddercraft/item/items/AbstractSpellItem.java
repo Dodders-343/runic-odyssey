@@ -57,9 +57,10 @@ public abstract class AbstractSpellItem extends Item {
         if (mode == null) { return InteractionResultHolder.fail(stack); }
         SpellCastState.setMode(player, mode);
 
+        LivingEntity target = null;
         if (mode == SpellCastMode.TARGET_ENTITY) {
             double range = SpellUtil.determineTargetingRange(spell, power);
-            LivingEntity target = SpellUtil.findTargetEntity(player, range);
+            target = SpellUtil.findTargetEntity(player, range);
 
             if (target == null) {
                 SpellCastState.clear(player);
@@ -74,7 +75,7 @@ public abstract class AbstractSpellItem extends Item {
         int castingTime = SpellUtil.determineCastingTime(stack, spell, power);
         int cost = SpellUtil.determineCost(stack, spell, power);
 
-        if (!SpellCasting.canCast(spell, (ServerLevel) level, player, cost)) {
+        if (!SpellCasting.canCast(spell, (ServerLevel) level, player, target, cost)) {
             SpellCastState.clear(player);
             return InteractionResultHolder.fail(stack);
         }
@@ -107,7 +108,7 @@ public abstract class AbstractSpellItem extends Item {
         int castingTime = SpellUtil.determineCastingTime(stack, spell, power);
         int cost = SpellUtil.determineCost(stack, spell, power);
 
-        if (!SpellCasting.canCast(spell, (ServerLevel) level, player, cost)) {
+        if (!SpellCasting.canCast(spell, (ServerLevel) level, player, target, cost)) {
             return InteractionResult.FAIL;
         }
 

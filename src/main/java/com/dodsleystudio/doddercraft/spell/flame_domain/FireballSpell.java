@@ -1,5 +1,6 @@
 package com.dodsleystudio.doddercraft.spell.flame_domain;
 
+import com.dodsleystudio.doddercraft.spell.common.CastVisualUtil;
 import com.dodsleystudio.doddercraft.spell.common.SpellUtil;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
 import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
@@ -40,12 +41,8 @@ public class FireballSpell implements Spell {
         float progress = getCastingProgress(power, remainingUseDuration);
 
         ParticleOptions particleType = progress >= 0.75F ? ParticleTypes.FLAME : ParticleTypes.SMALL_FLAME;
-        int particleCount = 1 + (int) (progress * 3.0F);
 
-        Vec3 handPosition = SpellUtil.getHandPosition(caster);
-        level.sendParticles(particleType, handPosition.x, handPosition.y, handPosition.z, particleCount,
-                0.15D, 0.25D, 0.15D, 0.01D
-        );
+        Vec3 handPosition = CastVisualUtil.handCharge(level, caster, particleType, progress);
 
         int elapsedTicks = getCastingTime(power) - remainingUseDuration;
         SoundShapeUtil.risingOverTime(level, SoundEvents.BLAZE_BURN, handPosition, elapsedTicks, progress);
