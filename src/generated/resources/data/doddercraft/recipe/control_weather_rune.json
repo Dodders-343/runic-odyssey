@@ -1,0 +1,9 @@
+{
+  "type": "doddercraft:runic_engraving",
+  "base_cost": 1,
+  "catalyst": "minecraft:breeze_rod",
+  "catalyst_per_power": 1,
+  "domain": "STORM",
+  "max_power": 8,
+  "result": "doddercraft:control_weather_rune"
+}

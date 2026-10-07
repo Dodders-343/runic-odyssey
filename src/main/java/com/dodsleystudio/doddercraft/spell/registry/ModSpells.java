@@ -15,6 +15,7 @@ import com.dodsleystudio.doddercraft.spell.sculk_domain.SiphonEssenceSpell;
 import com.dodsleystudio.doddercraft.spell.stone_domain.RaiseWallSpell;
 import com.dodsleystudio.doddercraft.spell.stone_domain.TunnelBoreSpell;
 import com.dodsleystudio.doddercraft.spell.storm_domain.CallLightningSpell;
+import com.dodsleystudio.doddercraft.spell.storm_domain.ControlWeatherSpell;
 import com.dodsleystudio.doddercraft.spell.storm_domain.WindwalkSpell;
 import com.dodsleystudio.doddercraft.spell.tide_domain.AquamorphSpell;
 import com.dodsleystudio.doddercraft.spell.tide_domain.WaterBubbleSpell;
@@ -47,6 +48,7 @@ public class ModSpells {
     // === STORM SPELLS ===
     public static final ResourceLocation CALL_LIGHTNING = register("call_lightning", new CallLightningSpell());
     public static final ResourceLocation WINDWALK = register("windwalk", new WindwalkSpell());
+    public static final ResourceLocation CONTROL_WEATHER = register("control_weather", new ControlWeatherSpell());
 
     // === VOID SPELLS ===
     public static final ResourceLocation NETHER_SHIFT = register("nether_shift", new NetherShiftSpell());
