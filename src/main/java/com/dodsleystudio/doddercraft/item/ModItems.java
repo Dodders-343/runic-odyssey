@@ -60,6 +60,7 @@ public class ModItems {
 
     public static final DeferredItem<RuneItem> CALL_LIGHTNING_RUNE = registerRune("call_lightning_rune");
     public static final DeferredItem<RuneItem> WINDWALK_RUNE = registerRune("windwalk_rune");
+    public static final DeferredItem<RuneItem> CONTROL_WEATHER_RUNE = registerRune("control_weather_rune");
 
     public static final DeferredItem<RuneItem> NETHER_SHIFT_RUNE = registerRune("nether_shift_rune");
     public static final DeferredItem<RuneItem> ENDER_POCKET_RUNE = registerRune("ender_pocket_rune");

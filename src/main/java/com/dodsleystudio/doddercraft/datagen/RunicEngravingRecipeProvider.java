@@ -77,6 +77,7 @@ public class RunicEngravingRecipeProvider implements DataProvider {
         // === STORM ===
         runicEngraving(output, "call_lightning_rune", SpellDomain.STORM, Items.COPPER_INGOT, ModItems.CALL_LIGHTNING_RUNE, scaling(1.25F, 8));
         runicEngraving(output, "windwalk_rune", SpellDomain.STORM, Items.WIND_CHARGE, ModItems.WINDWALK_RUNE, scaling(1.0F, 1));
+        runicEngraving(output, "control_weather_rune", SpellDomain.STORM, Items.BREEZE_ROD, ModItems.CONTROL_WEATHER_RUNE, scaling(1.00F, 1));
 
         // === VOID ===
         runicEngraving(output, "nether_shift_rune", SpellDomain.VOID, Items.CRYING_OBSIDIAN, ModItems.NETHER_SHIFT_RUNE, scaling(1.25F, 2));
@@ -127,6 +128,7 @@ public class RunicEngravingRecipeProvider implements DataProvider {
         return scaling(powerScaling, catalystPerPower, 8);
     }
 
+    /**  */
     private static PowerCurve scaling(float powerScaling, int catalystPerPower, int maxPower) {
         return new PowerCurve(1, maxPower, powerScaling, catalystPerPower, Optional.empty());
     }
