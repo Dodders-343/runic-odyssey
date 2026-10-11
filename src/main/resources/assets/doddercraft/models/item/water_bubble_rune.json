@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "doddercraft:item/tide_rune"
+    "layer0": "doddercraft:item/tide_water_bubble_rune"
   }
 }

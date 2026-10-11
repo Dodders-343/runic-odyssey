@@ -1,6 +1,6 @@
 package com.dodsleystudio.doddercraft.client.renderers;
 
-import com.dodsleystudio.doddercraft.spell.flame_domain.DragonsBreathProjectile;
+import com.dodsleystudio.doddercraft.spell.void_domain.DragonsBreathProjectile;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.renderer.MultiBufferSource;

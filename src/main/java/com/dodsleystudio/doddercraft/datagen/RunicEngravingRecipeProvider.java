@@ -69,8 +69,6 @@ public class RunicEngravingRecipeProvider implements DataProvider {
         // === FLAME ===
         runicEngraving(output, "fireball_rune", SpellDomain.FLAME, Items.FIRE_CHARGE, ModItems.FIREBALL_RUNE, scaling(1.25F, 4));
         runicEngraving(output, "lava_bubble_rune", SpellDomain.FLAME, Items.BUBBLE_CORAL_FAN, ModItems.LAVA_BUBBLE_RUNE, scaling(1.0F, 1));
-        runicEngraving(output, "dragons_breath_rune", SpellDomain.FLAME, Items.DRAGON_BREATH, ModItems.DRAGONS_BREATH_RUNE, scaling(1.0F, 1));
-        runicEngraving(output, "dragons_breath_rune_imperfect", SpellDomain.FLAME, ModItems.IMPERFECT_DRAGONS_BREATH, ModItems.DRAGONS_BREATH_RUNE, scaling(1.0F, 2, 4));
 
         // === FROST ===
         runicEngraving(output, "flash_freeze_rune", SpellDomain.FROST, Items.PACKED_ICE, ModItems.FLASH_FREEZE_RUNE, scaling(1.0F, 1));
@@ -84,6 +82,8 @@ public class RunicEngravingRecipeProvider implements DataProvider {
         // === VOID ===
         runicEngraving(output, "nether_shift_rune", SpellDomain.VOID, Items.CRYING_OBSIDIAN, ModItems.NETHER_SHIFT_RUNE, scaling(1.25F, 2));
         runicEngraving(output, "ender_pocket_rune", SpellDomain.VOID, Items.ENDER_EYE, ModItems.ENDER_POCKET_RUNE, fixed(1));
+        runicEngraving(output, "dragons_breath_rune", SpellDomain.VOID, Items.DRAGON_BREATH, ModItems.DRAGONS_BREATH_RUNE, scaling(1.0F, 1));
+        runicEngraving(output, "dragons_breath_rune_imperfect", SpellDomain.VOID, ModItems.IMPERFECT_DRAGONS_BREATH, ModItems.DRAGONS_BREATH_RUNE, scaling(1.0F, 2, 4));
 
         // === TIDE ===
         runicEngraving(output, "aquamorph_rune_nautilus", SpellDomain.TIDE, Items.NAUTILUS_SHELL, ModItems.AQUAMORPH_RUNE, scaling(1.0F, 1));

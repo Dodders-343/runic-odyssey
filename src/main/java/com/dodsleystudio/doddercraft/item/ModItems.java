@@ -55,7 +55,6 @@ public class ModItems {
 
     public static final DeferredItem<RuneItem> FIREBALL_RUNE = registerRune("fireball_rune");
     public static final DeferredItem<RuneItem> LAVA_BUBBLE_RUNE = registerRune("lava_bubble_rune");
-    public static final DeferredItem<RuneItem> DRAGONS_BREATH_RUNE = registerRune("dragons_breath_rune");
 
     public static final DeferredItem<RuneItem> FLASH_FREEZE_RUNE = registerRune("flash_freeze_rune");
     public static final DeferredItem<RuneItem> FREEZING_SPHERE_RUNE = registerRune("freezing_sphere_rune");
@@ -66,6 +65,7 @@ public class ModItems {
 
     public static final DeferredItem<RuneItem> NETHER_SHIFT_RUNE = registerRune("nether_shift_rune");
     public static final DeferredItem<RuneItem> ENDER_POCKET_RUNE = registerRune("ender_pocket_rune");
+    public static final DeferredItem<RuneItem> DRAGONS_BREATH_RUNE = registerRune("dragons_breath_rune");
 
     public static final DeferredItem<RuneItem> AQUAMORPH_RUNE = registerRune("aquamorph_rune");
     public static final DeferredItem<RuneItem> WATER_BUBBLE_RUNE = registerRune("water_bubble_rune");

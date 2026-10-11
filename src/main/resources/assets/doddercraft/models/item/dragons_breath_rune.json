@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "doddercraft:item/flame_rune"
+    "layer0": "doddercraft:item/void_dragons_breath_rune"
   }
 }

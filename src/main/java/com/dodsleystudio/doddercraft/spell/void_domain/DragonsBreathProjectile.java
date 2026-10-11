@@ -1,4 +1,4 @@
-package com.dodsleystudio.doddercraft.spell.flame_domain;
+package com.dodsleystudio.doddercraft.spell.void_domain;
 
 import com.dodsleystudio.doddercraft.spell.registry.ModSpellEntities;
 import net.minecraft.core.particles.ParticleOptions;
