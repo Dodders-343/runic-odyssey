@@ -2,6 +2,7 @@ package com.dodsleystudio.doddercraft.spell.registry;
 
 import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
+import com.dodsleystudio.doddercraft.spell.flame_domain.DragonsBreathSpell;
 import com.dodsleystudio.doddercraft.spell.flame_domain.FireballSpell;
 import com.dodsleystudio.doddercraft.spell.flame_domain.LavaBubbleSpell;
 import com.dodsleystudio.doddercraft.spell.frost_domain.FlashFreezeSpell;
@@ -40,6 +41,7 @@ public class ModSpells {
     // === FLAME SPELLS ===
     public static final ResourceLocation FIREBALL = register("fireball", new FireballSpell());
     public static final ResourceLocation LAVA_BUBBLE = register("lava_bubble", new LavaBubbleSpell());
+    public static final ResourceLocation DRAGONS_BREATH = register("dragons_breath", new DragonsBreathSpell());
 
     // === FROST SPELLS ===
     public static final ResourceLocation FLASH_FREEZE = register("flash_freeze", new FlashFreezeSpell());

@@ -29,6 +29,7 @@ public class ModItems {
 
     // === MISC INGREDIENTS ===
     public static final DeferredItem<Item> SCULK_DUST = ITEMS.register("sculk_dust", () -> new Item(new Item.Properties()));
+    public static final DeferredItem<Item> IMPERFECT_DRAGONS_BREATH = ITEMS.register("imperfect_dragons_breath", () -> new Item(new Item.Properties()));
 
     // === BLANK RUNES ===
     public static final DeferredItem<BlankRuneItem> BLANK_SAGE_RUNE = registerBlankRune("blank_sage_rune", SpellDomain.SAGE);
@@ -54,6 +55,7 @@ public class ModItems {
 
     public static final DeferredItem<RuneItem> FIREBALL_RUNE = registerRune("fireball_rune");
     public static final DeferredItem<RuneItem> LAVA_BUBBLE_RUNE = registerRune("lava_bubble_rune");
+    public static final DeferredItem<RuneItem> DRAGONS_BREATH_RUNE = registerRune("dragons_breath_rune");
 
     public static final DeferredItem<RuneItem> FLASH_FREEZE_RUNE = registerRune("flash_freeze_rune");
     public static final DeferredItem<RuneItem> FREEZING_SPHERE_RUNE = registerRune("freezing_sphere_rune");
