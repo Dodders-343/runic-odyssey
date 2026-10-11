@@ -64,7 +64,7 @@ public class FlashFreezeSpell implements Spell {
 
             double dot = toEntity.normalize().dot(look);
             if (dot >= coneHalfAngleCos) {
-                applyFrostEffectToEntity(level, target, power);
+                applyFrostEffectToEntity(level, player, target, power);
             }
         }
     }
@@ -107,7 +107,7 @@ public class FlashFreezeSpell implements Spell {
         level.setBlockAndUpdate(pos, ModBlocks.SPELL_ICE.get().defaultBlockState());
     }
 
-    private void applyFrostEffectToEntity(ServerLevel level, LivingEntity target, int power) {
+    private void applyFrostEffectToEntity(ServerLevel level, Player caster, LivingEntity target, int power) {
         if (!target.canFreeze()) return;
 
         float damage = 1.0F;
@@ -115,6 +115,7 @@ public class FlashFreezeSpell implements Spell {
 
         if (target.isInWaterOrRain()) {
             target.addEffect(new MobEffectInstance(ModSpellEffects.FROZEN, 100, 0, false, true, true));
+            FrozenTracker.setOwner(target, caster.getUUID());
             damage += 0.5F;
             encasementThreshold = encasementThreshold / 2;
         }
@@ -124,14 +125,14 @@ public class FlashFreezeSpell implements Spell {
         int slowAmplifier = Math.min(1 + power / 3, 4);
         target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slowDuration, slowAmplifier));
 
-        target.hurt(level.damageSources().freeze(), damage * power);
+        target.hurt(FrostDomainUtil.freezeDamageSource(target, caster), damage * power);
 
         // Power scales freeze buildup: higher power pushes the entity further toward "fully frozen"
         int ticksToAdd = 20 + (power * 15); // power 1 -> 35 ticks, power 8 -> 140 ticks (max freeze threshold for most entities)
         FrostDomainUtil.applyArtificialFreeze(target, ticksToAdd);
 
         if (target.getTicksFrozen() >= encasementThreshold) {
-            FrostDomainUtil.encaseInSpellIce(target);
+            FrostDomainUtil.encaseInSpellIce(target, caster);
         }
     }
 }

@@ -56,6 +56,62 @@ public class SphereAoeUtil {
     }
 
     /** Convenience overload defaulting to {@link LivingEntity}. */
+    public static Set<BlockPos> computeSpherePositions(Vec3 center, double radius) {
+        Set<BlockPos> positions = new HashSet<>();
+        double radiusSq = radius * radius;
+
+        BlockPos min = BlockPos.containing(center.subtract(radius, radius, radius));
+        BlockPos max = BlockPos.containing(center.add(radius, radius, radius));
+
+        for (BlockPos pos : BlockPos.betweenClosed(min, max)) {
+            if (pos.getCenter().distanceToSqr(center) <= radiusSq) {
+                positions.add(pos.immutable());
+            }
+        }
+        return positions;
+    }
+
+    public static List<LivingEntity> getLivingEntitiesTouchingSphere(ServerLevel level, Vec3 center, double radius) {
+        double radiusSq = radius * radius;
+        List<LivingEntity> result = new ArrayList<>();
+
+        for (LivingEntity entity : level.getEntitiesOfClass(LivingEntity.class, new AABB(center, center).inflate(radius))) {
+            if (distanceSqrToBox(entity.getBoundingBox(), center) <= radiusSq) {
+                result.add(entity);
+            }
+        }
+        return result;
+    }
+
+    public static double fractionOfBoxInside(AABB box, Vec3 center, double radius) {
+        int samplesPerAxis = 4;
+        double radiusSq = radius * radius;
+        int inside = 0;
+
+        for (int x = 0; x < samplesPerAxis; x++) {
+            for (int y = 0; y < samplesPerAxis; y++) {
+                for (int z = 0; z < samplesPerAxis; z++) {
+                    Vec3 sample = new Vec3(
+                            box.minX + box.getXsize() * (x + 0.5) / samplesPerAxis,
+                            box.minY + box.getYsize() * (y + 0.5) / samplesPerAxis,
+                            box.minZ + box.getZsize() * (z + 0.5) / samplesPerAxis
+                    );
+                    if (sample.distanceToSqr(center) <= radiusSq) {
+                        inside++;
+                    }
+                }
+            }
+        }
+        return inside / (double) (samplesPerAxis * samplesPerAxis * samplesPerAxis);
+    }
+
+    private static double distanceSqrToBox(AABB box, Vec3 point) {
+        double dx = Math.max(Math.max(box.minX - point.x, 0.0), point.x - box.maxX);
+        double dy = Math.max(Math.max(box.minY - point.y, 0.0), point.y - box.maxY);
+        double dz = Math.max(Math.max(box.minZ - point.z, 0.0), point.z - box.maxZ);
+        return dx * dx + dy * dy + dz * dz;
+    }
+
     public static List<LivingEntity> getLivingEntitiesInSphere(ServerLevel level, Vec3 center, double radius) {
         return getEntitiesInSphere(level, center, radius, LivingEntity.class);
     }

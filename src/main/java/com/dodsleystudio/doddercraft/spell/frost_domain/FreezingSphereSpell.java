@@ -1,5 +1,6 @@
 package com.dodsleystudio.doddercraft.spell.frost_domain;
 
+import com.dodsleystudio.doddercraft.spell.common.SpellUtil;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
 import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
 import net.minecraft.server.level.ServerLevel;
@@ -24,16 +25,17 @@ public class FreezingSphereSpell implements Spell {
         int freezeIncrement = BASE_FREEZE_INCREMENT + power;
         int sphereDuration = BASE_DURATION + (power * 20);
 
+        Vec3 look = player.getLookAngle();
         FreezingSphereProjectile projectile = new FreezingSphereProjectile(
-                level, player, radius, freezeIncrement, sphereDuration
+                level, player, look, radius, freezeIncrement, sphereDuration
         );
 
-        Vec3 look = player.getLookAngle();
-        projectile.shoot(look.x, look.y, look.z, 1.5F, 1.0F);
+        Vec3 handPosition = SpellUtil.getHandPosition(player);
+        projectile.setPos(handPosition.x, handPosition.y, handPosition.z);
 
         level.addFreshEntity(projectile);
 
-        level.playSound(null, player.getX(), player.getY(), player.getZ(),
+        level.playSound(null, handPosition.x, handPosition.y, handPosition.z,
                 SoundEvents.BREEZE_SHOOT, SoundSource.PLAYERS, 0.6F, 1.2F);
     }
 

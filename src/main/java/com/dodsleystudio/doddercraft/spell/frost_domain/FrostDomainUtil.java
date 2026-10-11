@@ -2,18 +2,22 @@ package com.dodsleystudio.doddercraft.spell.frost_domain;
 
 import com.dodsleystudio.doddercraft.block.ModBlocks;
 import com.dodsleystudio.doddercraft.spell.common.CastVisualUtil;
+import com.dodsleystudio.doddercraft.spell.common.LoadedChunkUtil;
 import com.dodsleystudio.doddercraft.spell.registry.ModSpellEffects;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 
 public class FrostDomainUtil {
     /**The basic mid-casting VFX and SFX for spells of the FROST domain.*/
@@ -42,7 +46,17 @@ public class FrostDomainUtil {
      *
      * @param livingEntity the entity to encase.
      */
+    // Naming the owner as the attacker is what makes kills drop XP and loot for them, as with any player damage.
+    public static DamageSource freezeDamageSource(LivingEntity target, @Nullable Entity owner) {
+        DamageSource freeze = target.damageSources().freeze();
+        return owner != null ? new DamageSource(freeze.typeHolder(), null, owner) : freeze;
+    }
+
     public static void encaseInSpellIce(LivingEntity livingEntity) {
+        encaseInSpellIce(livingEntity, null);
+    }
+
+    public static void encaseInSpellIce(LivingEntity livingEntity, @Nullable Entity owner) {
         ServerLevel level = (ServerLevel) livingEntity.level();
         AABB box = livingEntity.getBoundingBox();
 
@@ -51,15 +65,19 @@ public class FrostDomainUtil {
 
         for (BlockPos pos : BlockPos.betweenClosed(min, max)) {
             BlockPos immutablePos = pos.immutable();
-            BlockState original = level.getBlockState(immutablePos);
+            BlockState original = LoadedChunkUtil.getBlockState(level, immutablePos);
 
-            if (!canEncaseInIce(original)) continue;
+            if (original == null || !canEncaseInIce(original)) continue;
 
             level.setBlockAndUpdate(immutablePos, ModBlocks.SPELL_ICE.get().defaultBlockState());
             SpellIceTracker.trackIce(level, immutablePos, original);
         }
 
         livingEntity.addEffect(new MobEffectInstance(ModSpellEffects.FROZEN, 100, 0, false, false, false));
+
+        if (owner != null) {
+            FrozenTracker.setOwner(livingEntity, owner.getUUID());
+        }
     }
 
     /**
