@@ -67,6 +67,7 @@ public class RunicEngravingRecipeProvider implements DataProvider {
         runicEngraving(output, "megamorph_rune", SpellDomain.SAGE, Items.RED_MUSHROOM_BLOCK, ModItems.MEGAMORPH_RUNE, scaling(1.0F, 1, 9));
 
         // === FLAME ===
+        runicEngraving(output, "flash_ignite_rune", SpellDomain.FLAME, Items.BLAZE_POWDER, ModItems.FLASH_IGNITE_RUNE, scaling(1.0F, 1));
         runicEngraving(output, "fireball_rune", SpellDomain.FLAME, Items.FIRE_CHARGE, ModItems.FIREBALL_RUNE, scaling(1.25F, 4));
         runicEngraving(output, "lava_bubble_rune", SpellDomain.FLAME, Items.BUBBLE_CORAL_FAN, ModItems.LAVA_BUBBLE_RUNE, scaling(1.0F, 1));
 

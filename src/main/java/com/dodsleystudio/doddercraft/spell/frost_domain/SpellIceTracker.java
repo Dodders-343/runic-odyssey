@@ -12,7 +12,6 @@ import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.Fluids;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
@@ -52,14 +51,26 @@ public class SpellIceTracker {
                 int exposure = 6 - frozenNeighbors;
                 int gain = 3 + (exposure * 6);
 
-                int newThaw = progress.thaw() + gain;
-                if (newThaw >= MELT_THRESHOLD) {
-                    level.setBlockAndUpdate(pos, determineMeltResult(progress.originalState()));
-                    data.untrack(pos);
-                } else {
-                    data.update(pos, new IceProgress(progress.originalState(), newThaw, false));
-                }
+                applyThaw(level, data, pos, progress, gain);
             }
+        }
+    }
+
+    public static void addThaw(ServerLevel level, BlockPos pos, int amount) {
+        SpellIceData data = SpellIceData.get(level);
+        IceProgress progress = data.get(pos);
+        if (progress == null || progress.timed()) return;
+
+        applyThaw(level, data, pos, progress, amount);
+    }
+
+    private static void applyThaw(ServerLevel level, SpellIceData data, BlockPos pos, IceProgress progress, int amount) {
+        int newThaw = progress.thaw() + amount;
+        if (newThaw >= MELT_THRESHOLD) {
+            level.setBlockAndUpdate(pos, determineMeltResult(progress.originalState()));
+            data.untrack(pos);
+        } else {
+            data.update(pos, new IceProgress(progress.originalState(), newThaw, false));
         }
     }
 
@@ -80,6 +91,10 @@ public class SpellIceTracker {
     private static BlockState determineMeltResult(BlockState originalState) {
         FluidState originalFluid = originalState.getFluidState();
 
+        if (originalFluid.isEmpty()) {
+            return originalState;
+        }
+
         if (originalState.getBlock() instanceof LiquidBlock && originalFluid.isSource()) {
             return Blocks.WATER.defaultBlockState();
         }
@@ -88,12 +103,7 @@ public class SpellIceTracker {
             return originalState;
         }
 
-        if (originalFluid.getType().isSame(Fluids.WATER) && !originalFluid.isSource()) {
-            return originalFluid.createLegacyBlock();
-        }
-
-        // Fallback (e.g. originally air, or anything else non-water) -> melt to a low, partial water level
-        return Fluids.WATER.getFlowing(1, false).createLegacyBlock();
+        return originalFluid.createLegacyBlock();
     }
 
     private static int countFrozenNeighbors(ServerLevel level, BlockPos pos) {
