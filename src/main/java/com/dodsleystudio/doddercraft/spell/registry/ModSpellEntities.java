@@ -1,6 +1,6 @@
 package com.dodsleystudio.doddercraft.spell.registry;
 
-import com.dodsleystudio.doddercraft.spell.flame_domain.DragonsBreathProjectile;
+import com.dodsleystudio.doddercraft.spell.void_domain.DragonsBreathProjectile;
 import com.dodsleystudio.doddercraft.spell.frost_domain.FreezingSphereProjectile;
 import com.dodsleystudio.doddercraft.spell.stone_domain.RaisedBlockEntity;
 import net.minecraft.core.registries.Registries;

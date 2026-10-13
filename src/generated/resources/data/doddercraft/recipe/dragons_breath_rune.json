@@ -3,7 +3,7 @@
   "base_cost": 1,
   "catalyst": "minecraft:dragon_breath",
   "catalyst_per_power": 1,
-  "domain": "FLAME",
+  "domain": "VOID",
   "max_power": 8,
   "result": "doddercraft:dragons_breath_rune"
 }

@@ -2,7 +2,7 @@ package com.dodsleystudio.doddercraft.spell.registry;
 
 import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
-import com.dodsleystudio.doddercraft.spell.flame_domain.DragonsBreathSpell;
+import com.dodsleystudio.doddercraft.spell.void_domain.DragonsBreathSpell;
 import com.dodsleystudio.doddercraft.spell.flame_domain.FireballSpell;
 import com.dodsleystudio.doddercraft.spell.flame_domain.LavaBubbleSpell;
 import com.dodsleystudio.doddercraft.spell.frost_domain.FlashFreezeSpell;
@@ -41,7 +41,6 @@ public class ModSpells {
     // === FLAME SPELLS ===
     public static final ResourceLocation FIREBALL = register("fireball", new FireballSpell());
     public static final ResourceLocation LAVA_BUBBLE = register("lava_bubble", new LavaBubbleSpell());
-    public static final ResourceLocation DRAGONS_BREATH = register("dragons_breath", new DragonsBreathSpell());
 
     // === FROST SPELLS ===
     public static final ResourceLocation FLASH_FREEZE = register("flash_freeze", new FlashFreezeSpell());
@@ -55,6 +54,7 @@ public class ModSpells {
     // === VOID SPELLS ===
     public static final ResourceLocation NETHER_SHIFT = register("nether_shift", new NetherShiftSpell());
     public static final ResourceLocation ENDER_POCKET = register("ender_pocket", new EnderPocketSpell());
+    public static final ResourceLocation DRAGONS_BREATH = register("dragons_breath", new DragonsBreathSpell());
 
     // === TIDE SPELLS ===
     public static final ResourceLocation AQUAMORPH = register("aquamorph", new AquamorphSpell());

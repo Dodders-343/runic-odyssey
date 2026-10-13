@@ -1,9 +1,10 @@
-package com.dodsleystudio.doddercraft.spell.flame_domain;
+package com.dodsleystudio.doddercraft.spell.void_domain;
 
 import com.dodsleystudio.doddercraft.spell.common.CastVisualUtil;
 import com.dodsleystudio.doddercraft.spell.common.SpellUtil;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
 import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
+import com.dodsleystudio.doddercraft.spell.void_domain.DragonsBreathProjectile;
 import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -54,6 +55,6 @@ public class DragonsBreathSpell implements Spell {
 
     @Override
     public SpellDomain getDomain() {
-        return SpellDomain.FLAME;
+        return SpellDomain.VOID;
     }
 }

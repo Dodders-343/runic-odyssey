@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "doddercraft:item/sculk_rune"
+    "layer0": "doddercraft:item/sculk_blindness_rune"
   }
 }

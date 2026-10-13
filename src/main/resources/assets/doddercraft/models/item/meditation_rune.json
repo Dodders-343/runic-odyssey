@@ -1,6 +1,6 @@
 {
   "parent": "item/generated",
   "textures": {
-    "layer0": "doddercraft:item/sage_rune"
+    "layer0": "doddercraft:item/sage_meditation_rune"
   }
 }
