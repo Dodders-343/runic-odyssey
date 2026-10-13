@@ -1,6 +1,9 @@
 package com.dodsleystudio.doddercraft.spell.frost_domain;
 
 import com.dodsleystudio.doddercraft.block.ModBlocks;
+import com.dodsleystudio.doddercraft.spell.common.CastVisualUtil;
+import com.dodsleystudio.doddercraft.spell.common.ConeAoeUtil;
+import com.dodsleystudio.doddercraft.spell.common.LoadedChunkUtil;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
 import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
 import com.dodsleystudio.doddercraft.spell.registry.ModSpellEffects;
@@ -14,58 +17,31 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 public class FlashFreezeSpell implements Spell {
     private static final int COST = 1;
     private static final int COOLDOWN = 10; // Half second cooldown
     private static final int CASTING_TIME = 10;
+    private static final double CONE_HALF_ANGLE_DEGREES = 40.0;
 
 
     @Override
     public void cast(ServerLevel level, Player player, int power) {
-        Vec3 origin = player.position().add(0, player.getBbHeight() * 0.5, 0);
-        Vec3 look = player.getLookAngle().normalize(); // full 3D direction, pitch included
+        Vec3 origin = CastVisualUtil.pointOnBody(player, 0.5D);
+        Vec3 look = player.getLookAngle();
 
         double range = 6.0 + power * 0.5;
-        double coneHalfAngleDeg = 40.0;
-        double coneHalfAngleCos = Math.cos(Math.toRadians(coneHalfAngleDeg));
 
-        BlockPos center = player.blockPosition();
-        int r = (int) Math.ceil(range);
+        for (BlockPos pos : ConeAoeUtil.positionsInCone(origin, look, range, CONE_HALF_ANGLE_DEGREES)) {
+            applyFrostEffect(level, pos);
 
-        for (BlockPos pos : BlockPos.betweenClosed(
-                center.offset(-r, -r, -r), center.offset(r, r, r))) {
-
-            double dx = pos.getX() + 0.5 - origin.x;
-            double dy = pos.getY() + 0.5 - origin.y;
-            double dz = pos.getZ() + 0.5 - origin.z;
-            double distSq = dx * dx + dy * dy + dz * dz;
-            if (distSq > range * range || distSq < 0.01) continue;
-
-            Vec3 toBlock = new Vec3(dx, dy, dz).normalize();
-            double dot = toBlock.dot(look); // cosine of angle between full 3D vectors
-
-            if (dot >= coneHalfAngleCos) {
-                applyFrostEffect(level, pos.immutable());
-
-                level.sendParticles(ParticleTypes.SNOWFLAKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
-                        3, 0.5, 0.5, 0.5, 0.05);
-            }
+            level.sendParticles(ParticleTypes.SNOWFLAKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                    3, 0.5, 0.5, 0.5, 0.05);
         }
 
-        // Hit entities in the same cone
-        AABB searchBox = new AABB(origin.subtract(range, range, range), origin.add(range, range, range));
-        for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class, searchBox, e -> e != player)) {
-            Vec3 toEntity = target.position().add(0, target.getBbHeight() * 0.5, 0).subtract(origin);
-            double distSq = toEntity.lengthSqr();
-            if (distSq < 0.01 || distSq > range * range) continue;
-
-            double dot = toEntity.normalize().dot(look);
-            if (dot >= coneHalfAngleCos) {
-                applyFrostEffectToEntity(level, player, target, power);
-            }
+        for (LivingEntity target : ConeAoeUtil.livingEntitiesInCone(level, origin, look, range, CONE_HALF_ANGLE_DEGREES, e -> e != player)) {
+            applyFrostEffectToEntity(level, player, target, power);
         }
     }
 
@@ -98,8 +74,8 @@ public class FlashFreezeSpell implements Spell {
     }
 
     private void applyFrostEffect(ServerLevel level, BlockPos pos) {
-        BlockState state = level.getBlockState(pos);
-        if (!(state.getBlock() == Blocks.WATER || state.getFluidState().is(Fluids.WATER))) {
+        BlockState state = LoadedChunkUtil.getBlockState(level, pos);
+        if (state == null || !(state.getBlock() == Blocks.WATER || state.getFluidState().is(Fluids.WATER))) {
             return;
         }
 

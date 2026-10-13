@@ -44,12 +44,17 @@ public class FrostDomainUtil {
      * entity merely clips into is left untouched. Original states are tracked via
      * {@link SpellIceTracker#trackIce} for later restoration.
      *
-     * @param livingEntity the entity to encase.
+     * @param target the entity to encase.
      */
     // Naming the owner as the attacker is what makes kills drop XP and loot for them, as with any player damage.
     public static DamageSource freezeDamageSource(LivingEntity target, @Nullable Entity owner) {
         DamageSource freeze = target.damageSources().freeze();
         return owner != null ? new DamageSource(freeze.typeHolder(), null, owner) : freeze;
+    }
+
+    public static void thawEntity(LivingEntity entity) {
+        entity.removeEffect(ModSpellEffects.FROZEN);
+        entity.setTicksFrozen(0);
     }
 
     public static void encaseInSpellIce(LivingEntity livingEntity) {

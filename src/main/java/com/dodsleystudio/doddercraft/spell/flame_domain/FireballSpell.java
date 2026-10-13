@@ -1,14 +1,9 @@
 package com.dodsleystudio.doddercraft.spell.flame_domain;
 
-import com.dodsleystudio.doddercraft.spell.common.CastVisualUtil;
 import com.dodsleystudio.doddercraft.spell.common.SpellUtil;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
 import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
-import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
-import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.LargeFireball;
@@ -39,13 +34,9 @@ public class FireballSpell implements Spell {
     @Override
     public void onCastTick(ServerLevel level, Player caster, LivingEntity target, int power, int remainingUseDuration) {
         float progress = getCastingProgress(power, remainingUseDuration);
-
-        ParticleOptions particleType = progress >= 0.75F ? ParticleTypes.FLAME : ParticleTypes.SMALL_FLAME;
-
-        Vec3 handPosition = CastVisualUtil.handCharge(level, caster, particleType, progress);
-
         int elapsedTicks = getCastingTime(power) - remainingUseDuration;
-        SoundShapeUtil.risingOverTime(level, SoundEvents.BLAZE_BURN, handPosition, elapsedTicks, progress);
+
+        FlameDomainUtil.basicFlameOnCastTick(level, caster, progress, elapsedTicks);
     }
 
     @Override

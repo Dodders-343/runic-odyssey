@@ -40,6 +40,20 @@ public class SpellIceBlock extends IceBlock {
     }
 
     @Override
+    protected void melt(BlockState state, Level level, BlockPos pos) {
+        if (level instanceof ServerLevel serverLevel) {
+            BlockState meltResult = SpellIceTracker.getTrackedMeltResult(serverLevel, pos);
+            if (meltResult != null) {
+                SpellIceTracker.untrackIce(serverLevel, pos);
+                level.setBlockAndUpdate(pos, meltResult);
+                level.neighborChanged(pos, meltResult.getBlock(), pos);
+                return;
+            }
+        }
+        super.melt(state, level, pos);
+    }
+
+    @Override
     public VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         // Collision is active apart from an entity that is "Frozen" inside it
         if (context instanceof EntityCollisionContext entityContext) {
