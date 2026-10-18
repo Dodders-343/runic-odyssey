@@ -3,6 +3,7 @@ package com.dodsleystudio.doddercraft.spell.registry;
 import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
 import com.dodsleystudio.doddercraft.spell.flame_domain.FlashIgniteSpell;
+import com.dodsleystudio.doddercraft.spell.stone_domain.OregurySpell;
 import com.dodsleystudio.doddercraft.spell.void_domain.DragonsBreathSpell;
 import com.dodsleystudio.doddercraft.spell.flame_domain.FireballSpell;
 import com.dodsleystudio.doddercraft.spell.flame_domain.LavaBubbleSpell;
@@ -65,6 +66,7 @@ public class ModSpells {
     // === STONE SPELLS ===
     public static final ResourceLocation RAISE_WALL = register("raise_wall", new RaiseWallSpell());
     public static final ResourceLocation TUNNEL_BORE = register("tunnel_bore", new TunnelBoreSpell());
+    public static final ResourceLocation OREGURY = register("oregury", new OregurySpell());
 
     // === SCULK SPELLS ===
     public static final ResourceLocation SIPHON_ESSENCE = register("siphon_essence", new SiphonEssenceSpell());

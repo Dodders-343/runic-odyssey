@@ -94,6 +94,7 @@ public class RunicEngravingRecipeProvider implements DataProvider {
         // === STONE ===
         runicEngraving(output, "raise_wall_rune", SpellDomain.STONE, Items.COBBLESTONE, ModItems.RAISE_WALL_RUNE, scaling(1.0F, 1));
         runicEngraving(output, "tunnel_bore_rune", SpellDomain.STONE, Items.DIAMOND, ModItems.TUNNEL_BORE_RUNE, scaling(1.0F, 1));
+        runicEngraving(output, "oregury_rune", SpellDomain.STONE, Items.GLOWSTONE_DUST, ModItems.OREGURY_RUNE, scaling(1.0F, 4));
 
         // === SCULK ===
         runicEngraving(output, "siphon_essence_rune", SpellDomain.SCULK, Items.ECHO_SHARD, ModItems.SIPHON_ESSENCE_RUNE, scaling(1.15F, 1));

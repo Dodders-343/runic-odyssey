@@ -1,11 +1,12 @@
 package com.dodsleystudio.doddercraft.network;
 
+import com.dodsleystudio.doddercraft.Doddercraft;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
-@EventBusSubscriber(modid = "doddercraft")
+@EventBusSubscriber(modid = Doddercraft.MODID)
 public class ModNetworking {
 
     @SubscribeEvent
@@ -16,6 +17,12 @@ public class ModNetworking {
                 PortalWobblePacket.TYPE,
                 PortalWobblePacket.STREAM_CODEC,
                 PortalWobblePacket::handle
+        );
+
+        registrar.playToClient(
+                OreVisionPacket.TYPE,
+                OreVisionPacket.STREAM_CODEC,
+                OreVisionPacket::handle
         );
     }
 }
