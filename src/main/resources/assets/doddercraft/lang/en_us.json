@@ -22,6 +22,7 @@
   "spell.doddercraft.aquamorph_spell" :  "Aquamorph",
   "spell.doddercraft.raise_wall_spell" :  "Raise Wall",
   "spell.doddercraft.tunnel_bore_spell" :  "Tunnel Bore",
+  "spell.doddercraft.oregury_spell" :  "Oregury",
   "spell.doddercraft.siphon_essence_spell" :  "Siphon Essence",
   "spell.doddercraft.blindness_spell" :  "Blindness",
 
@@ -56,6 +57,7 @@
   "item.doddercraft.aquamorph_rune": "Aquamorph Rune",
   "item.doddercraft.raise_wall_rune": "Raise Wall Rune",
   "item.doddercraft.tunnel_bore_rune": "Tunnel Bore Rune",
+  "item.doddercraft.oregury_rune": "Oregury Rune",
   "item.doddercraft.siphon_essence_rune": "Siphon Essence Rune",
   "item.doddercraft.blindness_rune": "Blindness Rune",
 
@@ -107,6 +109,7 @@
   "message.doddercraft.nether_shift_caster_too_large": "You are too large to slip between worlds",
   "message.doddercraft.nether_shift_target_too_large": "Your target is too large to slip between worlds",
   "message.doddercraft.too_heavy_to_fly": "You are too heavy to fly",
+  "message.doddercraft.no_nearby_ores": "The earth is silent...",
   "message.doddercraft.unlock_sage_domain.success": "Sage Runes Unlocked",
   "message.doddercraft.unlock_flame_domain.success": "Flame Runes Unlocked",
   "message.doddercraft.unlock_flame_domain.failure": "The heat is not enough...",
