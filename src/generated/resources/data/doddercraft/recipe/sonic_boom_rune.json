@@ -1,0 +1,10 @@
+{
+  "type": "doddercraft:runic_engraving",
+  "base_cost": 1,
+  "catalyst": "minecraft:echo_shard",
+  "catalyst_per_power": 1,
+  "domain": "SCULK",
+  "max_power": 8,
+  "power_scaling": 1.15,
+  "result": "doddercraft:sonic_boom_rune"
+}

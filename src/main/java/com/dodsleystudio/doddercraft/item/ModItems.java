@@ -77,6 +77,7 @@ public class ModItems {
 
     public static final DeferredItem<RuneItem> SIPHON_ESSENCE_RUNE = registerRune("siphon_essence_rune");
     public static final DeferredItem<RuneItem> BLINDNESS_RUNE = registerRune("blindness_rune");
+    public static final DeferredItem<RuneItem> SONIC_BOOM_RUNE = registerRune("sonic_boom_rune");
 
     private static DeferredItem<BlankRuneItem> registerBlankRune(String name, SpellDomain domain) {
         DeferredItem<BlankRuneItem> item = ITEMS.register(name,
