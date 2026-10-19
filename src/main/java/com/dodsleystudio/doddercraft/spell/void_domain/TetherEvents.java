@@ -2,6 +2,7 @@ package com.dodsleystudio.doddercraft.spell.void_domain;
 
 import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.spell.registry.ModSpellEffects;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -21,7 +22,14 @@ public class TetherEvents {
             return;
         }
 
-        TeleportUtil.returnHome(target, ModSpellEffects.OVERWORLD_TETHER);
+        // Finding the arrival spot can load chunks, which is queued until after the entity tick finishes
+        MinecraftServer server = target.getServer();
+        if (server == null) return;
+        server.execute(() -> {
+            if (target.isAlive() && !target.isRemoved()) {
+                TeleportUtil.returnHome(target, ModSpellEffects.OVERWORLD_TETHER);
+            }
+        });
     }
 
     @SubscribeEvent
