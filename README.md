@@ -15,16 +15,16 @@ A NeoForge mod for Minecraft **1.21.1** about runic magic. Players awaken eight 
 
 ## Domains and spells
 
-| Domain | Spells                                         |
-|---|------------------------------------------------|
+| Domain | Spells                                        |
+|---|-----------------------------------------------|
 | **Sage** | Meditation, Plant Growth, Minimorph, Megamorph |
-| **Flame** | Flash Ignite, Fireball, Lava Bubble            |
-| **Frost** | Flash Freeze, Freezing Sphere                  |
-| **Storm** | Call Lightning, Windwalk, Control Weather      |
-| **Void** | Nether Shift, Ender Pocket, Dragon's Breath    |
-| **Tide** | Aquamorph, Water Bubble                        |
-| **Stone** | Raise Wall, Tunnel Bore                        |
-| **Sculk** | Siphon Essence, Blindness                      |
+| **Flame** | Flash Ignite, Fireball, Lava Bubble           |
+| **Frost** | Flash Freeze, Freezing Sphere                 |
+| **Storm** | Call Lightning, Windwalk, Control Weather     |
+| **Void** | Nether Shift, Ender Pocket, Dragon's Breath   |
+| **Tide** | Aquamorph, Water Bubble                       |
+| **Stone** | Raise Wall, Tunnel Bore, Oregury              |
+| **Sculk** | Siphon Essence, Blindness, Sonic Boom         |
 
 ## Recipe viewers
 

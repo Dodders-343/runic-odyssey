@@ -57,7 +57,7 @@ public final class CastVisualUtil {
     }
 
     public static Vec3 handCharge(ServerLevel level, Player caster, ParticleOptions particle, float progress) {
-        return handBurst(level, caster, particle, 1 + (int) (progress * 3.0F));
+        return handBurst(level, caster, particle, 1 + (int) (progress * 2.0F));
     }
 
     public static void gatherInward(ServerLevel level, LivingEntity entity, ParticleOptions particle, float progress,

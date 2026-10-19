@@ -97,8 +97,9 @@ public class RunicEngravingRecipeProvider implements DataProvider {
         runicEngraving(output, "oregury_rune", SpellDomain.STONE, Items.GLOWSTONE_DUST, ModItems.OREGURY_RUNE, scaling(1.0F, 4));
 
         // === SCULK ===
-        runicEngraving(output, "siphon_essence_rune", SpellDomain.SCULK, Items.ECHO_SHARD, ModItems.SIPHON_ESSENCE_RUNE, scaling(1.15F, 1));
+        runicEngraving(output, "siphon_essence_rune", SpellDomain.SCULK, Items.SOUL_SAND, ModItems.SIPHON_ESSENCE_RUNE, scaling(1.15F, 8));
         runicEngraving(output, "blindness_rune", SpellDomain.SCULK, Items.INK_SAC, ModItems.BLINDNESS_RUNE, scaling(1.15F, 1));
+        runicEngraving(output, "sonic_boom_rune", SpellDomain.SCULK, Items.ECHO_SHARD, ModItems.SONIC_BOOM_RUNE, scaling(1.15F, 1));
     }
 
     /** Fails datagen if a spell rune has no engraving recipe, so a new rune can't ship uncraftable */

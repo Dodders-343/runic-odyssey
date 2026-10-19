@@ -3,6 +3,7 @@ package com.dodsleystudio.doddercraft.spell.registry;
 import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.spell.core.Spell;
 import com.dodsleystudio.doddercraft.spell.flame_domain.FlashIgniteSpell;
+import com.dodsleystudio.doddercraft.spell.sculk_domain.SonicBoomSpell;
 import com.dodsleystudio.doddercraft.spell.stone_domain.OregurySpell;
 import com.dodsleystudio.doddercraft.spell.void_domain.DragonsBreathSpell;
 import com.dodsleystudio.doddercraft.spell.flame_domain.FireballSpell;
@@ -71,6 +72,7 @@ public class ModSpells {
     // === SCULK SPELLS ===
     public static final ResourceLocation SIPHON_ESSENCE = register("siphon_essence", new SiphonEssenceSpell());
     public static final ResourceLocation BLINDNESS = register("blindness", new BlindnessSpell());
+    public static final ResourceLocation SONIC_BOOM = register("sonic_boom", new SonicBoomSpell());
 
     private static ResourceLocation register(String name, Spell spell) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, name);

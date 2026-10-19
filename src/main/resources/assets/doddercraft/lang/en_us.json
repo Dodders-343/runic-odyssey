@@ -25,6 +25,7 @@
   "spell.doddercraft.oregury_spell" :  "Oregury",
   "spell.doddercraft.siphon_essence_spell" :  "Siphon Essence",
   "spell.doddercraft.blindness_spell" :  "Blindness",
+  "spell.doddercraft.sonic_boom_spell" :  "Sonic Boom",
 
   "item.doddercraft.runic_engraver": "Runic Engraver",
   "item.doddercraft.wand": "Wand",
@@ -60,6 +61,7 @@
   "item.doddercraft.oregury_rune": "Oregury Rune",
   "item.doddercraft.siphon_essence_rune": "Siphon Essence Rune",
   "item.doddercraft.blindness_rune": "Blindness Rune",
+  "item.doddercraft.sonic_boom_rune": "Sonic Boom Rune",
 
   "effect.doddercraft.overworld_tether": "Overworld Tether",
   "effect.doddercraft.aquamorphed": "Aquamorphed",
