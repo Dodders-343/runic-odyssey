@@ -24,11 +24,11 @@ public class RunicEngraverScreen extends AbstractContainerScreen<RunicEngraverMe
 
     private static final Map<SpellDomain, ResourceLocation> DOMAIN_ICONS = Map.of(
                     SpellDomain.SAGE, ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/blank_sage_rune.png"),
-                    SpellDomain.FLAME, ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/blank_flame_rune.png"),
+                    SpellDomain.STONE, ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/blank_stone_rune.png"),
                     SpellDomain.FROST, ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/blank_frost_rune.png"),
                     SpellDomain.STORM, ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/blank_storm_rune.png"),
                     SpellDomain.TIDE, ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/blank_tide_rune.png"),
-                    SpellDomain.STONE, ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/blank_stone_rune.png"),
+                    SpellDomain.FLAME, ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/blank_flame_rune.png"),
                     SpellDomain.VOID, ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/blank_void_rune.png"),
                     SpellDomain.SCULK, ResourceLocation.fromNamespaceAndPath(Doddercraft.MODID, "textures/item/blank_sculk_rune.png")
     );

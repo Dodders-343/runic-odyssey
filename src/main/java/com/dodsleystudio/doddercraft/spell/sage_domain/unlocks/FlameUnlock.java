@@ -19,6 +19,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FlameUnlock implements DomainUnlock {
+    private static final int REQUIRED_FLAMES = 4;
+    private static final int IGNITE_AFTER_TICKS = 60; // Three seconds into the cast
+    private static final int BURN_SECONDS = 8; // Outlasts the rest of the cast
+
 
     @Override
     public SpellDomain domain() {
@@ -27,12 +31,19 @@ public class FlameUnlock implements DomainUnlock {
 
     @Override
     public boolean isAttemptable(ServerLevel level, ServerPlayer player) {
-        return !findFlames(level, player).isEmpty() || level.dimension() == Level.NETHER;
+        return level.dimension() == Level.NETHER && !findFlames(level, player).isEmpty();
     }
 
     @Override
     public ParticleOptions chargeParticle() {
         return ParticleTypes.SMALL_FLAME;
+    }
+
+    @Override
+    public void onChargeTick(ServerLevel level, ServerPlayer player) {
+        if (player.getTicksUsingItem() == IGNITE_AFTER_TICKS && findFlames(level, player).size() >= REQUIRED_FLAMES) {
+            player.igniteForSeconds(BURN_SECONDS);
+        }
     }
 
     @Override
@@ -53,7 +64,7 @@ public class FlameUnlock implements DomainUnlock {
                     SoundEvents.FIRE_EXTINGUISH, SoundSource.PLAYERS, 0.75F, 1.0F);
         }
 
-        if (flames.size() >= 4 || level.dimension() == Level.NETHER) {
+        if (flames.size() >= REQUIRED_FLAMES) {
             DomainKnowledge.grant(level, player, domain(), ParticleTypes.FLAME, domain().getCastSound());
         } else {
             DomainUnlocks.playDefaultSound(level, player);

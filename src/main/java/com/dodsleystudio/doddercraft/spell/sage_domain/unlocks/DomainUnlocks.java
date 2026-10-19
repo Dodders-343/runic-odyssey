@@ -11,37 +11,44 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 
 /** The order Meditation attempts and hints at domain unlocks, plus Meditation's own sound */
 public final class DomainUnlocks {
 
-    // Deliberately not SpellDomain's declaration order - the first attemptable unlock wins
-    private static final List<DomainUnlock> ATTEMPT_ORDER = List.of(
-            new SageUnlock(),
-            new FlameUnlock(),
-            new FrostUnlock(),
-            new StormUnlock(),
-            new TideUnlock(),
-            new SculkUnlock(),
-            new StoneUnlock(),
-            new VoidUnlock()
-    );
+    private static final List<DomainUnlock> ATTEMPT_ORDER = attemptOrder();
 
     // Sage is never hinted, and Sculk is only hinted once it's the last domain left
-    private static final List<SpellDomain> HINT_ORDER = List.of(
-            SpellDomain.FLAME,
-            SpellDomain.FROST,
-            SpellDomain.STORM,
-            SpellDomain.TIDE,
-            SpellDomain.STONE,
-            SpellDomain.VOID
-    );
+    private static final List<SpellDomain> HINT_ORDER = Arrays.stream(SpellDomain.values())
+            .filter(domain -> domain != SpellDomain.SAGE && domain != SpellDomain.SCULK)
+            .toList();
 
     /** Played when Sage is unlocked, or when a cast unlocks nothing */
     public static final SoundEvent DEFAULT_SOUND = SoundEvents.EVOKER_CAST_SPELL;
 
     private DomainUnlocks() {}
+
+    // SpellDomain's declaration order, except that Sculk is tried just before Stone if both could unlock at once
+    private static List<DomainUnlock> attemptOrder() {
+        Map<SpellDomain, DomainUnlock> unlocks = new EnumMap<>(SpellDomain.class);
+        for (DomainUnlock unlock : List.of(
+                new SageUnlock(), new StoneUnlock(), new FrostUnlock(), new StormUnlock(),
+                new TideUnlock(), new FlameUnlock(), new VoidUnlock(), new SculkUnlock())) {
+            unlocks.put(unlock.domain(), unlock);
+        }
+
+        List<DomainUnlock> order = new ArrayList<>();
+        for (SpellDomain domain : SpellDomain.values()) {
+            if (domain == SpellDomain.SCULK) continue;
+            if (domain == SpellDomain.STONE) order.add(unlocks.get(SpellDomain.SCULK));
+            order.add(unlocks.get(domain));
+        }
+        return List.copyOf(order);
+    }
 
     public static @Nullable DomainUnlock findAttemptable(ServerLevel level, ServerPlayer player) {
         for (DomainUnlock unlock : ATTEMPT_ORDER) {

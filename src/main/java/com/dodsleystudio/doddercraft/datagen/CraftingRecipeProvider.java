@@ -32,9 +32,9 @@ public class CraftingRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_runic_engraver", has(ModItems.RUNIC_ENGRAVER))
                 .save(output);
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.BLANK_FLAME_RUNE.get())
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.BLANK_STONE_RUNE.get())
                 .requires(Items.CLAY_BALL)
-                .requires(Items.GUNPOWDER)
+                .requires(Items.FLINT)
                 .unlockedBy("has_runic_engraver", has(ModItems.RUNIC_ENGRAVER))
                 .save(output);
 
@@ -56,9 +56,9 @@ public class CraftingRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_runic_engraver", has(ModItems.RUNIC_ENGRAVER))
                 .save(output);
 
-        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.BLANK_STONE_RUNE.get())
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.BLANK_FLAME_RUNE.get())
                 .requires(Items.CLAY_BALL)
-                .requires(Items.FLINT)
+                .requires(Items.GUNPOWDER)
                 .unlockedBy("has_runic_engraver", has(ModItems.RUNIC_ENGRAVER))
                 .save(output);
 

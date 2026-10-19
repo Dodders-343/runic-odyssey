@@ -41,10 +41,10 @@ public class ModSpells {
     public static final ResourceLocation MINIMORPH = register("minimorph", new MinimorphSpell());
     public static final ResourceLocation MEGAMORPH = register("megamorph", new MegamorphSpell());
 
-    // === FLAME SPELLS ===
-    public static final ResourceLocation FLASH_IGNITE = register("flash_ignite", new FlashIgniteSpell());
-    public static final ResourceLocation FIREBALL = register("fireball", new FireballSpell());
-    public static final ResourceLocation LAVA_BUBBLE = register("lava_bubble", new LavaBubbleSpell());
+    // === STONE SPELLS ===
+    public static final ResourceLocation RAISE_WALL = register("raise_wall", new RaiseWallSpell());
+    public static final ResourceLocation TUNNEL_BORE = register("tunnel_bore", new TunnelBoreSpell());
+    public static final ResourceLocation OREGURY = register("oregury", new OregurySpell());
 
     // === FROST SPELLS ===
     public static final ResourceLocation FLASH_FREEZE = register("flash_freeze", new FlashFreezeSpell());
@@ -55,19 +55,19 @@ public class ModSpells {
     public static final ResourceLocation WINDWALK = register("windwalk", new WindwalkSpell());
     public static final ResourceLocation CONTROL_WEATHER = register("control_weather", new ControlWeatherSpell());
 
-    // === VOID SPELLS ===
-    public static final ResourceLocation NETHER_SHIFT = register("nether_shift", new NetherShiftSpell());
-    public static final ResourceLocation ENDER_POCKET = register("ender_pocket", new EnderPocketSpell());
-    public static final ResourceLocation DRAGONS_BREATH = register("dragons_breath", new DragonsBreathSpell());
-
     // === TIDE SPELLS ===
     public static final ResourceLocation AQUAMORPH = register("aquamorph", new AquamorphSpell());
     public static final ResourceLocation WATER_BUBBLE = register("water_bubble", new WaterBubbleSpell());
 
-    // === STONE SPELLS ===
-    public static final ResourceLocation RAISE_WALL = register("raise_wall", new RaiseWallSpell());
-    public static final ResourceLocation TUNNEL_BORE = register("tunnel_bore", new TunnelBoreSpell());
-    public static final ResourceLocation OREGURY = register("oregury", new OregurySpell());
+    // === FLAME SPELLS ===
+    public static final ResourceLocation FLASH_IGNITE = register("flash_ignite", new FlashIgniteSpell());
+    public static final ResourceLocation FIREBALL = register("fireball", new FireballSpell());
+    public static final ResourceLocation LAVA_BUBBLE = register("lava_bubble", new LavaBubbleSpell());
+
+    // === VOID SPELLS ===
+    public static final ResourceLocation NETHER_SHIFT = register("nether_shift", new NetherShiftSpell());
+    public static final ResourceLocation ENDER_POCKET = register("ender_pocket", new EnderPocketSpell());
+    public static final ResourceLocation DRAGONS_BREATH = register("dragons_breath", new DragonsBreathSpell());
 
     // === SCULK SPELLS ===
     public static final ResourceLocation SIPHON_ESSENCE = register("siphon_essence", new SiphonEssenceSpell());
