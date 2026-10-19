@@ -33,12 +33,12 @@ public class ModItems {
 
     // === BLANK RUNES ===
     public static final DeferredItem<BlankRuneItem> BLANK_SAGE_RUNE = registerBlankRune("blank_sage_rune", SpellDomain.SAGE);
-    public static final DeferredItem<BlankRuneItem> BLANK_FLAME_RUNE = registerBlankRune("blank_flame_rune", SpellDomain.FLAME);
+    public static final DeferredItem<BlankRuneItem> BLANK_STONE_RUNE = registerBlankRune("blank_stone_rune", SpellDomain.STONE);
     public static final DeferredItem<BlankRuneItem> BLANK_FROST_RUNE = registerBlankRune("blank_frost_rune", SpellDomain.FROST);
     public static final DeferredItem<BlankRuneItem> BLANK_STORM_RUNE = registerBlankRune("blank_storm_rune", SpellDomain.STORM);
-    public static final DeferredItem<BlankRuneItem> BLANK_VOID_RUNE = registerBlankRune("blank_void_rune", SpellDomain.VOID);
     public static final DeferredItem<BlankRuneItem> BLANK_TIDE_RUNE = registerBlankRune("blank_tide_rune", SpellDomain.TIDE);
-    public static final DeferredItem<BlankRuneItem> BLANK_STONE_RUNE = registerBlankRune("blank_stone_rune", SpellDomain.STONE);
+    public static final DeferredItem<BlankRuneItem> BLANK_FLAME_RUNE = registerBlankRune("blank_flame_rune", SpellDomain.FLAME);
+    public static final DeferredItem<BlankRuneItem> BLANK_VOID_RUNE = registerBlankRune("blank_void_rune", SpellDomain.VOID);
     public static final DeferredItem<BlankRuneItem> BLANK_SCULK_RUNE = registerBlankRune("blank_sculk_rune", SpellDomain.SCULK);
 
     public static final DeferredItem<WandItem> WAND =
@@ -53,9 +53,9 @@ public class ModItems {
     public static final DeferredItem<RuneItem> MINIMORPH_RUNE = registerRune("minimorph_rune");
     public static final DeferredItem<RuneItem> MEGAMORPH_RUNE = registerRune("megamorph_rune");
 
-    public static final DeferredItem<RuneItem> FLASH_IGNITE_RUNE = registerRune("flash_ignite_rune");
-    public static final DeferredItem<RuneItem> FIREBALL_RUNE = registerRune("fireball_rune");
-    public static final DeferredItem<RuneItem> LAVA_BUBBLE_RUNE = registerRune("lava_bubble_rune");
+    public static final DeferredItem<RuneItem> RAISE_WALL_RUNE = registerRune("raise_wall_rune");
+    public static final DeferredItem<RuneItem> TUNNEL_BORE_RUNE = registerRune("tunnel_bore_rune");
+    public static final DeferredItem<RuneItem> OREGURY_RUNE = registerRune("oregury_rune");
 
     public static final DeferredItem<RuneItem> FLASH_FREEZE_RUNE = registerRune("flash_freeze_rune");
     public static final DeferredItem<RuneItem> FREEZING_SPHERE_RUNE = registerRune("freezing_sphere_rune");
@@ -64,16 +64,16 @@ public class ModItems {
     public static final DeferredItem<RuneItem> WINDWALK_RUNE = registerRune("windwalk_rune");
     public static final DeferredItem<RuneItem> CONTROL_WEATHER_RUNE = registerRune("control_weather_rune");
 
-    public static final DeferredItem<RuneItem> NETHER_SHIFT_RUNE = registerRune("nether_shift_rune");
-    public static final DeferredItem<RuneItem> ENDER_POCKET_RUNE = registerRune("ender_pocket_rune");
-    public static final DeferredItem<RuneItem> DRAGONS_BREATH_RUNE = registerRune("dragons_breath_rune");
-
     public static final DeferredItem<RuneItem> AQUAMORPH_RUNE = registerRune("aquamorph_rune");
     public static final DeferredItem<RuneItem> WATER_BUBBLE_RUNE = registerRune("water_bubble_rune");
 
-    public static final DeferredItem<RuneItem> RAISE_WALL_RUNE = registerRune("raise_wall_rune");
-    public static final DeferredItem<RuneItem> TUNNEL_BORE_RUNE = registerRune("tunnel_bore_rune");
-    public static final DeferredItem<RuneItem> OREGURY_RUNE = registerRune("oregury_rune");
+    public static final DeferredItem<RuneItem> FLASH_IGNITE_RUNE = registerRune("flash_ignite_rune");
+    public static final DeferredItem<RuneItem> FIREBALL_RUNE = registerRune("fireball_rune");
+    public static final DeferredItem<RuneItem> LAVA_BUBBLE_RUNE = registerRune("lava_bubble_rune");
+
+    public static final DeferredItem<RuneItem> NETHER_SHIFT_RUNE = registerRune("nether_shift_rune");
+    public static final DeferredItem<RuneItem> ENDER_POCKET_RUNE = registerRune("ender_pocket_rune");
+    public static final DeferredItem<RuneItem> DRAGONS_BREATH_RUNE = registerRune("dragons_breath_rune");
 
     public static final DeferredItem<RuneItem> SIPHON_ESSENCE_RUNE = registerRune("siphon_essence_rune");
     public static final DeferredItem<RuneItem> BLINDNESS_RUNE = registerRune("blindness_rune");

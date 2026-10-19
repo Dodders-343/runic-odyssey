@@ -18,12 +18,12 @@ A NeoForge mod for Minecraft **1.21.1** about runic magic. Players awaken eight 
 | Domain | Spells                                        |
 |---|-----------------------------------------------|
 | **Sage** | Meditation, Plant Growth, Minimorph, Megamorph |
-| **Flame** | Flash Ignite, Fireball, Lava Bubble           |
+| **Stone** | Raise Wall, Tunnel Bore, Oregury              |
 | **Frost** | Flash Freeze, Freezing Sphere                 |
 | **Storm** | Call Lightning, Windwalk, Control Weather     |
-| **Void** | Nether Shift, Ender Pocket, Dragon's Breath   |
 | **Tide** | Aquamorph, Water Bubble                       |
-| **Stone** | Raise Wall, Tunnel Bore, Oregury              |
+| **Flame** | Flash Ignite, Fireball, Lava Bubble           |
+| **Void** | Nether Shift, Ender Pocket, Dragon's Breath   |
 | **Sculk** | Siphon Essence, Blindness, Sonic Boom         |
 
 ## Recipe viewers
@@ -48,7 +48,7 @@ spell/
   core/                   The spell system: Spell interface, SpellCasting, SpellDomain, cast state
   registry/               Spell registries: ModSpells, effects, entities, attachments
   common/                 Spell helpers shared by several domains (targeting, AoE, bubbles…)
-  <name>_domain/          One folder per domain (sage, flame, frost, storm, tide, stone, sculk, void),
+  <name>_domain/          One folder per domain (sage, stone, frost, storm, tide, flame, void, sculk),
                           holding its spells, effects, entities, trackers and helpers
   sage_domain/unlocks/    Meditation's domain unlocks: one DomainUnlock class per domain
   sage_domain/size/       Minimorph and Megamorph's size system: per-tier numbers (SizeProfile), attribute
@@ -76,6 +76,7 @@ util/                     General (non-spell) helpers
   - `…Util` classes are static helpers with no state of their own, and data holders are named for what they hold (`SphereState`, `EssenceData`).
 - **Runes match their spells:** the item `doddercraft:<spell>_rune` casts the spell `doddercraft:<spell>`. The game refuses to start if a rune has no matching spell.
 - **Display names are automatic:** spells get theirs from the translation key `spell.doddercraft.<spell>_spell`.
+- **Domain order:** `SpellDomain`'s declaration order (Sage, Stone, Frost, Storm, Tide, Flame, Void, Sculk) is the standard order everywhere: menus, registries, recipe providers, translations and the Meditation hint order. Meditation tries Sculk just before Stone if both could unlock at once, and always hints Sculk last. Keep new entries in this order.
 - **Domain IDs:** `SpellDomain.getId()` (`"frost"`) is used in registry names and translation keys. `getSerializedName()` (`"FROST"`) is the value used in recipe JSON.
 - **One source for recipe text:** the recipe panel's tooltips and the JEI category both build their cost lines with `EngravingRecipeText`, so they always show the same numbers.
 - **Recipes on both sides:** `RunicRecipeCache` is rebuilt on the server when datapacks load or `/reload` runs, and on the client whenever recipes are sent to it. That keeps the engraver and the recipe panel correct on dedicated servers too.

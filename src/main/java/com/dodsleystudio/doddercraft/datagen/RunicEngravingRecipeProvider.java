@@ -66,10 +66,10 @@ public class RunicEngravingRecipeProvider implements DataProvider {
         runicEngraving(output, "minimorph_rune", SpellDomain.SAGE, Items.RED_MUSHROOM, ModItems.MINIMORPH_RUNE, scaling(1.0F, 1, 9));
         runicEngraving(output, "megamorph_rune", SpellDomain.SAGE, Items.RED_MUSHROOM_BLOCK, ModItems.MEGAMORPH_RUNE, scaling(1.0F, 1, 9));
 
-        // === FLAME ===
-        runicEngraving(output, "flash_ignite_rune", SpellDomain.FLAME, Items.BLAZE_POWDER, ModItems.FLASH_IGNITE_RUNE, scaling(1.0F, 1));
-        runicEngraving(output, "fireball_rune", SpellDomain.FLAME, Items.FIRE_CHARGE, ModItems.FIREBALL_RUNE, scaling(1.25F, 4));
-        runicEngraving(output, "lava_bubble_rune", SpellDomain.FLAME, Items.BUBBLE_CORAL_FAN, ModItems.LAVA_BUBBLE_RUNE, scaling(1.0F, 1));
+        // === STONE ===
+        runicEngraving(output, "raise_wall_rune", SpellDomain.STONE, Items.COBBLESTONE, ModItems.RAISE_WALL_RUNE, scaling(1.0F, 1));
+        runicEngraving(output, "tunnel_bore_rune", SpellDomain.STONE, Items.DIAMOND, ModItems.TUNNEL_BORE_RUNE, scaling(1.0F, 1));
+        runicEngraving(output, "oregury_rune", SpellDomain.STONE, Items.GLOWSTONE_DUST, ModItems.OREGURY_RUNE, scaling(1.0F, 4));
 
         // === FROST ===
         runicEngraving(output, "flash_freeze_rune", SpellDomain.FROST, Items.PACKED_ICE, ModItems.FLASH_FREEZE_RUNE, scaling(1.0F, 1));
@@ -80,21 +80,21 @@ public class RunicEngravingRecipeProvider implements DataProvider {
         runicEngraving(output, "windwalk_rune", SpellDomain.STORM, Items.WIND_CHARGE, ModItems.WINDWALK_RUNE, scaling(1.0F, 1));
         runicEngraving(output, "control_weather_rune", SpellDomain.STORM, Items.BREEZE_ROD, ModItems.CONTROL_WEATHER_RUNE, scaling(1.00F, 1));
 
-        // === VOID ===
-        runicEngraving(output, "nether_shift_rune", SpellDomain.VOID, Items.CRYING_OBSIDIAN, ModItems.NETHER_SHIFT_RUNE, scaling(1.25F, 2));
-        runicEngraving(output, "ender_pocket_rune", SpellDomain.VOID, Items.ENDER_EYE, ModItems.ENDER_POCKET_RUNE, fixed(1));
-        runicEngraving(output, "dragons_breath_rune", SpellDomain.VOID, Items.DRAGON_BREATH, ModItems.DRAGONS_BREATH_RUNE, scaling(1.0F, 1));
-        runicEngraving(output, "dragons_breath_rune_imperfect", SpellDomain.VOID, ModItems.IMPERFECT_DRAGONS_BREATH, ModItems.DRAGONS_BREATH_RUNE, scaling(1.0F, 2, 4));
-
         // === TIDE ===
         runicEngraving(output, "aquamorph_rune_nautilus", SpellDomain.TIDE, Items.NAUTILUS_SHELL, ModItems.AQUAMORPH_RUNE, scaling(1.0F, 1));
         runicEngraving(output, "aquamorph_rune_conduit", SpellDomain.TIDE, Items.CONDUIT, ModItems.AQUAMORPH_RUNE, fixed(9));
         runicEngraving(output, "water_bubble_rune", SpellDomain.TIDE, Items.BUBBLE_CORAL_FAN, ModItems.WATER_BUBBLE_RUNE, scaling(1.0F, 1));
 
-        // === STONE ===
-        runicEngraving(output, "raise_wall_rune", SpellDomain.STONE, Items.COBBLESTONE, ModItems.RAISE_WALL_RUNE, scaling(1.0F, 1));
-        runicEngraving(output, "tunnel_bore_rune", SpellDomain.STONE, Items.DIAMOND, ModItems.TUNNEL_BORE_RUNE, scaling(1.0F, 1));
-        runicEngraving(output, "oregury_rune", SpellDomain.STONE, Items.GLOWSTONE_DUST, ModItems.OREGURY_RUNE, scaling(1.0F, 4));
+        // === FLAME ===
+        runicEngraving(output, "flash_ignite_rune", SpellDomain.FLAME, Items.BLAZE_POWDER, ModItems.FLASH_IGNITE_RUNE, scaling(1.0F, 1));
+        runicEngraving(output, "fireball_rune", SpellDomain.FLAME, Items.FIRE_CHARGE, ModItems.FIREBALL_RUNE, scaling(1.25F, 4));
+        runicEngraving(output, "lava_bubble_rune", SpellDomain.FLAME, Items.BUBBLE_CORAL_FAN, ModItems.LAVA_BUBBLE_RUNE, scaling(1.0F, 1));
+
+        // === VOID ===
+        runicEngraving(output, "nether_shift_rune", SpellDomain.VOID, Items.CRYING_OBSIDIAN, ModItems.NETHER_SHIFT_RUNE, scaling(1.25F, 2));
+        runicEngraving(output, "ender_pocket_rune", SpellDomain.VOID, Items.ENDER_EYE, ModItems.ENDER_POCKET_RUNE, fixed(1));
+        runicEngraving(output, "dragons_breath_rune", SpellDomain.VOID, Items.DRAGON_BREATH, ModItems.DRAGONS_BREATH_RUNE, scaling(1.0F, 1));
+        runicEngraving(output, "dragons_breath_rune_imperfect", SpellDomain.VOID, ModItems.IMPERFECT_DRAGONS_BREATH, ModItems.DRAGONS_BREATH_RUNE, scaling(1.0F, 2, 4));
 
         // === SCULK ===
         runicEngraving(output, "siphon_essence_rune", SpellDomain.SCULK, Items.SOUL_SAND, ModItems.SIPHON_ESSENCE_RUNE, scaling(1.15F, 8));

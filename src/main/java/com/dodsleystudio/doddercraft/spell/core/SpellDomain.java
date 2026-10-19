@@ -19,11 +19,11 @@ import java.util.function.Supplier;
 
 public enum SpellDomain implements StringRepresentable {
     SAGE("SAGE", ChatFormatting.GREEN, () -> SoundEvents.EVOKER_CAST_SPELL),
-    FLAME("FLAME", ChatFormatting.RED, () -> SoundEvents.BLAZE_SHOOT),
+    STONE("STONE", ChatFormatting.GRAY, ModSounds.CAST_STONE),
     FROST("FROST", ChatFormatting.WHITE, () -> SoundEvents.BREEZE_IDLE_AIR),
     STORM("STORM", ChatFormatting.BLUE, () -> SoundEvents.BREEZE_DEATH),
-    STONE("STONE", ChatFormatting.GRAY, ModSounds.CAST_STONE),
     TIDE("TIDE", ChatFormatting.AQUA, () -> SoundEvents.CONDUIT_ACTIVATE),
+    FLAME("FLAME", ChatFormatting.RED, () -> SoundEvents.BLAZE_SHOOT),
     VOID("VOID", ChatFormatting.DARK_PURPLE, () -> SoundEvents.ENDERMAN_TELEPORT),
     SCULK("SCULK", ChatFormatting.DARK_AQUA, () -> SoundEvents.SCULK_SHRIEKER_SHRIEK);
 
