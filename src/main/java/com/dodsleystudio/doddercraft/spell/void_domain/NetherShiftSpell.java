@@ -1,5 +1,6 @@
 package com.dodsleystudio.doddercraft.spell.void_domain;
 
+import com.dodsleystudio.doddercraft.spell.common.SafeSpotUtil;
 import com.dodsleystudio.doddercraft.network.PortalWobblePacket;
 import com.dodsleystudio.doddercraft.spell.common.CastVisualUtil;
 import com.dodsleystudio.doddercraft.spell.core.Spell;

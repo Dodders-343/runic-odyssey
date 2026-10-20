@@ -12,6 +12,7 @@
   "spell.doddercraft.oregury_spell" :  "Oregury",
   "spell.doddercraft.flash_freeze_spell" :  "Flash Freeze",
   "spell.doddercraft.freezing_sphere_spell" :  "Freezing Sphere",
+  "spell.doddercraft.summon_snow_golems_spell" :  "Summon Snow Golems",
   "spell.doddercraft.call_lightning_spell" :  "Call Lightning",
   "spell.doddercraft.windwalk_spell": "Windwalk",
   "spell.doddercraft.control_weather_spell": "Control Weather",
@@ -48,6 +49,7 @@
   "item.doddercraft.oregury_rune": "Oregury Rune",
   "item.doddercraft.flash_freeze_rune": "Flash Freeze Rune",
   "item.doddercraft.freezing_sphere_rune": "Freezing Sphere Rune",
+  "item.doddercraft.summon_snow_golems_rune": "Summon Snow Golems Rune",
   "item.doddercraft.call_lightning_rune": "Call Lightning Rune",
   "item.doddercraft.windwalk_rune": "Windwalk Rune",
   "item.doddercraft.control_weather_rune": "Control Weather Rune",
@@ -62,6 +64,9 @@
   "item.doddercraft.siphon_essence_rune": "Siphon Essence Rune",
   "item.doddercraft.blindness_rune": "Blindness Rune",
   "item.doddercraft.sonic_boom_rune": "Sonic Boom Rune",
+
+  "entity.doddercraft.summoned_snow_golem": "Summoned Snow Golem",
+  "entity.doddercraft.frost_snowball": "Frost Snowball",
 
   "effect.doddercraft.overworld_tether": "Overworld Tether",
   "effect.doddercraft.aquamorphed": "Aquamorphed",

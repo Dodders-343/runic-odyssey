@@ -59,6 +59,7 @@ public class ModItems {
 
     public static final DeferredItem<RuneItem> FLASH_FREEZE_RUNE = registerRune("flash_freeze_rune");
     public static final DeferredItem<RuneItem> FREEZING_SPHERE_RUNE = registerRune("freezing_sphere_rune");
+    public static final DeferredItem<RuneItem> SUMMON_SNOW_GOLEMS_RUNE = registerRune("summon_snow_golems_rune");
 
     public static final DeferredItem<RuneItem> CALL_LIGHTNING_RUNE = registerRune("call_lightning_rune");
     public static final DeferredItem<RuneItem> WINDWALK_RUNE = registerRune("windwalk_rune");
