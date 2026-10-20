@@ -1,5 +1,6 @@
 package com.dodsleystudio.doddercraft.spell.void_domain;
 
+import com.dodsleystudio.doddercraft.spell.common.SafeSpotUtil;
 import com.dodsleystudio.doddercraft.spell.registry.ModSpellAttachments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;

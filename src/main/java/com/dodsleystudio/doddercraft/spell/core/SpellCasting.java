@@ -40,6 +40,20 @@ public class SpellCasting {
         return true;
     }
 
+    public static boolean tryCastAtTarget(Spell spell, ServerLevel level, Player player, SpellTarget target, int cost, int power) {
+        if (!canCast(spell, level, player, target.entity(), cost)) {
+            return false;
+        }
+
+        playCastSound(spell, level, target.location().x, target.location().y, target.location().z);
+
+        player.giveExperienceLevels(-cost);
+        spell.castAtTarget(level, player, target, power);
+        postCastConditionals(spell, level, player);
+
+        return true;
+    }
+
     public static boolean canCast(Spell spell, ServerLevel level, Player player, @Nullable LivingEntity target, int cost) {
         if (!spell.canCastIn(level)) {
             player.displayClientMessage(Component.translatable("message.doddercraft.cannot_cast_in_dimension"), true);

@@ -19,6 +19,11 @@ public interface Spell {
         cast(level, caster, power);
     }
 
+    default void castAtTarget(ServerLevel level, Player caster, SpellTarget target, int power) {
+        // no-op by default - only spells that use ray targeting override this
+        cast(level, caster, power);
+    }
+
     default void onCastTick(ServerLevel level, Player caster, LivingEntity target, int power, int remainingUseDuration) {
         // no-op by default - only spells that have a mid-cast effect override this
     }

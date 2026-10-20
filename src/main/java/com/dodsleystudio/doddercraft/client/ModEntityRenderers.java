@@ -4,6 +4,7 @@ import com.dodsleystudio.doddercraft.Doddercraft;
 import com.dodsleystudio.doddercraft.client.renderers.DragonsBreathProjectileRenderer;
 import com.dodsleystudio.doddercraft.client.renderers.RaisedBlockRenderer;
 import com.dodsleystudio.doddercraft.spell.registry.ModSpellEntities;
+import net.minecraft.client.renderer.entity.SnowGolemRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -21,6 +22,9 @@ public class ModEntityRenderers {
                 context -> new ThrownItemRenderer<>(context, 1.5F, true));
 
         event.registerEntityRenderer(ModSpellEntities.DRAGONS_BREATH_PROJECTILE.get(), DragonsBreathProjectileRenderer::new);
+
+        event.registerEntityRenderer(ModSpellEntities.SUMMONED_SNOW_GOLEM.get(), SnowGolemRenderer::new);
+        event.registerEntityRenderer(ModSpellEntities.FROST_SNOWBALL.get(), ThrownItemRenderer::new);
     }
 
 }

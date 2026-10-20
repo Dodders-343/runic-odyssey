@@ -10,6 +10,7 @@ import com.dodsleystudio.doddercraft.spell.flame_domain.FireballSpell;
 import com.dodsleystudio.doddercraft.spell.flame_domain.LavaBubbleSpell;
 import com.dodsleystudio.doddercraft.spell.frost_domain.FlashFreezeSpell;
 import com.dodsleystudio.doddercraft.spell.frost_domain.FreezingSphereSpell;
+import com.dodsleystudio.doddercraft.spell.frost_domain.SummonSnowGolemsSpell;
 import com.dodsleystudio.doddercraft.spell.sage_domain.MeditationSpell;
 import com.dodsleystudio.doddercraft.spell.sage_domain.MegamorphSpell;
 import com.dodsleystudio.doddercraft.spell.sage_domain.MinimorphSpell;
@@ -49,6 +50,7 @@ public class ModSpells {
     // === FROST SPELLS ===
     public static final ResourceLocation FLASH_FREEZE = register("flash_freeze", new FlashFreezeSpell());
     public static final ResourceLocation FREEZING_SPHERE = register("freezing_sphere", new FreezingSphereSpell());
+    public static final ResourceLocation SUMMON_SNOW_GOLEMs = register("summon_snow_golems", new SummonSnowGolemsSpell());
 
     // === STORM SPELLS ===
     public static final ResourceLocation CALL_LIGHTNING = register("call_lightning", new CallLightningSpell());

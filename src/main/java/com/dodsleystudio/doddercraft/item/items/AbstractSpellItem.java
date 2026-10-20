@@ -6,6 +6,7 @@ import com.dodsleystudio.doddercraft.spell.core.Spell;
 import com.dodsleystudio.doddercraft.spell.core.SpellCastMode;
 import com.dodsleystudio.doddercraft.spell.core.SpellCastState;
 import com.dodsleystudio.doddercraft.spell.core.SpellCasting;
+import com.dodsleystudio.doddercraft.spell.core.SpellTarget;
 import com.dodsleystudio.doddercraft.spell.registry.ModSpells;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
@@ -68,6 +69,17 @@ public abstract class AbstractSpellItem extends Item {
             }
 
             SpellCastState.setTarget(player, target);
+        } else if (mode == SpellCastMode.TARGET_RAY) {
+            SpellTarget hit = SpellUtil.findTarget(player, SpellUtil.determineTargetingRange(spell, power));
+
+            if (hit == null) {
+                SpellCastState.clear(player);
+                return InteractionResultHolder.fail(stack);
+            }
+
+            SpellCastState.clearTarget(player);
+            SpellCastState.setPoint(player, hit);
+            target = hit.entity();
         } else {
             SpellCastState.clearTarget(player);
         }
@@ -147,6 +159,16 @@ public abstract class AbstractSpellItem extends Item {
             }
         }
 
+        if (mode == SpellCastMode.TARGET_RAY) {
+            SpellTarget point = SpellCastState.getPoint(player);
+            if (point == null || (point.entity() != null && !point.entity().isAlive())) {
+                player.stopUsingItem();
+                SpellCastState.clear(player);
+                return;
+            }
+            target = point.entity();
+        }
+
         spell.onCastTick((ServerLevel) level, player, target, power, remainingUseDuration);
     }
 
@@ -192,6 +214,14 @@ public abstract class AbstractSpellItem extends Item {
             }
 
             cast = SpellCasting.tryCastOnEntity(spell, level, player, target, cost, power);
+        } else if (SpellCastState.getMode(player) == SpellCastMode.TARGET_RAY) {
+            SpellTarget point = SpellCastState.consumePoint(player);
+
+            if (point == null || (point.entity() != null && !point.entity().isAlive())) {
+                return false;
+            }
+
+            cast = SpellCasting.tryCastAtTarget(spell, level, player, point, cost, power);
         } else {
             cast = SpellCasting.tryCast(spell, level, player, cost, power);
         }

@@ -2,10 +2,13 @@ package com.dodsleystudio.doddercraft.spell.registry;
 
 import com.dodsleystudio.doddercraft.spell.void_domain.DragonsBreathProjectile;
 import com.dodsleystudio.doddercraft.spell.frost_domain.FreezingSphereProjectile;
+import com.dodsleystudio.doddercraft.spell.frost_domain.FrostSnowball;
+import com.dodsleystudio.doddercraft.spell.frost_domain.SummonedSnowGolem;
 import com.dodsleystudio.doddercraft.spell.stone_domain.RaisedBlockEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -35,6 +38,23 @@ public class ModSpellEntities {
                             .clientTrackingRange(10)
                             .updateInterval(10)
                             .build("dragons_breath_projectile"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<SummonedSnowGolem>> SUMMONED_SNOW_GOLEM =
+            ENTITY_TYPES.register("summoned_snow_golem", () ->
+                    EntityType.Builder.<SummonedSnowGolem>of(SummonedSnowGolem::new, MobCategory.MISC)
+                            .sized(0.7F, 1.9F)
+                            .eyeHeight(1.7F)
+                            .immuneTo(Blocks.POWDER_SNOW)
+                            .clientTrackingRange(8)
+                            .build("summoned_snow_golem"));
+
+    public static final DeferredHolder<EntityType<?>, EntityType<FrostSnowball>> FROST_SNOWBALL =
+            ENTITY_TYPES.register("frost_snowball", () ->
+                    EntityType.Builder.<FrostSnowball>of(FrostSnowball::new, MobCategory.MISC)
+                            .sized(0.25F, 0.25F)
+                            .clientTrackingRange(4)
+                            .updateInterval(10)
+                            .build("frost_snowball"));
 
     public static void register(IEventBus modEventBus) {
         ENTITY_TYPES.register(modEventBus);

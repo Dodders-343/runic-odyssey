@@ -74,6 +74,7 @@ public class RunicEngravingRecipeProvider implements DataProvider {
         // === FROST ===
         runicEngraving(output, "flash_freeze_rune", SpellDomain.FROST, Items.PACKED_ICE, ModItems.FLASH_FREEZE_RUNE, scaling(1.0F, 1));
         runicEngraving(output, "freezing_sphere_rune", SpellDomain.FROST, Items.PRISMARINE_CRYSTALS, ModItems.FREEZING_SPHERE_RUNE, scaling(1.0F, 1));
+        runicEngraving(output, "summon_snow_golems_rune", SpellDomain.FROST, Items.CARVED_PUMPKIN, ModItems.SUMMON_SNOW_GOLEMS_RUNE, scaling(1.0F, 1));
 
         // === STORM ===
         runicEngraving(output, "call_lightning_rune", SpellDomain.STORM, Items.COPPER_INGOT, ModItems.CALL_LIGHTNING_RUNE, scaling(1.25F, 8));

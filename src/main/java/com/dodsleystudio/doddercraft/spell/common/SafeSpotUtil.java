@@ -1,4 +1,4 @@
-package com.dodsleystudio.doddercraft.spell.void_domain;
+package com.dodsleystudio.doddercraft.spell.common;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

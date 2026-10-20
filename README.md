@@ -19,7 +19,7 @@ A NeoForge mod for Minecraft **1.21.1** about runic magic. Players awaken eight 
 |---|-----------------------------------------------|
 | **Sage** | Meditation, Plant Growth, Minimorph, Megamorph |
 | **Stone** | Raise Wall, Tunnel Bore, Oregury              |
-| **Frost** | Flash Freeze, Freezing Sphere                 |
+| **Frost** | Flash Freeze, Freezing Sphere, Summon Snow Golem                 |
 | **Storm** | Call Lightning, Windwalk, Control Weather     |
 | **Tide** | Aquamorph, Water Bubble                       |
 | **Flame** | Flash Ignite, Fireball, Lava Bubble           |
@@ -77,6 +77,7 @@ util/                     General (non-spell) helpers
 - **Runes match their spells:** the item `doddercraft:<spell>_rune` casts the spell `doddercraft:<spell>`. The game refuses to start if a rune has no matching spell.
 - **Display names are automatic:** spells get theirs from the translation key `spell.doddercraft.<spell>_spell`.
 - **Domain order:** `SpellDomain`'s declaration order (Sage, Stone, Frost, Storm, Tide, Flame, Void, Sculk) is the standard order everywhere: menus, registries, recipe providers, translations and the Meditation hint order. Meditation tries Sculk just before Stone if both could unlock at once, and always hints Sculk last. Keep new entries in this order.
+- **Summons:** summoning spells go through `SummonUtil.summon` in `spell/common/summon/`. It dismisses the owner's previous summons, binds the new ones to their owner with a duration, and gives them follow, defend and hunt goals. An attack on a summon counts as an attack on its owner. The spell only supplies the entity, the count and the stats.
 - **Domain IDs:** `SpellDomain.getId()` (`"frost"`) is used in registry names and translation keys. `getSerializedName()` (`"FROST"`) is the value used in recipe JSON.
 - **One source for recipe text:** the recipe panel's tooltips and the JEI category both build their cost lines with `EngravingRecipeText`, so they always show the same numbers.
 - **Recipes on both sides:** `RunicRecipeCache` is rebuilt on the server when datapacks load or `/reload` runs, and on the client whenever recipes are sent to it. That keeps the engraver and the recipe panel correct on dedicated servers too.

@@ -1,5 +1,6 @@
 package com.dodsleystudio.doddercraft.spell.registry;
 
+import com.dodsleystudio.doddercraft.spell.common.summon.SummonData;
 import com.dodsleystudio.doddercraft.spell.core.SpellDomain;
 import com.dodsleystudio.doddercraft.spell.core.SpiritualData;
 import com.dodsleystudio.doddercraft.spell.sculk_domain.EssenceData;
@@ -46,6 +47,12 @@ public class ModSpellAttachments {
                             .copyOnDeath()
                             .build()
             );
+
+    public static final Supplier<AttachmentType<SummonData>> SUMMON_DATA =
+            ATTACHMENT_TYPES.register("summon_data",
+                    () -> AttachmentType.builder(() -> SummonData.EMPTY)
+                            .serialize(SummonData.CODEC)
+                            .build());
 
     public static void register(IEventBus modEventBus) {
         ATTACHMENT_TYPES.register(modEventBus);
