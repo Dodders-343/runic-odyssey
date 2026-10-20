@@ -33,12 +33,12 @@ public class NetherShiftSpell implements Spell {
 
     @Override
     public void cast(ServerLevel level, Player player, int power) {
-        handleShift(level, player, power);
+        handleShift(level, player, player, power);
     }
 
     @Override
     public void castOnEntity(ServerLevel level, Player caster, LivingEntity target, int power) {
-        handleShift(level, target, power);
+        handleShift(level, caster, target, power);
     }
 
     @Override
@@ -126,7 +126,7 @@ public class NetherShiftSpell implements Spell {
         return SpellDomain.VOID;
     }
 
-    private void handleShift(ServerLevel level,  LivingEntity target, int power) {
+    private void handleShift(ServerLevel level, Player caster, LivingEntity target, int power) {
         boolean inNether = level.dimension() == Level.NETHER;
 
         if (inNether) {
@@ -138,13 +138,29 @@ public class NetherShiftSpell implements Spell {
 
             int x = (int) (target.getX() * 8.0); // 1 block in the nether is worth 8 in the overworld
             int z = (int) (target.getZ() * 8.0);
-            BlockPos pos = TeleportUtil.findSafePos(overworld, x, z);
+            BlockPos pos = SafeSpotUtil.findOrCarve(overworld, target, caster, x, z);
+            if (pos == null) {
+                notifyNoSafeSpot(caster, target);
+                return;
+            }
             TeleportUtil.teleport(level, overworld, target, pos, target.getYRot(), target.getXRot());
             return;
         }
 
 
         int additionalDuration = (power > 1) ? (BASE_TETHER_DURATION * (power*2)) : 0;
-        TeleportUtil.sendAway(level, target, Level.NETHER, ModSpellEffects.OVERWORLD_TETHER, BASE_TETHER_DURATION + additionalDuration);
+        boolean shifted = TeleportUtil.sendAway(level, target, caster, Level.NETHER, ModSpellEffects.OVERWORLD_TETHER,
+                BASE_TETHER_DURATION + additionalDuration);
+        if (!shifted) {
+            notifyNoSafeSpot(caster, target);
+        }
+    }
+
+    private void notifyNoSafeSpot(Player caster, LivingEntity target) {
+        Component message = Component.translatable("message.doddercraft.nether_shift_no_safe_spot");
+        caster.displayClientMessage(message, true);
+        if (target instanceof Player targetPlayer && targetPlayer != caster) {
+            targetPlayer.displayClientMessage(message, true);
+        }
     }
 }

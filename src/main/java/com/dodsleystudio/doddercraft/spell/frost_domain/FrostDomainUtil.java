@@ -14,12 +14,17 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
 public class FrostDomainUtil {
+    private static final String FREEZE_IMMUNE_UNTIL_KEY = "doddercraft_freeze_immune_until";
+    private static final int ICE_BREAK_EFFECT_EVENT = 2001;
+
     /**The basic mid-casting VFX and SFX for spells of the FROST domain.*/
     public static void basicFrostOnCastTick(ServerLevel level, Player caster, float progress, int elapsedTicks) {
         Vec3 handPosition = CastVisualUtil.handCharge(level, caster, ParticleTypes.SNOWFLAKE, progress);
@@ -31,6 +36,11 @@ public class FrostDomainUtil {
      * Is called post-tick, freezing can never actually reach the maximum value for the entity.
      **/
     public static void applyArtificialFreeze(LivingEntity entity, int increment) {
+        if (isFreezeImmune(entity)) {
+            entity.setTicksFrozen(0);
+            return;
+        }
+
         int ticksToFreeze = entity.getTicksRequiredToFreeze();
         int current = entity.getTicksFrozen();
 
@@ -57,11 +67,38 @@ public class FrostDomainUtil {
         entity.setTicksFrozen(0);
     }
 
+    public static void grantFreezeImmunity(LivingEntity entity, int ticks) {
+        entity.getPersistentData().putLong(FREEZE_IMMUNE_UNTIL_KEY, entity.level().getGameTime() + ticks);
+        thawEntity(entity);
+    }
+
+    public static boolean isFreezeImmune(LivingEntity entity) {
+        return entity.getPersistentData().getLong(FREEZE_IMMUNE_UNTIL_KEY) > entity.level().getGameTime();
+    }
+
+    // Each block melts back to what it replaced and leaves the ledger, as if it had been broken by hand
+    public static void breakSpellIce(ServerLevel level, AABB area) {
+        BlockPos min = BlockPos.containing(area.minX, area.minY, area.minZ);
+        BlockPos max = BlockPos.containing(area.maxX, area.maxY, area.maxZ);
+
+        for (BlockPos pos : BlockPos.betweenClosed(min, max)) {
+            BlockState state = LoadedChunkUtil.getBlockState(level, pos);
+            if (state == null || !state.is(ModBlocks.SPELL_ICE)) continue;
+
+            BlockState meltResult = SpellIceTracker.getTrackedMeltResult(level, pos);
+            SpellIceTracker.untrackIce(level, pos);
+            level.setBlockAndUpdate(pos, meltResult != null ? meltResult : Blocks.AIR.defaultBlockState());
+            level.levelEvent(ICE_BREAK_EFFECT_EVENT, pos, Block.getId(state));
+        }
+    }
+
     public static void encaseInSpellIce(LivingEntity livingEntity) {
         encaseInSpellIce(livingEntity, null);
     }
 
     public static void encaseInSpellIce(LivingEntity livingEntity, @Nullable Entity owner) {
+        if (isFreezeImmune(livingEntity)) return;
+
         ServerLevel level = (ServerLevel) livingEntity.level();
         AABB box = livingEntity.getBoundingBox();
 

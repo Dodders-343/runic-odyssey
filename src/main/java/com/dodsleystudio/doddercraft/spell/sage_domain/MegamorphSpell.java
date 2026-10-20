@@ -9,6 +9,12 @@ import com.dodsleystudio.doddercraft.util.SoundShapeUtil;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
+import com.dodsleystudio.doddercraft.spell.sage_domain.size.GrowthClearanceTracker;
+import com.dodsleystudio.doddercraft.spell.frost_domain.FrostDomainUtil;
+import com.dodsleystudio.doddercraft.spell.sage_domain.size.GrowthClearanceUtil;
+import com.dodsleystudio.doddercraft.spell.sage_domain.size.SizeProfile;
+import com.dodsleystudio.doddercraft.spell.sage_domain.size.SizeTransitionTracker;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -73,7 +79,20 @@ public class MegamorphSpell implements Spell {
         int durationCalc = calculateDuration(power);
         int amplifier = Math.min((power-1)/3, MAX_AMPLIFIER);
 
-        target.addEffect(new MobEffectInstance(ModSpellEffects.MEGAMORPHED, durationCalc, amplifier, false, false, true));
+        MobEffectInstance effect = new MobEffectInstance(ModSpellEffects.MEGAMORPHED, durationCalc, amplifier, false, false, true);
+
+        // A Minimorphed target is only cancelled back to normal size, so nothing grows into the walls
+        if (target instanceof ServerPlayer player && !player.hasEffect(ModSpellEffects.MINIMORPHED)) {
+            SizeProfile profile = SizeProfile.of(effect);
+            if (!GrowthClearanceTracker.begin(player, profile)) {
+                return;
+            }
+
+            FrostDomainUtil.breakSpellIce(player.serverLevel(), GrowthClearanceUtil.finalBox(player, profile).inflate(1.0D));
+            FrostDomainUtil.grantFreezeImmunity(player, SizeTransitionTracker.TRANSITION_TICKS);
+        }
+
+        target.addEffect(effect);
     }
 
     private int calculateDuration(int power) {

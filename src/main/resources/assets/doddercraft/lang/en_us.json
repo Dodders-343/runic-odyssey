@@ -110,6 +110,8 @@
   "message.doddercraft.cannot_cast_in_dimension": "You speak the arcane words... to no effect",
   "message.doddercraft.nether_shift_caster_too_large": "You are too large to slip between worlds",
   "message.doddercraft.nether_shift_target_too_large": "Your target is too large to slip between worlds",
+  "message.doddercraft.nether_shift_no_safe_spot": "The shift finds nowhere safe to arrive and unravels...",
+  "message.doddercraft.tether_no_safe_return": "The tether frays, but nowhere safe remains to return to...",
   "message.doddercraft.too_heavy_to_fly": "You are too heavy to fly",
   "message.doddercraft.no_nearby_ores": "The earth is silent...",
   "message.doddercraft.unlock_sage_domain.success": "Sage Runes Unlocked",
