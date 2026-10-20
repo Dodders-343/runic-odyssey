@@ -25,7 +25,7 @@ import java.util.UUID;
 @EventBusSubscriber(modid = Doddercraft.MODID)
 public class SizeTransitionTracker {
 
-    private static final int TRANSITION_TICKS = 40; // 2 seconds
+    public static final int TRANSITION_TICKS = 40; // 2 seconds
 
     private record TransitionKey(UUID entityId, ResourceLocation modifierId) {}
 

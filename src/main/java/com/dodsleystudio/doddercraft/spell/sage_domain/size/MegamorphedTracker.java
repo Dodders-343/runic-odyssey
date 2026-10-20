@@ -10,7 +10,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -26,7 +25,9 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -38,6 +39,8 @@ public class MegamorphedTracker {
     private static final float SWEEP_DAMAGE_RATIO = 0.75f;
     private static final int BREAKER_ID_STRIDE = 200;
     private static boolean sweeping = false;
+    private static boolean areaBreaking = false;
+    private static final float PROGRESS_TOLERANCE = 1.0E-4f;
 
     // === Area mining ===
 
@@ -62,6 +65,9 @@ public class MegamorphedTracker {
         }
 
         ServerLevel level = player.serverLevel();
+
+        session.centerProgress = Math.min(1.0f,
+                session.centerProgress + level.getBlockState(target).getDestroyProgress(player, level, target));
 
         // Drop neighbours that someone else already broke so we never try to break air.
         session.neighbours.entrySet().removeIf(entry -> {
@@ -92,26 +98,68 @@ public class MegamorphedTracker {
 
     @SubscribeEvent
     public static void onTargetBreak(BlockEvent.BreakEvent event) {
-        if (!(event.getPlayer() instanceof ServerPlayer player)) return;
+        if (areaBreaking || !(event.getPlayer() instanceof ServerPlayer player)) return;
 
+        ServerLevel level = player.serverLevel();
         MiningState session = SESSIONS.get(player.getUUID());
-        if (session == null || !session.center.equals(event.getPos())) return;
+
+        if (session == null) {
+            breakInstantly(player, level, event.getPos());
+            return;
+        }
+        if (!session.center.equals(event.getPos())) return;
 
         // Remove first so the neighbours' own break events can never match this session again.
         SESSIONS.remove(player.getUUID());
 
-        ServerLevel level = player.serverLevel();
-        for (Map.Entry<BlockPos, Neighbour> entry : session.neighbours.entrySet()) {
-            BlockPos pos = entry.getKey();
-            Neighbour neighbour = entry.getValue();
+        // The server accepts the break one tick of progress ahead of what the session has counted, so the target
+        // and every neighbour get that same step added. Identical blocks then always end up exactly level.
+        float centerDone = Math.min(1.0f, session.centerProgress
+                + level.getBlockState(session.center).getDestroyProgress(player, level, session.center));
 
-            if (neighbour.lastStage >= 0) {
-                level.destroyBlockProgress(neighbour.breakerId, pos, -1);
+        areaBreaking = true;
+        try {
+            for (Map.Entry<BlockPos, Neighbour> entry : session.neighbours.entrySet()) {
+                BlockPos pos = entry.getKey();
+                Neighbour neighbour = entry.getValue();
+
+                if (neighbour.lastStage >= 0) {
+                    level.destroyBlockProgress(neighbour.breakerId, pos, -1);
+                }
+
+                BlockState state = level.getBlockState(pos);
+                if (state.isAir()) continue;
+
+                float done = Math.min(1.0f, neighbour.progress + state.getDestroyProgress(player, level, pos));
+                if (done >= centerDone - PROGRESS_TOLERANCE) {
+                    // Handles harvest rules (wrong tool = no drops), tool durability, and protection checks.
+                    player.gameMode.destroyBlock(pos);
+                }
             }
-            if (neighbour.progress >= 1.0f) {
-                // Handles harvest rules (wrong tool = no drops), tool durability, and protection checks.
-                player.gameMode.destroyBlock(pos);
+        } finally {
+            areaBreaking = false;
+        }
+    }
+
+    // A block that breaks the moment it is hit never starts a mining session, so its neighbours are checked here:
+    // any that would also break in a single hit go with it.
+    private static void breakInstantly(ServerPlayer player, ServerLevel level, BlockPos center) {
+        int radius = miningRadius(player);
+        if (radius <= 0 || player.isCreative()) return;
+
+        float centerStep = level.getBlockState(center).getDestroyProgress(player, level, center);
+        if (centerStep < 1.0f) return;
+
+        areaBreaking = true;
+        try {
+            for (BlockPos pos : collectNeighbours(level, center, radius)) {
+                BlockState state = level.getBlockState(pos);
+                if (state.getDestroyProgress(player, level, pos) >= 1.0f - PROGRESS_TOLERANCE) {
+                    player.gameMode.destroyBlock(pos);
+                }
             }
+        } finally {
+            areaBreaking = false;
         }
     }
 
@@ -148,11 +196,8 @@ public class MegamorphedTracker {
         return profile == null ? 0 : profile.miningRadius();
     }
 
-    private static MiningState startSession(ServerPlayer player, BlockPos center, int radius) {
-        ServerLevel level = player.serverLevel();
-        MiningState session = new MiningState(center);
-
-        int index = 0;
+    private static List<BlockPos> collectNeighbours(ServerLevel level, BlockPos center, int radius) {
+        List<BlockPos> neighbours = new ArrayList<>();
         for (BlockPos pos : BlockPos.withinManhattan(center, radius, radius, radius)) {
             if (pos.equals(center)) continue;
 
@@ -161,9 +206,19 @@ public class MegamorphedTracker {
             if (state.getDestroySpeed(level, pos) < 0) continue;  // bedrock, barriers, etc.
             if (level.getBlockEntity(pos) != null) continue;      // chests, spawners, etc.
 
+            neighbours.add(pos.immutable());
+        }
+        return neighbours;
+    }
+
+    private static MiningState startSession(ServerPlayer player, BlockPos center, int radius) {
+        MiningState session = new MiningState(center);
+
+        int index = 0;
+        for (BlockPos pos : collectNeighbours(player.serverLevel(), center, radius)) {
             // Negative so it can never collide with a real entity's crack id; unique per neighbour.
             int breakerId = -(player.getId() * BREAKER_ID_STRIDE + index + 1);
-            session.neighbours.put(pos.immutable(), new Neighbour(breakerId));
+            session.neighbours.put(pos, new Neighbour(breakerId));
             index++;
         }
         return session;
@@ -229,6 +284,7 @@ public class MegamorphedTracker {
     private static class MiningState {
         final BlockPos center;
         final Map<BlockPos, Neighbour> neighbours = new HashMap<>();
+        float centerProgress;
 
         MiningState(BlockPos center) { this.center = center; }
     }
