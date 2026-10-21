@@ -21,7 +21,7 @@ A NeoForge mod for Minecraft **1.21.1** about runic magic. Players awaken eight 
 | **Stone** | Raise Wall, Tunnel Bore, Oregury              |
 | **Frost** | Flash Freeze, Freezing Sphere, Summon Snow Golem                 |
 | **Storm** | Call Lightning, Windwalk, Control Weather     |
-| **Tide** | Aquamorph, Water Bubble                       |
+| **Tide** | Aquamorph, Water Bubble, Tidal Wave                       |
 | **Flame** | Flash Ignite, Fireball, Lava Bubble           |
 | **Void** | Nether Shift, Ender Pocket, Dragon's Breath   |
 | **Sculk** | Siphon Essence, Blindness, Sonic Boom         |
