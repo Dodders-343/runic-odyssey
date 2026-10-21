@@ -23,6 +23,7 @@ import com.dodsleystudio.doddercraft.spell.storm_domain.CallLightningSpell;
 import com.dodsleystudio.doddercraft.spell.storm_domain.ControlWeatherSpell;
 import com.dodsleystudio.doddercraft.spell.storm_domain.WindwalkSpell;
 import com.dodsleystudio.doddercraft.spell.tide_domain.AquamorphSpell;
+import com.dodsleystudio.doddercraft.spell.tide_domain.TidalWaveSpell;
 import com.dodsleystudio.doddercraft.spell.tide_domain.WaterBubbleSpell;
 import com.dodsleystudio.doddercraft.spell.void_domain.EnderPocketSpell;
 import com.dodsleystudio.doddercraft.spell.void_domain.NetherShiftSpell;
@@ -60,6 +61,7 @@ public class ModSpells {
     // === TIDE SPELLS ===
     public static final ResourceLocation AQUAMORPH = register("aquamorph", new AquamorphSpell());
     public static final ResourceLocation WATER_BUBBLE = register("water_bubble", new WaterBubbleSpell());
+    public static final ResourceLocation TIDAL_WAVE = register("tidal_wave", new TidalWaveSpell());
 
     // === FLAME SPELLS ===
     public static final ResourceLocation FLASH_IGNITE = register("flash_ignite", new FlashIgniteSpell());

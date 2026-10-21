@@ -67,6 +67,7 @@ public class ModItems {
 
     public static final DeferredItem<RuneItem> AQUAMORPH_RUNE = registerRune("aquamorph_rune");
     public static final DeferredItem<RuneItem> WATER_BUBBLE_RUNE = registerRune("water_bubble_rune");
+    public static final DeferredItem<RuneItem> TIDAL_WAVE_RUNE = registerRune("tidal_wave_rune");
 
     public static final DeferredItem<RuneItem> FLASH_IGNITE_RUNE = registerRune("flash_ignite_rune");
     public static final DeferredItem<RuneItem> FIREBALL_RUNE = registerRune("fireball_rune");

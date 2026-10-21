@@ -85,6 +85,7 @@ public class RunicEngravingRecipeProvider implements DataProvider {
         runicEngraving(output, "aquamorph_rune_nautilus", SpellDomain.TIDE, Items.NAUTILUS_SHELL, ModItems.AQUAMORPH_RUNE, scaling(1.0F, 1));
         runicEngraving(output, "aquamorph_rune_conduit", SpellDomain.TIDE, Items.CONDUIT, ModItems.AQUAMORPH_RUNE, fixed(9));
         runicEngraving(output, "water_bubble_rune", SpellDomain.TIDE, Items.BUBBLE_CORAL_FAN, ModItems.WATER_BUBBLE_RUNE, scaling(1.0F, 1));
+        runicEngraving(output, "tidal_wave_rune", SpellDomain.TIDE, Items.PRISMARINE_CRYSTALS, ModItems.TIDAL_WAVE_RUNE, scaling(1.0F, 1));
 
         // === FLAME ===
         runicEngraving(output, "flash_ignite_rune", SpellDomain.FLAME, Items.BLAZE_POWDER, ModItems.FLASH_IGNITE_RUNE, scaling(1.0F, 1));
