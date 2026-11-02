@@ -1,6 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "doddercraft:item/frost_summon_snow_golems_rune"
-  }
-}

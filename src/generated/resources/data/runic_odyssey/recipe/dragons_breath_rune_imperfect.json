@@ -1,0 +1,9 @@
+{
+  "type": "runic_odyssey:runic_engraving",
+  "base_cost": 1,
+  "catalyst": "runic_odyssey:imperfect_dragons_breath",
+  "catalyst_per_power": 2,
+  "domain": "VOID",
+  "max_power": 4,
+  "result": "runic_odyssey:dragons_breath_rune"
+}

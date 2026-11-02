@@ -1,9 +1,0 @@
-{
-  "type": "doddercraft:runic_engraving",
-  "base_cost": 1,
-  "catalyst": "minecraft:diamond",
-  "catalyst_per_power": 1,
-  "domain": "STONE",
-  "max_power": 8,
-  "result": "doddercraft:tunnel_bore_rune"
-}

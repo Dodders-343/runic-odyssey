@@ -1,9 +1,0 @@
-{
-  "type": "doddercraft:runic_engraving",
-  "base_cost": 1,
-  "catalyst": "minecraft:blaze_powder",
-  "catalyst_per_power": 1,
-  "domain": "FLAME",
-  "max_power": 8,
-  "result": "doddercraft:flash_ignite_rune"
-}

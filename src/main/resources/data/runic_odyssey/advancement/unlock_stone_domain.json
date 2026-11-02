@@ -1,0 +1,23 @@
+{
+  "parent": "runic_odyssey:unlock_sage_domain",
+  "display": {
+    "icon": {
+      "id": "runic_odyssey:raise_wall_rune"
+    },
+    "title": {
+      "translate": "advancement.runic_odyssey.unlock_stone_domain.title"
+    },
+    "description": {
+      "translate": "advancement.runic_odyssey.unlock_stone_domain.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "stone_knowledge_gained": {
+      "trigger": "runic_odyssey:stone_knowledge_gained"
+    }
+  }
+}

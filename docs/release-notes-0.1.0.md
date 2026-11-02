@@ -1,8 +1,8 @@
-# Doddercraft 0.1.0 (beta)
+# Runic Odyssey 0.1.0 (beta)
 
 *Uncover ancient runes that hold incredible power.*
 
-The first public beta of Doddercraft, a runic magic mod. Awaken eight schools of magic by meditating in places tied to the Overworld's elements, then engrave runes to cast spells from them.
+The first public beta of Runic Odyssey, a runic magic mod. Awaken eight schools of magic by meditating in places tied to the Overworld's elements, then engrave runes to cast spells from them.
 
 ## Requirements
 
@@ -37,4 +37,4 @@ The first public beta of Doddercraft, a runic magic mod. Awaken eight schools of
 
 ## Installing
 
-Put `doddercraft-0.1.0.jar` in the `mods` folder of a Minecraft 1.21.1 instance running NeoForge 21.1.228 or newer. On a server, the jar goes in the server's `mods` folder too.
+Put `runic_odyssey-1.21.1-0.1.0.jar` in the `mods` folder of a Minecraft 1.21.1 instance running NeoForge 21.1.228 or newer. On a server, the jar goes in the server's `mods` folder too.

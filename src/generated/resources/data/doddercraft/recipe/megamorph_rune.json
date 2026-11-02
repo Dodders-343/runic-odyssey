@@ -1,9 +1,0 @@
-{
-  "type": "doddercraft:runic_engraving",
-  "base_cost": 1,
-  "catalyst": "minecraft:red_mushroom_block",
-  "catalyst_per_power": 1,
-  "domain": "SAGE",
-  "max_power": 9,
-  "result": "doddercraft:megamorph_rune"
-}
