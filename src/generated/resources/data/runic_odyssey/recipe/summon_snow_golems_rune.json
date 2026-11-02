@@ -1,0 +1,9 @@
+{
+  "type": "runic_odyssey:runic_engraving",
+  "base_cost": 1,
+  "catalyst": "minecraft:carved_pumpkin",
+  "catalyst_per_power": 1,
+  "domain": "FROST",
+  "max_power": 8,
+  "result": "runic_odyssey:summon_snow_golems_rune"
+}

@@ -1,9 +1,0 @@
-{
-  "type": "doddercraft:runic_engraving",
-  "base_cost": 1,
-  "catalyst": "minecraft:packed_ice",
-  "catalyst_per_power": 1,
-  "domain": "FROST",
-  "max_power": 8,
-  "result": "doddercraft:flash_freeze_rune"
-}

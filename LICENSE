@@ -1,0 +1,62 @@
+Runic Odyssey
+Copyright (c) 2026 Dodders. All Rights Reserved.
+
+This licence covers everything in this repository and in the released mod files:
+the source code, textures, models, sounds, data files and documentation. Except
+for the permissions granted below, all rights are reserved.
+
+1. WHAT YOU MAY DO
+
+   a. Play the mod. You may use an unmodified copy of Runic Odyssey in Minecraft,
+      in single player and on multiplayer servers, whether the server is private
+      or public.
+
+   b. Include it in modpacks. You may include the unmodified official jar file in
+      a modpack and distribute that modpack, provided you credit the author and
+      link to the official download page.
+
+   c. Make content. You may make videos, streams, screenshots, guides and reviews
+      of the mod, including monetised ones.
+
+   d. Modify it privately. You may change the mod for your own personal use, as
+      long as you do not share the changed files with anyone.
+
+2. WHAT YOU MAY NOT DO
+
+   a. Redistribute the jar file or the source code on its own, or on any site
+      other than the official download pages, except as allowed in 1(b).
+
+   b. Distribute modified versions of the mod, in whole or in part.
+
+   c. Copy or reuse the code, textures, sounds or other assets in another project.
+
+   d. Sell the mod, put it behind a paywall, or wrap its download links in an
+      advertising or link-shortening service.
+
+   e. Remove or change the copyright notices, or claim the work as your own.
+
+3. THIRD-PARTY MATERIAL
+
+   Parts of the build setup come from the NeoForged MDK, which is licensed under
+   the MIT licence (see TEMPLATE_LICENSE.txt). The Minecraft game, its code and
+   its assets belong to Mojang AB and Microsoft. This project is not approved by
+   or associated with Mojang or Microsoft.
+
+4. CONTRIBUTIONS
+
+   If you submit a contribution to this project, you grant the author a
+   perpetual, irrevocable, worldwide licence to use, modify, distribute and
+   relicense it as part of the project.
+
+5. CHANGES TO THIS LICENCE
+
+   The author may change these terms for future versions. A change does not take
+   away permissions already granted for a version you have received.
+
+6. NO WARRANTY
+
+   THE MOD IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+   INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE LIABLE
+   FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION
+   WITH THE MOD OR ITS USE.

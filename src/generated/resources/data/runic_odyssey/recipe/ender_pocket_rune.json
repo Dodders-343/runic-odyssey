@@ -1,0 +1,10 @@
+{
+  "type": "runic_odyssey:runic_engraving",
+  "base_cost": 1,
+  "catalyst": "minecraft:ender_eye",
+  "catalyst_per_power": 1,
+  "domain": "VOID",
+  "fixed_power": 1,
+  "max_power": 1,
+  "result": "runic_odyssey:ender_pocket_rune"
+}

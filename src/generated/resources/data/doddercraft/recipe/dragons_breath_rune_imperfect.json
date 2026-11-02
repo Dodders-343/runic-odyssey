@@ -1,9 +1,0 @@
-{
-  "type": "doddercraft:runic_engraving",
-  "base_cost": 1,
-  "catalyst": "doddercraft:imperfect_dragons_breath",
-  "catalyst_per_power": 2,
-  "domain": "VOID",
-  "max_power": 4,
-  "result": "doddercraft:dragons_breath_rune"
-}

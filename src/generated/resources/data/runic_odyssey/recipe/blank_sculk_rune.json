@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:clay_ball"
+    },
+    {
+      "item": "runic_odyssey:sculk_dust"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "runic_odyssey:blank_sculk_rune"
+  }
+}

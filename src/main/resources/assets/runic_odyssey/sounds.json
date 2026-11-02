@@ -1,0 +1,20 @@
+{
+  "cast_frost": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "runic_odyssey:cast_frost",
+        "stream": false
+      }
+    ]
+  },
+  "cast_stone": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "runic_odyssey:cast_stone",
+        "stream": false
+      }
+    ]
+  }
+}

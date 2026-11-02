@@ -1,0 +1,8 @@
+{
+  "type": "runic_odyssey:add_item",
+  "item": "runic_odyssey:meditation_rune",
+  "chance": 1.0,
+  "conditions": [
+    { "condition": "neoforge:loot_table_id", "loot_table_id": "minecraft:chests/village/village_temple" }
+  ]
+}

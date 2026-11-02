@@ -1,7 +1,7 @@
 {
   "replace": false,
   "entries": [
-    "doddercraft:meditation_rune_village",
-    "doddercraft:meditation_rune_village_temple"
+    "runic_odyssey:meditation_rune_village",
+    "runic_odyssey:meditation_rune_village_temple"
   ]
 }

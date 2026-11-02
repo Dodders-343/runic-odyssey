@@ -1,6 +1,0 @@
-{
-  "parent": "item/generated",
-  "textures": {
-    "layer0": "doddercraft:item/tide_aquamorph_rune"
-  }
-}

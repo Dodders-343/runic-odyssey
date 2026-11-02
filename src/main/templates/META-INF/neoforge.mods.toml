@@ -36,21 +36,23 @@ displayName="${mod_name}" #mandatory
 #displayURL="https://change.me.to.your.mods.homepage.example.invalid/" #optional
 
 # A file name (in the root of the mod JAR) containing a logo for display
-#logoFile="examplemod.png" #optional
+logoFile="logo.png" #optional
+
+# Pixel art should be scaled with sharp edges rather than smoothed
+logoBlur=false #optional
 
 # A text field displayed in the mod UI
 #credits="" #optional
 
 # The authors of the mod, displayed in the mod UI (optional)
-authors="Owain 'Dodders' Przesmycki-Williams"
+authors="Dodders"
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-Uncover ancient runes that hold incredible power.
+A magic mod that sends you on a journey to storm-lashed heights and sunken temples, to forgotten ruins where old magic still stirs.
+Awaken and master schools of runic power bound to the elemental forces that govern the world.
 
-Journey to storm-lashed heights and sunken temples,to forgotten ruins where old magic still stirs, and awaken schools of runic power bound to the Overworld itself.
-
-Learn to live as one with nature... or bend it to your will.
+Seriously though, you get to do some cool stuff with crafted magic spell runes. There are quite a few of them already!
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
