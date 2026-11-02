@@ -3,9 +3,12 @@ package com.dodsleystudio.runicodyssey.spell.storm_domain;
 import com.dodsleystudio.runicodyssey.spell.common.CastVisualUtil;
 import com.dodsleystudio.runicodyssey.spell.core.Spell;
 import com.dodsleystudio.runicodyssey.spell.core.SpellDomain;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat.Unit;
 import com.dodsleystudio.runicodyssey.util.SoundShapeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.RandomSource;
@@ -18,6 +21,8 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 
 public class CallLightningSpell implements Spell {
     private static final int COST = 2;
@@ -54,7 +59,7 @@ public class CallLightningSpell implements Spell {
             LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level);
             if (lightning != null) {
                 lightning.moveTo(strikePos.getX() + 0.5, strikePos.getY(), strikePos.getZ() + 0.5);
-                lightning.setDamage(BASE_POWER + (power*2));
+                lightning.setDamage(getDamage(power));
                 level.addFreshEntity(lightning);
             }
         }
@@ -98,8 +103,25 @@ public class CallLightningSpell implements Spell {
     }
 
     @Override
+    public List<SpellStat> getStats() {
+        return List.of(
+                SpellStat.of("bolts", Unit.NONE, this::determineStrikeCount),
+                SpellStat.of("damage", Unit.NONE, CallLightningSpell::getDamage),
+                SpellStat.fixed("reach", Unit.BLOCKS, RANGE));
+    }
+
+    @Override
+    public List<Component> getNotes(int minPower, int maxPower) {
+        return List.of(Component.translatable("spell.runic_odyssey.call_lightning_spell.note"));
+    }
+
+    @Override
     public SpellDomain getDomain() {
         return SpellDomain.STORM;
+    }
+
+    private static float getDamage(int power) {
+        return BASE_POWER + (power * 2);
     }
 
     private int determineStrikeCount(int power) {

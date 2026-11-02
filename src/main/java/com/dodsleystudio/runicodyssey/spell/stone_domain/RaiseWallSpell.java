@@ -5,9 +5,12 @@ import com.dodsleystudio.runicodyssey.spell.common.BlockLockerUtil;
 import com.dodsleystudio.runicodyssey.spell.common.CastVisualUtil;
 import com.dodsleystudio.runicodyssey.spell.core.Spell;
 import com.dodsleystudio.runicodyssey.spell.core.SpellDomain;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat.Unit;
 import com.dodsleystudio.runicodyssey.util.SoundShapeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
@@ -16,6 +19,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Vector3f;
+
+import java.util.List;
 
 public class RaiseWallSpell implements Spell {
     private static final int COST = 1;
@@ -69,6 +74,17 @@ public class RaiseWallSpell implements Spell {
     }
 
     @Override
+    public List<SpellStat> getStats() {
+        return List.of(
+                SpellStat.of("width", Unit.BLOCKS, RaiseWallSpell::getLength));
+    }
+
+    @Override
+    public List<Component> getNotes(int minPower, int maxPower) {
+        return List.of(Component.translatable("spell.runic_odyssey.raise_wall_spell.sneak"));
+    }
+
+    @Override
     public SpellDomain getDomain() {
         return SpellDomain.STONE;
     }
@@ -93,7 +109,7 @@ public class RaiseWallSpell implements Spell {
 
     private void buildWallForward(ServerLevel level, Player player, int power, Vec3 origin, Vec3 forward) {
         // Wall will extend n=(1 + power*2) columns straight forward in the player's facing direction
-        for (int w = 0; w <= (1+power*2); w++) {
+        for (int w = 0; w < getLength(power); w++) {
             Vec3 stepVec = origin.add(forward.scale(w));
             BlockPos stepPos = BlockPos.containing(stepVec);
 
@@ -107,6 +123,11 @@ public class RaiseWallSpell implements Spell {
 
             raiseColumn(level, surfacePos, maxColumnHeight, columnDelay);
         }
+    }
+
+    // Columns in the wall, whether side-on (power either side of the middle) or in a line ahead
+    private static int getLength(int power) {
+        return 1 + power * 2;
     }
 
     private boolean isBendable(BlockState state) {

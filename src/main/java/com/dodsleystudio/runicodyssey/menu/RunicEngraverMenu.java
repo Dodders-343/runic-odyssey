@@ -1,11 +1,13 @@
 package com.dodsleystudio.runicodyssey.menu;
 
+import com.dodsleystudio.runicodyssey.RunicOdyssey;
 import com.dodsleystudio.runicodyssey.block.ModBlocks;
 import com.dodsleystudio.runicodyssey.item.items.BlankRuneItem;
 import com.dodsleystudio.runicodyssey.menu.data.RunicEngravingPlan;
 import com.dodsleystudio.runicodyssey.recipe.RunicRecipeCache;
 import com.dodsleystudio.runicodyssey.recipe.data.RunicEngravingRecipe;
 import com.dodsleystudio.runicodyssey.registry.ModDataComponents;
+import com.dodsleystudio.runicodyssey.spell.common.ExperienceCalcUtil;
 import com.dodsleystudio.runicodyssey.spell.core.SpellDomain;
 import com.dodsleystudio.runicodyssey.spell.registry.ModSpellAttachments;
 import com.dodsleystudio.runicodyssey.util.SoundShapeUtil;
@@ -22,13 +24,21 @@ import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
+import java.util.Optional;
+
 public class RunicEngraverMenu extends AbstractContainerMenu {
+    // 15 bits per slot keeps each value positive once it arrives as a signed short
+    private static final int SLOT_BITS = 15;
+    private static final int SLOT_MASK = (1 << SLOT_BITS) - 1;
+
     private final ContainerLevelAccess access;
     private final Player player;
     private final SimpleContainer inputs = new SimpleContainer(2); // 0 = rune, 1 = catalyst
     private final ResultContainer output = new ResultContainer();
     private final DataSlot desiredPowerSlot = DataSlot.standalone();
-    private final DataSlot xpCostSlot = DataSlot.standalone();
+    // The XP cost in points can outgrow one data slot, which only syncs 16 bits, so it is split across two
+    private final DataSlot xpCostLowSlot = DataSlot.standalone();
+    private final DataSlot xpCostHighSlot = DataSlot.standalone();
     private final DataSlot knownDomainsMaskSlot = DataSlot.standalone();
 
     private RunicEngravingRecipe matchedRecipe;
@@ -47,8 +57,9 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
         this.addDataSlot(desiredPowerSlot);
         desiredPowerSlot.set(desiredPower);
 
-        this.addDataSlot(xpCostSlot);
-        xpCostSlot.set(0);
+        this.addDataSlot(xpCostLowSlot);
+        this.addDataSlot(xpCostHighSlot);
+        setSyncedXpCost(0);
 
         // This is so the menu can display the player's known domains (synced client with server)
         this.addDataSlot(knownDomainsMaskSlot);
@@ -93,9 +104,15 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
                 return RunicEngraverMenu.this.canAfford(player);
             }
 
+            // Whole crafts only, e.g. right-clicking 4 Ender Pocket runes takes all 4 rather than 2 of a paid-for craft
+            @Override
+            public Optional<ItemStack> tryRemove(int count, int decrement, Player player) {
+                return super.tryRemove(currentPlan.wholeCraftRunes(count), decrement, player);
+            }
+
             @Override
             public void onTake(Player p, ItemStack stack) {
-                RunicEngraverMenu.this.onCraftTaken(p);
+                RunicEngraverMenu.this.onCraftTaken(p, stack.getCount());
                 super.onTake(p, stack);
             }
         });
@@ -138,20 +155,26 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
             // Result slot: only allow if affordable, and charge/consume exactly like onTake does
             if (matchedRecipe == null || currentPlan.isEmpty() || !canAfford(player)) return ItemStack.EMPTY;
 
-            // Item stack for runes is often 16, output is up to 64. This repeats until all stacks have been moved and separated.
-            boolean movedAny = false;
-            while (!stack.isEmpty()) {
-                boolean moved = this.moveItemStackTo(stack, 3, 39, true);
-                if (!moved) break;
-                movedAny = true;
-            }
-            if (!movedAny) return ItemStack.EMPTY;
+            // Only as many whole crafts as the inventory has room for, so no paid-for rune is left behind
+            int runesPerCraft = currentPlan.runesPerCraft();
+            int movable = Math.min(stack.getCount(), roomInInventory(stack) / runesPerCraft * runesPerCraft);
+            if (movable <= 0) return ItemStack.EMPTY;
 
-            // stack here is the remaining amount in the slot after the partial move
+            // Item stack for runes is often 16, output is up to 64. This repeats until all stacks have been moved and separated.
+            ItemStack moving = stack.split(movable);
+            while (!moving.isEmpty()) {
+                if (!this.moveItemStackTo(moving, 3, 39, true)) break;
+            }
+
+            // Should never happen, since the room was counted first, but nothing paid for is lost if it does
+            if (!moving.isEmpty()) {
+                stack.grow(moving.getCount());
+            }
+
             int movedCount = original.getCount() - stack.getCount();
             if (movedCount <= 0) return ItemStack.EMPTY;
 
-            onCraftTaken(player, movedCount, original.getCount());
+            onCraftTaken(player, movedCount);
 
             // Whatever the player's inventory can't hold stays in the result slot.
             output.setItem(0, stack.isEmpty() ? ItemStack.EMPTY : stack);
@@ -248,11 +271,11 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
             return;
         }
 
-        ItemStack result = new ItemStack(matchedRecipe.result(), currentPlan.runesCraftable());
+        ItemStack result = matchedRecipe.result().copyWithCount(currentPlan.runesCraftable());
         result.set(ModDataComponents.POWER.get(), currentPlan.power());
         output.setItem(0, result);
         desiredPowerSlot.set(currentPlan.power());
-        xpCostSlot.set(currentPlan.totalXpCost());
+        setSyncedXpCost(currentPlan.totalXpPoints());
     }
 
     private void clearOutput() {
@@ -261,20 +284,16 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
         output.setItem(0, ItemStack.EMPTY);
         desiredPower = 1;
         desiredPowerSlot.set(desiredPower);
-        xpCostSlot.set(0);
+        setSyncedXpCost(0);
     }
 
-    private void onCraftTaken(Player taker) {
-        if (matchedRecipe == null || currentPlan.isEmpty()) return;
-        onCraftTaken(taker, currentPlan.runesCraftable(), currentPlan.runesCraftable());
-    }
+    private void onCraftTaken(Player taker, int takenRunes) {
+        if (matchedRecipe == null || currentPlan.isEmpty() || takenRunes <= 0) return;
+        RunicEngravingPlan charged = currentPlan.portionTaken(takenRunes);
 
-    private void onCraftTaken(Player taker, int takenCount, int fullCount) {
-        if (matchedRecipe == null || currentPlan.isEmpty() || takenCount <= 0) return;
-        RunicEngravingPlan charged = currentPlan.portionTaken(takenCount, fullCount);
-
-        if (!taker.getAbilities().instabuild) {
-            taker.giveExperienceLevels(-charged.totalXpCost());
+        if (!taker.getAbilities().instabuild && !ExperienceCalcUtil.spendExperience(taker, charged.totalXpPoints())) {
+            RunicOdyssey.LOGGER.warn("Runic Engraver could not take {} XP from {}; the XP change was cancelled",
+                    charged.totalXpPoints(), taker.getName().getString());
         }
 
         Level level = taker.level();
@@ -282,16 +301,49 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
         level.playSound(null, taker.getX(), taker.getY(), taker.getZ(),
                 matchedRecipe.domain().getCastSound(), SoundSource.PLAYERS, 0.75F, pitch);
 
-        inputs.removeItem(0, Math.min(takenCount, inputs.getItem(0).getCount()));
+        inputs.removeItem(0, Math.min(charged.runesCraftable(), inputs.getItem(0).getCount()));
         inputs.removeItem(1, Math.min(charged.catalystUsed(), inputs.getItem(1).getCount()));
+    }
+
+    // How many of this stack the player's inventory and hotbar could take
+    private int roomInInventory(ItemStack stack) {
+        int room = 0;
+        for (int i = 3; i < 39; i++) {
+            Slot slot = this.slots.get(i);
+            ItemStack existing = slot.getItem();
+            int limit = slot.getMaxStackSize(stack);
+
+            if (existing.isEmpty()) {
+                room += limit;
+            } else if (ItemStack.isSameItemSameComponents(existing, stack)) {
+                room += Math.max(0, limit - existing.getCount());
+            }
+        }
+        return room;
+    }
+
+    // Read from the input slots, which are synced to the client, so the screen can explain the current state
+    public ItemStack runeInput() {
+        return inputs.getItem(0);
+    }
+
+    public ItemStack catalystInput() {
+        return inputs.getItem(1);
     }
 
     public int getSyncedPower() {
         return desiredPowerSlot.get();
     }
 
+    // In XP points
     public int getSyncedXpCost() {
-        return xpCostSlot.get();
+        return (xpCostHighSlot.get() << SLOT_BITS) | xpCostLowSlot.get();
+    }
+
+    private void setSyncedXpCost(int points) {
+        int clamped = Mth.clamp(points, 0, (1 << (SLOT_BITS * 2)) - 1);
+        xpCostLowSlot.set(clamped & SLOT_MASK);
+        xpCostHighSlot.set(clamped >>> SLOT_BITS);
     }
 
     private boolean isServerSide() {
@@ -299,10 +351,10 @@ public class RunicEngraverMenu extends AbstractContainerMenu {
     }
 
     public boolean canAfford(Player player) {
-        int cost = xpCostSlot.get();
+        int cost = getSyncedXpCost();
         if (cost <= 0) return false;
         if (player.getAbilities().instabuild) return true;
-        return player.experienceLevel >= cost;
+        return ExperienceCalcUtil.canSpend(player, cost);
     }
 
     public boolean isInputEmpty() {

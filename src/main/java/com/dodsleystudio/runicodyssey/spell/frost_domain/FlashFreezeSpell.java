@@ -6,6 +6,8 @@ import com.dodsleystudio.runicodyssey.spell.common.ConeAoeUtil;
 import com.dodsleystudio.runicodyssey.spell.common.LoadedChunkUtil;
 import com.dodsleystudio.runicodyssey.spell.core.Spell;
 import com.dodsleystudio.runicodyssey.spell.core.SpellDomain;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat.Unit;
 import com.dodsleystudio.runicodyssey.spell.registry.ModSpellEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -19,11 +21,15 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.List;
+
 public class FlashFreezeSpell implements Spell {
     private static final int COST = 1;
     private static final int COOLDOWN = 10; // Half second cooldown
     private static final int CASTING_TIME = 10;
     private static final double CONE_HALF_ANGLE_DEGREES = 40.0;
+    private static final float DAMAGE_PER_POWER = 1.0F;
+    private static final float WET_DAMAGE_MULTIPLIER = 1.5F;
 
 
     @Override
@@ -31,7 +37,7 @@ public class FlashFreezeSpell implements Spell {
         Vec3 origin = CastVisualUtil.pointOnBody(player, 0.5D);
         Vec3 look = player.getLookAngle();
 
-        double range = 6.0 + power * 0.5;
+        double range = getRange(power);
 
         for (BlockPos pos : ConeAoeUtil.positionsInCone(origin, look, range, CONE_HALF_ANGLE_DEGREES)) {
             applyFrostEffect(level, pos);
@@ -69,8 +75,24 @@ public class FlashFreezeSpell implements Spell {
     }
 
     @Override
+    public List<SpellStat> getStats() {
+        return List.of(
+                SpellStat.of("cone", Unit.BLOCKS, FlashFreezeSpell::getRange),
+                SpellStat.of("damage", Unit.NONE, FlashFreezeSpell::getDamage));
+    }
+
+    @Override
     public SpellDomain getDomain() {
         return SpellDomain.FROST;
+    }
+
+    private static double getRange(int power) {
+        return 6.0 + power * 0.5;
+    }
+
+    // Wet targets take more, see applyFrostEffectToEntity
+    private static float getDamage(int power) {
+        return DAMAGE_PER_POWER * power;
     }
 
     private void applyFrostEffect(ServerLevel level, BlockPos pos) {
@@ -86,13 +108,13 @@ public class FlashFreezeSpell implements Spell {
     private void applyFrostEffectToEntity(ServerLevel level, Player caster, LivingEntity target, int power) {
         if (!target.canFreeze()) return;
 
-        float damage = 1.0F;
+        float damage = getDamage(power);
         int encasementThreshold = 100;
 
         if (target.isInWaterOrRain()) {
             target.addEffect(new MobEffectInstance(ModSpellEffects.FROZEN, 100, 0, false, true, true));
             FrozenTracker.setOwner(target, caster.getUUID());
-            damage += 0.5F;
+            damage *= WET_DAMAGE_MULTIPLIER;
             encasementThreshold = encasementThreshold / 2;
         }
 
@@ -101,7 +123,7 @@ public class FlashFreezeSpell implements Spell {
         int slowAmplifier = Math.min(1 + power / 3, 4);
         target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, slowDuration, slowAmplifier));
 
-        target.hurt(FrostDomainUtil.freezeDamageSource(target, caster), damage * power);
+        target.hurt(FrostDomainUtil.freezeDamageSource(target, caster), damage);
 
         // Power scales freeze buildup: higher power pushes the entity further toward "fully frozen"
         int ticksToAdd = 20 + (power * 15); // power 1 -> 35 ticks, power 8 -> 140 ticks (max freeze threshold for most entities)

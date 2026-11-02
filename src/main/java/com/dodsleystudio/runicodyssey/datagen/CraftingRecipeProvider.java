@@ -1,9 +1,11 @@
 package com.dodsleystudio.runicodyssey.datagen;
 
+import com.dodsleystudio.runicodyssey.RunicOdyssey;
 import com.dodsleystudio.runicodyssey.item.ModItems;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Items;
 
 import java.util.concurrent.CompletableFuture;
@@ -25,6 +27,15 @@ public class CraftingRecipeProvider extends RecipeProvider {
                 .define('C', Items.COPPER_INGOT)
                 .unlockedBy("has_emerald", has(Items.EMERALD))
                 .save(output);
+
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, Items.ECHO_SHARD)
+                .pattern("SSS")
+                .pattern("SAS")
+                .pattern("SSS")
+                .define('S', ModItems.SCULK_DUST)
+                .define('A', Items.AMETHYST_SHARD)
+                .unlockedBy("has_sculk_dust", has(ModItems.SCULK_DUST))
+                .save(output, ResourceLocation.fromNamespaceAndPath(RunicOdyssey.MODID, "echo_shard_from_sculk_dust"));
 
         ShapelessRecipeBuilder.shapeless(RecipeCategory.MISC, ModItems.BLANK_SAGE_RUNE.get())
                 .requires(Items.CLAY_BALL)

@@ -127,7 +127,7 @@ public class FrozenTracker {
 
         if (isEnclosedInIce(entity)) {
             FrostDomainUtil.applyArtificialFreeze(entity, FREEZE_INCREMENT_PER_TICK);
-            entity.addEffect(new MobEffectInstance(ModSpellEffects.FROZEN, 100, 0, false, false, false));
+            entity.addEffect(new MobEffectInstance(ModSpellEffects.FROZEN, 100, 0, true, true, true));
             applyCustomFrozenDamage(entity, state);
         } else {
             entity.removeEffect(ModSpellEffects.FROZEN);

@@ -1,0 +1,13 @@
+{
+  "type": "runic_odyssey:runic_engraving",
+  "base_cost": 2.5,
+  "catalyst": "minecraft:heart_of_the_sea",
+  "catalyst_per_power": 1,
+  "domain": "TIDE",
+  "fixed_power": 9,
+  "max_power": 9,
+  "result": {
+    "count": 1,
+    "id": "runic_odyssey:aquamorph_rune"
+  }
+}

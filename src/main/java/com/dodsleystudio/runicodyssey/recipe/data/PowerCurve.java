@@ -1,5 +1,7 @@
 package com.dodsleystudio.runicodyssey.recipe.data;
 
+import com.dodsleystudio.runicodyssey.config.ModServerConfig;
+import com.dodsleystudio.runicodyssey.spell.common.ExperienceCalcUtil;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
@@ -10,7 +12,7 @@ import net.minecraft.util.Mth;
 import java.util.Optional;
 
 public record PowerCurve(
-        int baseCost,
+        float baseCost,
         int maxPower,
         float powerScaling,
         int catalystPerPower,
@@ -20,7 +22,7 @@ public record PowerCurve(
     // Using MapCodec so that the recipe json files can remain flat and automatically get formatted correctly
     public static final MapCodec<PowerCurve> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
-                    Codec.INT.fieldOf("base_cost").forGetter(PowerCurve::baseCost),
+                    Codec.FLOAT.fieldOf("base_cost").forGetter(PowerCurve::baseCost),
                     Codec.INT.fieldOf("max_power").forGetter(PowerCurve::maxPower),
                     Codec.FLOAT.optionalFieldOf("power_scaling", 1.0F).forGetter(PowerCurve::powerScaling),
                     Codec.INT.fieldOf("catalyst_per_power").forGetter(PowerCurve::catalystPerPower),
@@ -29,7 +31,7 @@ public record PowerCurve(
     );
 
     public static final StreamCodec<net.minecraft.network.FriendlyByteBuf, PowerCurve> STREAM_CODEC = StreamCodec.composite(
-            ByteBufCodecs.VAR_INT, PowerCurve::baseCost,
+            ByteBufCodecs.FLOAT, PowerCurve::baseCost,
             ByteBufCodecs.VAR_INT, PowerCurve::maxPower,
             ByteBufCodecs.FLOAT, PowerCurve::powerScaling,
             ByteBufCodecs.VAR_INT, PowerCurve::catalystPerPower,
@@ -50,7 +52,14 @@ public record PowerCurve(
         return power * catalystPerPower;
     }
 
+    // A rune's cost as a number of levels counted from zero
     public int xpCostFor(int power) {
         return Mth.ceil(baseCost * Math.pow(power, powerScaling));
+    }
+
+    // The same cost as XP points: what it takes to climb from zero to that level, scaled by the server's multiplier
+    public int xpPointsFor(int power) {
+        int points = ExperienceCalcUtil.getExperienceForLevel(xpCostFor(power));
+        return Math.max(1, (int) Math.round(points * ModServerConfig.engravingXpMultiplier()));
     }
 }

@@ -1,9 +1,12 @@
 {
   "type": "runic_odyssey:runic_engraving",
-  "base_cost": 1,
+  "base_cost": 2.0,
   "catalyst": "minecraft:nautilus_shell",
   "catalyst_per_power": 1,
   "domain": "TIDE",
   "max_power": 8,
-  "result": "runic_odyssey:aquamorph_rune"
+  "result": {
+    "count": 1,
+    "id": "runic_odyssey:aquamorph_rune"
+  }
 }

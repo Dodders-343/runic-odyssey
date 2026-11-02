@@ -1,10 +1,13 @@
 {
   "type": "runic_odyssey:runic_engraving",
-  "base_cost": 1,
+  "base_cost": 2.5,
   "catalyst": "minecraft:copper_ingot",
   "catalyst_per_power": 8,
   "domain": "STORM",
   "max_power": 8,
-  "power_scaling": 1.25,
-  "result": "runic_odyssey:call_lightning_rune"
+  "power_scaling": 1.15,
+  "result": {
+    "count": 1,
+    "id": "runic_odyssey:call_lightning_rune"
+  }
 }

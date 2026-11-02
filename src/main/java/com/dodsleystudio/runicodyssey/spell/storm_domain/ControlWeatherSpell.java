@@ -6,14 +6,19 @@ import com.dodsleystudio.runicodyssey.spell.common.CastVisualUtil;
 import com.dodsleystudio.runicodyssey.spell.common.SpellUtil;
 import com.dodsleystudio.runicodyssey.spell.core.Spell;
 import com.dodsleystudio.runicodyssey.spell.core.SpellDomain;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat.Unit;
 import com.dodsleystudio.runicodyssey.util.SoundShapeUtil;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 
 public class ControlWeatherSpell implements Spell {
     private static final int COST = 2;
@@ -73,6 +78,17 @@ public class ControlWeatherSpell implements Spell {
     @Override
     public int getCastingTime(int power) {
         return CASTING_TIME;
+    }
+
+    @Override
+    public List<SpellStat> getStats() {
+        return List.of(
+                SpellStat.of("duration", Unit.DURATION, this::calculateDuration));
+    }
+
+    @Override
+    public List<Component> getNotes(int minPower, int maxPower) {
+        return List.of(Component.translatable("spell.runic_odyssey.control_weather_spell.note"));
     }
 
     @Override

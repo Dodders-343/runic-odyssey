@@ -1,9 +1,12 @@
 {
   "type": "runic_odyssey:runic_engraving",
-  "base_cost": 1,
+  "base_cost": 2.5,
   "catalyst": "minecraft:dragon_breath",
   "catalyst_per_power": 1,
   "domain": "VOID",
   "max_power": 8,
-  "result": "runic_odyssey:dragons_breath_rune"
+  "result": {
+    "count": 1,
+    "id": "runic_odyssey:dragons_breath_rune"
+  }
 }

@@ -119,7 +119,7 @@ public class BubbleTracker {
     }
 
     // === Effect Logic ===
-    private static int getRadius(int amplifier) {
+    public static int getRadius(int amplifier) {
         return BASE_RADIUS + (2 * amplifier);
     }
 

@@ -1,10 +1,13 @@
 {
   "type": "runic_odyssey:runic_engraving",
-  "base_cost": 1,
+  "base_cost": 2.0,
   "catalyst": "minecraft:soul_sand",
-  "catalyst_per_power": 8,
+  "catalyst_per_power": 4,
   "domain": "SCULK",
   "max_power": 8,
   "power_scaling": 1.15,
-  "result": "runic_odyssey:siphon_essence_rune"
+  "result": {
+    "count": 1,
+    "id": "runic_odyssey:siphon_essence_rune"
+  }
 }

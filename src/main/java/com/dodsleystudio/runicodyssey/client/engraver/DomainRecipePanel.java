@@ -2,6 +2,7 @@ package com.dodsleystudio.runicodyssey.client.engraver;
 
 import com.dodsleystudio.runicodyssey.RunicOdyssey;
 import com.dodsleystudio.runicodyssey.recipe.RunicRecipeCache;
+import com.dodsleystudio.runicodyssey.recipe.data.PowerCurve;
 import com.dodsleystudio.runicodyssey.recipe.data.RunicEngravingRecipe;
 import com.dodsleystudio.runicodyssey.registry.ModDataComponents;
 import com.dodsleystudio.runicodyssey.spell.core.Spell;
@@ -62,14 +63,13 @@ public class DomainRecipePanel {
     private static final int LIST_X = 8;
     private static final int LIST_Y = 33;
     private static final int LIST_WIDTH = 97;
-    private static final int ROW_HEIGHT = 14;
-    private static final int VISIBLE_ROWS = 9;
-    private static final float ROW_SCALE = 0.75F;
-    private static final int ITEM_SIZE = 16;
-    private static final int ICON_SIZE = 12;
-    private static final int CATALYST_OFFSET = 20;
-    private static final int NAME_OFFSET = 40;
-    private static final int NAME_WIDTH = (int) ((LIST_WIDTH - 3) / ROW_SCALE) - NAME_OFFSET;
+    private static final int ROW_HEIGHT = 18;
+    private static final int VISIBLE_ROWS = 7; // 7 rows of 18 fill the 127px scroll track, like vanilla's 18px slots
+    private static final int ITEM_SIZE = 16; // full size, since scaling item sprites warps their pixels
+    private static final int CATALYST_OFFSET = 18;
+    private static final int NAME_OFFSET = 38;
+    private static final float NAME_SCALE = 0.75F;
+    private static final int NAME_WIDTH = (int) ((LIST_WIDTH - 3 - NAME_OFFSET) / NAME_SCALE);
     private static final int NAME_COLOUR_FALLBACK = 0xFFFFFF;
     private static final int ROW_HIGHLIGHT = 0x40FFFFFF;
 
@@ -159,22 +159,27 @@ public class DomainRecipePanel {
             }
 
             int rowX = left + LIST_X + 1;
-            int rowY = top + LIST_Y + row * ROW_HEIGHT + (ROW_HEIGHT - ICON_SIZE) / 2;
+            int rowTop = top + LIST_Y + row * ROW_HEIGHT;
+            int itemY = rowTop + (ROW_HEIGHT - ITEM_SIZE) / 2;
 
+            // The engravable rune and then the catalyst used to engrave it, with the least catalyst one rune needs
+            ItemStack rune = recipe.result().copy();
+            graphics.renderItem(rune, rowX, itemY);
+            graphics.renderItemDecorations(font, rune, rowX, itemY);
+            PowerCurve curve = recipe.powerCurve();
+            ItemStack catalyst = new ItemStack(recipe.catalyst(), curve.catalystConsumedFor(curve.lowestPower()));
+            graphics.renderItem(catalyst, rowX + CATALYST_OFFSET, itemY);
+            graphics.renderItemDecorations(font, catalyst, rowX + CATALYST_OFFSET, itemY);
+
+            // Spell name, centred against the row (wraps onto a second line if a future name is too long)
             graphics.pose().pushPose();
-            graphics.pose().translate(rowX, rowY, 0);
-            graphics.pose().scale(ROW_SCALE, ROW_SCALE, 1.0F);
+            graphics.pose().translate(rowX + NAME_OFFSET, rowTop, 0);
+            graphics.pose().scale(NAME_SCALE, NAME_SCALE, 1.0F);
 
-            // The engravable rune and then the catalyst used to engrave it
-            ItemStack rune = new ItemStack(recipe.result());
-            graphics.renderItem(rune, 0, 0);
-            graphics.renderItem(new ItemStack(recipe.catalyst()), CATALYST_OFFSET, 0);
-
-            // Spell name, centred against the icons (wraps onto a second line if a future name is too long)
             List<FormattedCharSequence> lines = font.split(spellName(rune), NAME_WIDTH);
-            int nameY = (ITEM_SIZE - lines.size() * font.lineHeight) / 2 + 1;
+            int nameY = (int) ((ROW_HEIGHT / NAME_SCALE - lines.size() * font.lineHeight) / 2) + 1;
             for (int line = 0; line < lines.size(); line++) {
-                graphics.drawString(font, lines.get(line), NAME_OFFSET, nameY + line * font.lineHeight, nameColour(recipe), true);
+                OutlinedText.draw(graphics, font, lines.get(line), 0, nameY + line * font.lineHeight, nameColour(recipe));
             }
 
             graphics.pose().popPose();
@@ -245,6 +250,18 @@ public class DomainRecipePanel {
         for (Component detail : EngravingRecipeText.details(recipe)) {
             lines.add(detail.copy().withStyle(ChatFormatting.GRAY));
         }
+        lines.add(Component.translatable("container.runic_odyssey.recipe_panel.costs", EngravingRecipeText.perCraft(recipe)));
+        for (Component cost : EngravingRecipeText.levelCosts(recipe, Minecraft.getInstance().player)) {
+            lines.add(cost.copy().withStyle(ChatFormatting.GRAY));
+        }
+
+        // Engraving first, then what the rune does
+        List<Component> description = EngravingRecipeText.spellDescription(recipe);
+        if (!description.isEmpty()) {
+            lines.add(Component.empty());
+            lines.addAll(description);
+        }
+        lines.addAll(EngravingRecipeText.spellStats(recipe));
         return lines;
     }
 

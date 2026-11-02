@@ -4,6 +4,8 @@ import com.dodsleystudio.runicodyssey.spell.common.CastVisualUtil;
 import com.dodsleystudio.runicodyssey.spell.common.SpellUtil;
 import com.dodsleystudio.runicodyssey.spell.core.Spell;
 import com.dodsleystudio.runicodyssey.spell.core.SpellDomain;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat.Unit;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -15,6 +17,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 
 public class SonicBoomSpell implements Spell {
     private static final int COST = 2;
@@ -96,6 +100,13 @@ public class SonicBoomSpell implements Spell {
     @Override
     public int getCastingTime(int power) {
         return CASTING_TIME;
+    }
+
+    @Override
+    public List<SpellStat> getStats() {
+        return List.of(
+                SpellStat.of("length", Unit.BLOCKS, SonicBoomSpell::getRange),
+                SpellStat.of("damage", Unit.NONE, SonicBoomSpell::getDamage));
     }
 
     @Override

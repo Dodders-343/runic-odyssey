@@ -15,6 +15,11 @@ public class AquamorphedEffect extends MobEffect {
         super(MobEffectCategory.BENEFICIAL, 0x1E90FF);
     }
 
+    // The top tier adapts the caster fully, so only the lower ones suffocate them out of water
+    static boolean causesLandsickness(int amplifier) {
+        return amplifier < 2;
+    }
+
     @Override
     public boolean shouldApplyEffectTickThisTick(int duration, int amplifier) {
         return true; // every tick, for a smooth drain/refill rather than stepped
@@ -42,7 +47,7 @@ public class AquamorphedEffect extends MobEffect {
             entity.removeEffect(MobEffects.NIGHT_VISION);
         }
 
-        if (amplifier < 2) {
+        if (causesLandsickness(amplifier)) {
             entity.addEffect(new MobEffectInstance(ModSpellEffects.LANDSICKNESS,60, 0, true, true, true));
         }
 

@@ -7,7 +7,6 @@ import com.dodsleystudio.runicodyssey.recipe.ModRecipeTypes;
 import com.dodsleystudio.runicodyssey.recipe.data.RunicEngravingRecipe;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
-import mezz.jei.api.gui.handlers.IGuiClickableArea;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
@@ -19,7 +18,6 @@ import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeHolder;
 
-import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 
@@ -30,12 +28,6 @@ import java.util.List;
 @JeiPlugin
 public class RunicOdysseyJeiPlugin implements IModPlugin {
     private static final ResourceLocation UID = ResourceLocation.fromNamespaceAndPath(RunicOdyssey.MODID, "jei_plugin");
-
-    // The gap between the engraver's catalyst and output slots, relative to the engraver screen
-    private static final int CLICK_AREA_X = 92;
-    private static final int CLICK_AREA_Y = 38;
-    private static final int CLICK_AREA_WIDTH = 28;
-    private static final int CLICK_AREA_HEIGHT = 21;
 
     @Override
     public ResourceLocation getPluginUid() {
@@ -75,13 +67,6 @@ public class RunicOdysseyJeiPlugin implements IModPlugin {
             @Override
             public List<Rect2i> getGuiExtraAreas(RunicEngraverScreen screen) {
                 return screen.getRecipePanelAreas();
-            }
-
-            // Clicking the arrow between the catalyst and output slots opens the Runic Engraving recipes
-            @Override
-            public Collection<IGuiClickableArea> getGuiClickableAreas(RunicEngraverScreen screen, double mouseX, double mouseY) {
-                return List.of(IGuiClickableArea.createBasic(
-                        CLICK_AREA_X, CLICK_AREA_Y, CLICK_AREA_WIDTH, CLICK_AREA_HEIGHT, RunicEngravingCategory.TYPE));
             }
         });
     }
