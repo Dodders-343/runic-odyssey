@@ -112,6 +112,14 @@ The generated resources in `src/generated/` **are committed**. After changing a 
 
 **JEI in development:** JEI runs in the dev client automatically (the `localRuntime` dependency in `build.gradle`), but it isn't published as a dependency. To check the mod still works without JEI, comment out that `localRuntime` line and run the client.
 
+### Building the jar
+
+```bash
+./gradlew clean build
+```
+
+The jar is written to `build/libs/doddercraft-<version>.jar`, for example `doddercraft-0.1.0.jar`. The version comes from `mod_version` in `gradle.properties`. It runs on Minecraft 1.21.1 with NeoForge 21.1.228 or newer, so drop it in the `mods` folder of a matching instance or server.
+
 ### Testing on a dedicated server
 
 The server runs in its own `run-server/` folder, separate from the client's `run/`, so worlds, config and logs don't collide.
