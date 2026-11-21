@@ -11,6 +11,7 @@ import net.neoforged.neoforge.registries.DeferredItem;
 
 public class ModDefaultComponents {
     private static final String RUNE_SUFFIX = "_rune";
+    private static final int DEFAULT_POWER = 1;
 
     public static void modify(ModifyDefaultComponentsEvent event) {
         modifyRunes(event);
@@ -26,11 +27,14 @@ public class ModDefaultComponents {
             }
         }
 
-        // Each spell rune casts the spell sharing its id, e.g. runic_odyssey:fireball_rune -> runic_odyssey:fireball
+        // Each spell rune casts the spell sharing its id, e.g. runic_odyssey:fireball_rune -> runic_odyssey:fireball.
+        // Runes from anywhere but the engraver (creative, trades, loot, /give) are power 1, and stack with engraved
+        // power 1 runes since a component equal to its default isn't stored
         for (DeferredItem<RuneItem> rune : ModItems.getSpellRunes()) {
             ResourceLocation spellId = spellIdFor(rune.getId());
             event.modify(rune.get(), builder -> builder
-                    .set(ModDataComponents.SPELL.get(), spellId));
+                    .set(ModDataComponents.SPELL.get(), spellId)
+                    .set(ModDataComponents.POWER.get(), DEFAULT_POWER));
         }
     }
 

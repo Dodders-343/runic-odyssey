@@ -6,6 +6,8 @@ import com.dodsleystudio.runicodyssey.spell.common.CastVisualUtil;
 import com.dodsleystudio.runicodyssey.spell.core.Spell;
 import com.dodsleystudio.runicodyssey.spell.core.SpellCastMode;
 import com.dodsleystudio.runicodyssey.spell.core.SpellDomain;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat.Unit;
 import com.dodsleystudio.runicodyssey.spell.registry.ModSpellEffects;
 import com.dodsleystudio.runicodyssey.util.SoundShapeUtil;
 import net.minecraft.core.BlockPos;
@@ -24,6 +26,8 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.PacketDistributor;
 
 import javax.annotation.Nullable;
+
+import java.util.List;
 
 public class NetherShiftSpell implements Spell {
     private static final int COST = 2;
@@ -123,6 +127,17 @@ public class NetherShiftSpell implements Spell {
     }
 
     @Override
+    public List<SpellStat> getStats() {
+        return List.of(
+                SpellStat.of("duration", Unit.DURATION, NetherShiftSpell::getTetherDuration));
+    }
+
+    @Override
+    public List<Component> getNotes(int minPower, int maxPower) {
+        return List.of(Component.translatable("spell.runic_odyssey.nether_shift_spell.note"));
+    }
+
+    @Override
     public SpellDomain getDomain() {
         return SpellDomain.VOID;
     }
@@ -149,12 +164,16 @@ public class NetherShiftSpell implements Spell {
         }
 
 
-        int additionalDuration = (power > 1) ? (BASE_TETHER_DURATION * (power*2)) : 0;
         boolean shifted = TeleportUtil.sendAway(level, target, caster, Level.NETHER, ModSpellEffects.OVERWORLD_TETHER,
-                BASE_TETHER_DURATION + additionalDuration);
+                getTetherDuration(power));
         if (!shifted) {
             notifyNoSafeSpot(caster, target);
         }
+    }
+
+    private static int getTetherDuration(int power) {
+        int additionalDuration = (power > 1) ? (BASE_TETHER_DURATION * (power*2)) : 0;
+        return BASE_TETHER_DURATION + additionalDuration;
     }
 
     private void notifyNoSafeSpot(Player caster, LivingEntity target) {

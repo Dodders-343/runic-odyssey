@@ -4,6 +4,8 @@ import com.dodsleystudio.runicodyssey.spell.common.summon.SummonUtil;
 import com.dodsleystudio.runicodyssey.spell.core.Spell;
 import com.dodsleystudio.runicodyssey.spell.core.SpellCastMode;
 import com.dodsleystudio.runicodyssey.spell.core.SpellDomain;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat.Unit;
 import com.dodsleystudio.runicodyssey.spell.core.SpellTarget;
 import com.dodsleystudio.runicodyssey.spell.registry.ModSpellEntities;
 import net.minecraft.server.level.ServerLevel;
@@ -11,6 +13,8 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 
 public class SummonSnowGolemsSpell implements Spell {
     private static final int COST = 1;
@@ -73,6 +77,14 @@ public class SummonSnowGolemsSpell implements Spell {
     @Override
     public int getCastingTime(int power) {
         return CASTING_TIME + (5 * power);
+    }
+
+    @Override
+    public List<SpellStat> getStats() {
+        return List.of(
+                SpellStat.of("health", Unit.NONE, SummonSnowGolemsSpell::getHealth),
+                SpellStat.of("damage", Unit.NONE, SummonSnowGolemsSpell::getDamage),
+                SpellStat.of("duration", Unit.DURATION, SummonSnowGolemsSpell::getDuration));
     }
 
     @Override

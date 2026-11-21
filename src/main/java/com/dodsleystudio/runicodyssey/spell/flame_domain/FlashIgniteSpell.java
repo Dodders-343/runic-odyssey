@@ -6,6 +6,8 @@ import com.dodsleystudio.runicodyssey.spell.common.ConeAoeUtil;
 import com.dodsleystudio.runicodyssey.spell.common.LoadedChunkUtil;
 import com.dodsleystudio.runicodyssey.spell.core.Spell;
 import com.dodsleystudio.runicodyssey.spell.core.SpellDomain;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat.Unit;
 import com.dodsleystudio.runicodyssey.spell.frost_domain.FrostDomainUtil;
 import com.dodsleystudio.runicodyssey.spell.frost_domain.SpellIceTracker;
 import net.minecraft.core.BlockPos;
@@ -16,6 +18,8 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 
 public class FlashIgniteSpell implements Spell {
     private static final int COST = 1;
@@ -34,7 +38,7 @@ public class FlashIgniteSpell implements Spell {
         Vec3 origin = CastVisualUtil.pointOnBody(player, 0.5D);
         Vec3 look = player.getLookAngle();
 
-        double range = 6.0 + power * 0.5;
+        double range = getRange(power);
         RandomSource random = level.getRandom();
 
         for (BlockPos pos : ConeAoeUtil.positionsInCone(origin, look, range, CONE_HALF_ANGLE_DEGREES)) {
@@ -86,8 +90,28 @@ public class FlashIgniteSpell implements Spell {
     }
 
     @Override
+    public List<SpellStat> getStats() {
+        return List.of(
+                SpellStat.of("cone", Unit.BLOCKS, FlashIgniteSpell::getRange),
+                SpellStat.of("damage", Unit.NONE, FlashIgniteSpell::getDamage),
+                SpellStat.of("burn", Unit.DURATION, power -> getBurnSeconds(power) * 20));
+    }
+
+    @Override
     public SpellDomain getDomain() {
         return SpellDomain.FLAME;
+    }
+
+    private static double getRange(int power) {
+        return 6.0 + power * 0.5;
+    }
+
+    private static float getDamage(int power) {
+        return power;
+    }
+
+    private static int getBurnSeconds(int power) {
+        return BASE_BURN_SECONDS + power;
     }
 
     private boolean ignitePosition(ServerLevel level, Player player, BlockPos pos, BlockState state, RandomSource random) {
@@ -104,7 +128,7 @@ public class FlashIgniteSpell implements Spell {
 
     private void applyIgniteEffectToEntity(Player caster, LivingEntity target, int power) {
         FrostDomainUtil.thawEntity(target);
-        FlameDomainUtil.igniteEntity(target, caster, BASE_BURN_SECONDS + power);
-        target.hurt(FlameDomainUtil.fireDamageSource(target, caster), power);
+        FlameDomainUtil.igniteEntity(target, caster, getBurnSeconds(power));
+        target.hurt(FlameDomainUtil.fireDamageSource(target, caster), getDamage(power));
     }
 }

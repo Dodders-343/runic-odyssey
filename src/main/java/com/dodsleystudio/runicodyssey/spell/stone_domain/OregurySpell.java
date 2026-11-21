@@ -4,6 +4,8 @@ import com.dodsleystudio.runicodyssey.network.OreVisionPacket;
 import com.dodsleystudio.runicodyssey.spell.common.CastVisualUtil;
 import com.dodsleystudio.runicodyssey.spell.core.Spell;
 import com.dodsleystudio.runicodyssey.spell.core.SpellDomain;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat.Unit;
 import com.dodsleystudio.runicodyssey.util.SoundShapeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -65,6 +67,13 @@ public class OregurySpell implements Spell {
     @Override
     public int getCastingTime(int power) {
         return CASTING_TIME;
+    }
+
+    @Override
+    public List<SpellStat> getStats() {
+        return List.of(
+                SpellStat.of("radius", Unit.BLOCKS, OregurySpell::getRadius),
+                SpellStat.fixed("duration", Unit.DURATION, DURATION));
     }
 
     @Override

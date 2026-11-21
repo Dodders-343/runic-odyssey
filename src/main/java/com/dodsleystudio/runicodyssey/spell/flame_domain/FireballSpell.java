@@ -3,11 +3,15 @@ package com.dodsleystudio.runicodyssey.spell.flame_domain;
 import com.dodsleystudio.runicodyssey.spell.common.SpellUtil;
 import com.dodsleystudio.runicodyssey.spell.core.Spell;
 import com.dodsleystudio.runicodyssey.spell.core.SpellDomain;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat.Unit;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.LargeFireball;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 
 public class FireballSpell implements Spell {
     private static final int COST = 2;
@@ -18,7 +22,7 @@ public class FireballSpell implements Spell {
 
     @Override
     public void cast(ServerLevel level, Player player, int power) {
-        int explosionPower = Math.round(BASE_POWER + (power - 1));
+        int explosionPower = getExplosionPower(power);
 
         Vec3 look = player.getLookAngle();
         Vec3 launchVelocity = look.scale(LAUNCH_SPEED);
@@ -56,7 +60,17 @@ public class FireballSpell implements Spell {
     }
 
     @Override
+    public List<SpellStat> getStats() {
+        return List.of(
+                SpellStat.of("strength", Unit.NONE, FireballSpell::getExplosionPower));
+    }
+
+    @Override
     public SpellDomain getDomain() {
         return SpellDomain.FLAME;
+    }
+
+    private static int getExplosionPower(int power) {
+        return Math.round(BASE_POWER + (power - 1));
     }
 }

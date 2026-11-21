@@ -14,7 +14,7 @@ import net.minecraft.world.level.Level;
 public record RunicEngravingRecipe (
         SpellDomain domain,
         Item catalyst,
-        Item result,
+        ItemStack result, // The count is how many runes one craft makes, each from its own blank rune
         PowerCurve powerCurve
 ) implements Recipe<RunicEngravingRecipe.Input> {
 
@@ -26,6 +26,10 @@ public record RunicEngravingRecipe (
         return powerCurve.xpCostFor(power);
     }
 
+    public int xpPointsFor(int power) {
+        return powerCurve.xpPointsFor(power);
+    }
+
     // Not used for actual matching (menu handles that directly via RunicRecipeCache),
     // but required to satisfy Recipe<Input>.
     @Override
@@ -35,7 +39,7 @@ public record RunicEngravingRecipe (
 
     @Override
     public ItemStack assemble(Input input, HolderLookup.Provider registries) {
-        return new ItemStack(result);
+        return result.copy();
     }
 
     @Override
@@ -45,7 +49,7 @@ public record RunicEngravingRecipe (
 
     @Override
     public ItemStack getResultItem(HolderLookup.Provider registries) {
-        return new ItemStack(result);
+        return result.copy();
     }
 
     @Override

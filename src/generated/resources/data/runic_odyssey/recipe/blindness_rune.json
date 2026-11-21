@@ -1,10 +1,12 @@
 {
   "type": "runic_odyssey:runic_engraving",
-  "base_cost": 1,
+  "base_cost": 1.5,
   "catalyst": "minecraft:ink_sac",
   "catalyst_per_power": 1,
   "domain": "SCULK",
   "max_power": 8,
-  "power_scaling": 1.15,
-  "result": "runic_odyssey:blindness_rune"
+  "result": {
+    "count": 1,
+    "id": "runic_odyssey:blindness_rune"
+  }
 }

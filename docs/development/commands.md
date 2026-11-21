@@ -1,4 +1,12 @@
-# Spirituality Commands
+# Debug commands
+
+These require operator permissions (level 2):
+
+- `/domain list | add | remove | reset`: view and change a player's unlocked domains
+- `/spirit …`: view and change Enlightenment and Corruption (see [Spirituality commands](#spirituality-commands) below)
+- `/encase`: encase yourself in Spell Ice (for testing Frozen)
+
+## Spirituality Commands
 
 These commands are intended primarily for testing and debugging the Spirituality system.
 

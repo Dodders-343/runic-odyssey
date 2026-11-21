@@ -3,6 +3,7 @@ package com.dodsleystudio.runicodyssey;
 import com.dodsleystudio.runicodyssey.advancements.ModCriteriaTriggers;
 import com.dodsleystudio.runicodyssey.block.ModBlocks;
 import com.dodsleystudio.runicodyssey.command.ModCommands;
+import com.dodsleystudio.runicodyssey.config.ModServerConfig;
 import com.dodsleystudio.runicodyssey.item.ModDefaultComponents;
 import com.dodsleystudio.runicodyssey.item.ModItems;
 import com.dodsleystudio.runicodyssey.loot.ModLootModifiers;
@@ -16,7 +17,9 @@ import com.dodsleystudio.runicodyssey.spell.registry.ModSpellEntities;
 import com.mojang.logging.LogUtils;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.Mod;
+import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import org.slf4j.Logger;
@@ -26,7 +29,9 @@ public class RunicOdyssey {
     public static final String MODID = "runic_odyssey";
     public static final Logger LOGGER = LogUtils.getLogger();
 
-    public RunicOdyssey(IEventBus modEventBus) {
+    public RunicOdyssey(IEventBus modEventBus, ModContainer modContainer) {
+        modContainer.registerConfig(ModConfig.Type.SERVER, ModServerConfig.SPEC);
+
         // Core content registries
         ModBlocks.register(modEventBus);
         ModItems.register(modEventBus);

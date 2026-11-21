@@ -3,12 +3,16 @@ package com.dodsleystudio.runicodyssey.spell.frost_domain;
 import com.dodsleystudio.runicodyssey.spell.common.SpellUtil;
 import com.dodsleystudio.runicodyssey.spell.core.Spell;
 import com.dodsleystudio.runicodyssey.spell.core.SpellDomain;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat.Unit;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 
 public class FreezingSphereSpell implements Spell {
     private static final int COST = 1;
@@ -21,9 +25,9 @@ public class FreezingSphereSpell implements Spell {
 
     @Override
     public void cast(ServerLevel level, Player player, int power) {
-        double radius = BASE_RADIUS + (power * 0.4);
+        double radius = getRadius(power);
         int freezeIncrement = BASE_FREEZE_INCREMENT + power;
-        int sphereDuration = BASE_DURATION + (power * 20);
+        int sphereDuration = getSphereDuration(power);
 
         Vec3 look = player.getLookAngle();
         FreezingSphereProjectile projectile = new FreezingSphereProjectile(
@@ -59,5 +63,20 @@ public class FreezingSphereSpell implements Spell {
     }
 
     @Override
+    public List<SpellStat> getStats() {
+        return List.of(
+                SpellStat.of("radius", Unit.BLOCKS, FreezingSphereSpell::getRadius),
+                SpellStat.of("duration", Unit.DURATION, FreezingSphereSpell::getSphereDuration));
+    }
+
+    @Override
     public SpellDomain getDomain() { return SpellDomain.FROST; }
+
+    private static double getRadius(int power) {
+        return BASE_RADIUS + (power * 0.4);
+    }
+
+    private static int getSphereDuration(int power) {
+        return BASE_DURATION + (power * 20);
+    }
 }

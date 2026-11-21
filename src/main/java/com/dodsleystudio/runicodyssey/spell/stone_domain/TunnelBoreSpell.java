@@ -3,6 +3,8 @@ package com.dodsleystudio.runicodyssey.spell.stone_domain;
 import com.dodsleystudio.runicodyssey.spell.common.CastVisualUtil;
 import com.dodsleystudio.runicodyssey.spell.core.Spell;
 import com.dodsleystudio.runicodyssey.spell.core.SpellDomain;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat.Unit;
 import com.dodsleystudio.runicodyssey.util.SoundShapeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -83,6 +85,13 @@ public class TunnelBoreSpell implements Spell {
     @Override
     public double getTargetingRange(int power) {
         return RANGE;
+    }
+
+    @Override
+    public List<SpellStat> getStats() {
+        return List.of(
+                SpellStat.of("depth", Unit.BLOCKS, TunnelBoreSpell::calculateDepth),
+                SpellStat.fixed("reach", Unit.BLOCKS, RANGE));
     }
 
     @Override

@@ -4,6 +4,8 @@ import com.dodsleystudio.runicodyssey.spell.common.CastVisualUtil;
 import com.dodsleystudio.runicodyssey.spell.core.Spell;
 import com.dodsleystudio.runicodyssey.spell.core.SpellCastMode;
 import com.dodsleystudio.runicodyssey.spell.core.SpellDomain;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat.Unit;
 import com.dodsleystudio.runicodyssey.spell.registry.ModSpellEffects;
 import com.dodsleystudio.runicodyssey.util.SoundShapeUtil;
 import net.minecraft.core.particles.ParticleTypes;
@@ -13,6 +15,8 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 
 public class MinimorphSpell implements Spell {
     private static final int COST = 1;
@@ -65,15 +69,26 @@ public class MinimorphSpell implements Spell {
     }
 
     @Override
+    public List<SpellStat> getStats() {
+        return List.of(
+                SpellStat.effect(ModSpellEffects.MINIMORPHED, MinimorphSpell::getAmplifier),
+                SpellStat.of("duration", Unit.DURATION, this::calculateDuration));
+    }
+
+    @Override
     public SpellDomain getDomain() {
         return SpellDomain.SAGE;
     }
 
     private void applyEffects(LivingEntity target, int power) {
         int durationCalc = calculateDuration(power);
-        int amplifier = Math.min((power-1)/3, MAX_AMPLIFIER);
+        int amplifier = getAmplifier(power);
 
         target.addEffect(new MobEffectInstance(ModSpellEffects.MINIMORPHED, durationCalc, amplifier, false, false, true));
+    }
+
+    private static int getAmplifier(int power) {
+        return Math.min((power-1)/3, MAX_AMPLIFIER);
     }
 
     private int calculateDuration(int power) {

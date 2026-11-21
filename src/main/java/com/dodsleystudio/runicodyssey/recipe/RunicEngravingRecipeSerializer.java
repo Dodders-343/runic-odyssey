@@ -10,6 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 
 public class RunicEngravingRecipeSerializer implements RecipeSerializer<RunicEngravingRecipe> {
@@ -18,7 +19,7 @@ public class RunicEngravingRecipeSerializer implements RecipeSerializer<RunicEng
             instance.group(
                     SpellDomain.CODEC.fieldOf("domain").forGetter(RunicEngravingRecipe::domain),
                     BuiltInRegistries.ITEM.byNameCodec().fieldOf("catalyst").forGetter(RunicEngravingRecipe::catalyst),
-                    BuiltInRegistries.ITEM.byNameCodec().fieldOf("result").forGetter(RunicEngravingRecipe::result),
+                    ItemStack.STRICT_CODEC.fieldOf("result").forGetter(RunicEngravingRecipe::result),
                     PowerCurve.CODEC.forGetter(RunicEngravingRecipe::powerCurve)
             ).apply(instance, RunicEngravingRecipe::new)
     );
@@ -26,7 +27,7 @@ public class RunicEngravingRecipeSerializer implements RecipeSerializer<RunicEng
     public static final StreamCodec<RegistryFriendlyByteBuf, RunicEngravingRecipe> STREAM_CODEC = StreamCodec.composite(
             SpellDomain.STREAM_CODEC, RunicEngravingRecipe::domain,
             ByteBufCodecs.registry(Registries.ITEM), RunicEngravingRecipe::catalyst,
-            ByteBufCodecs.registry(Registries.ITEM), RunicEngravingRecipe::result,
+            ItemStack.STREAM_CODEC, RunicEngravingRecipe::result,
             PowerCurve.STREAM_CODEC.cast(), RunicEngravingRecipe::powerCurve,
             RunicEngravingRecipe::new
     );

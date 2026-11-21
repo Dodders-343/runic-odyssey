@@ -1,9 +1,12 @@
 {
   "type": "runic_odyssey:runic_engraving",
-  "base_cost": 1,
+  "base_cost": 2.0,
   "catalyst": "minecraft:red_mushroom",
   "catalyst_per_power": 1,
   "domain": "SAGE",
   "max_power": 9,
-  "result": "runic_odyssey:minimorph_rune"
+  "result": {
+    "count": 1,
+    "id": "runic_odyssey:minimorph_rune"
+  }
 }

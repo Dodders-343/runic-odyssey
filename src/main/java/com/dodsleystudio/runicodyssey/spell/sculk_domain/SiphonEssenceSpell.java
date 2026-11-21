@@ -7,6 +7,8 @@ import com.dodsleystudio.runicodyssey.spell.common.SpellUtil;
 import com.dodsleystudio.runicodyssey.spell.core.Spell;
 import com.dodsleystudio.runicodyssey.spell.core.SpellCastMode;
 import com.dodsleystudio.runicodyssey.spell.core.SpellDomain;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat;
+import com.dodsleystudio.runicodyssey.spell.core.SpellStat.Unit;
 import com.dodsleystudio.runicodyssey.spell.registry.ModSpellAttachments;
 import com.dodsleystudio.runicodyssey.util.SoundShapeUtil;
 import net.minecraft.core.particles.ParticleTypes;
@@ -17,6 +19,8 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
 
 public class SiphonEssenceSpell implements Spell {
     private static final int COST = 0;
@@ -108,6 +112,12 @@ public class SiphonEssenceSpell implements Spell {
     @Override
     public double getTargetingRange(int power) {
         return RANGE;
+    }
+
+    @Override
+    public List<SpellStat> getStats() {
+        return List.of(
+                SpellStat.of("levels", Unit.NONE, power -> power));
     }
 
     @Override

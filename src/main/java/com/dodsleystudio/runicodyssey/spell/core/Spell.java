@@ -11,6 +11,8 @@ import net.minecraft.world.entity.player.Player;
 
 import javax.annotation.Nullable;
 
+import java.util.List;
+
 public interface Spell {
     void cast(ServerLevel level, Player player, int power);
 
@@ -68,6 +70,21 @@ public interface Spell {
         ResourceLocation id = ModSpells.getId(this);
         return Component.translatable("spell." + id.getNamespace() + "." + id.getPath() + "_spell")
                 .withStyle(getDomain().getColor());
+    }
+
+    default Component getDescription() {
+        ResourceLocation id = ModSpells.getId(this);
+        return Component.translatable("spell." + id.getNamespace() + "." + id.getPath() + "_spell.description");
+    }
+
+    // Numbers shown in tooltips, e.g. radius or duration.
+    default List<SpellStat> getStats() {
+        return List.of();
+    }
+
+    // Extra lines shown under the stats for the given power range, e.g. limits on where the spell works
+    default List<Component> getNotes(int minPower, int maxPower) {
+        return List.of();
     }
 
     SpellDomain getDomain();

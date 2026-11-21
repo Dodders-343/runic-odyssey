@@ -26,7 +26,7 @@ public class DragonsBreathProjectile extends AbstractHurtingProjectile {
 
     private static final float BASE_START_RADIUS = 3.0F;
     private static final float BASE_MAX_RADIUS = 7.0F;
-    private static final int CLOUD_DURATION = 600;
+    static final int CLOUD_DURATION = 600;
     private static final int BASE_HARM_AMPLIFIER = 0;
     private static final int MAX_HARM_AMPLIFIER = 2;
 
@@ -62,11 +62,20 @@ public class DragonsBreathProjectile extends AbstractHurtingProjectile {
         spawnCloud(level);
     }
 
+    // The radius the cloud grows to by the time it fades
+    static float getMaxRadius(int power) {
+        return BASE_MAX_RADIUS + (power - 1);
+    }
+
+    static int getHarmAmplifier(int power) {
+        return Math.min(BASE_HARM_AMPLIFIER + (power - 1) / 3, MAX_HARM_AMPLIFIER);
+    }
+
     private void spawnCloud(ServerLevel level) {
         List<LivingEntity> nearby = level.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(4.0, 2.0, 4.0));
 
         float bonus = power - 1;
-        int harmAmplifier = Math.min(BASE_HARM_AMPLIFIER + (power - 1) / 3, MAX_HARM_AMPLIFIER);
+        int harmAmplifier = getHarmAmplifier(power);
 
         AreaEffectCloud cloud = new AreaEffectCloud(level, getX(), getY(), getZ());
         if (getOwner() instanceof LivingEntity owner) {
@@ -75,7 +84,7 @@ public class DragonsBreathProjectile extends AbstractHurtingProjectile {
         cloud.setParticle(ParticleTypes.DRAGON_BREATH);
         cloud.setRadius(BASE_START_RADIUS + bonus);
         cloud.setDuration(CLOUD_DURATION);
-        cloud.setRadiusPerTick((BASE_MAX_RADIUS + bonus - cloud.getRadius()) / cloud.getDuration());
+        cloud.setRadiusPerTick((getMaxRadius(power) - cloud.getRadius()) / cloud.getDuration());
         cloud.addEffect(new MobEffectInstance(MobEffects.HARM, 1, harmAmplifier));
 
         for (LivingEntity living : nearby) {
