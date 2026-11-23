@@ -3,32 +3,28 @@ package com.dodsleystudio.runicodyssey.spell.sage_domain.size;
 import com.dodsleystudio.runicodyssey.RunicOdyssey;
 import com.dodsleystudio.runicodyssey.spell.registry.ModSpellEffects;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.TamableAnimal;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.decoration.ArmorStand;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
+import javax.annotation.Nullable;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 
 @EventBusSubscriber(modid = RunicOdyssey.MODID)
@@ -36,9 +32,7 @@ public class MegamorphedTracker {
 
     private static final Map<UUID, MiningState> SESSIONS = new HashMap<>();
 
-    private static final float SWEEP_DAMAGE_RATIO = 0.75f;
     private static final int BREAKER_ID_STRIDE = 200;
-    private static boolean sweeping = false;
     private static boolean areaBreaking = false;
     private static final float PROGRESS_TOLERANCE = 1.0E-4f;
 
@@ -48,10 +42,10 @@ public class MegamorphedTracker {
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
 
-        int radius = miningRadius(player);
+        SizeProfile profile = areaMiningProfile(player);
 
-        // Not megamorphed enough, creative (instant break), or not mining: no session should exist.
-        if (radius <= 0 || player.isCreative() || !player.gameMode.isDestroyingBlock) {
+        // Can't area-mine right now, or not mining: no session should exist.
+        if (profile == null || !player.gameMode.isDestroyingBlock) {
             clearSession(player);
             return;
         }
@@ -60,7 +54,7 @@ public class MegamorphedTracker {
         MiningState session = SESSIONS.get(player.getUUID());
         if (session == null || !session.center.equals(target)) {
             clearSession(player); // target changed, wipe the old cracks before starting fresh
-            session = startSession(player, target, radius);
+            session = startSession(player, target, profile);
             SESSIONS.put(player.getUUID(), session);
         }
 
@@ -69,12 +63,15 @@ public class MegamorphedTracker {
         session.centerProgress = Math.min(1.0f,
                 session.centerProgress + level.getBlockState(target).getDestroyProgress(player, level, target));
 
-        // Drop neighbours that someone else already broke so we never try to break air.
+        // Drop neighbours that someone else already broke so we never try to break air. The gap they leave still
+        // joins the blocks beyond them to the crater.
+        Set<BlockPos> openAir = session.openAir;
         session.neighbours.entrySet().removeIf(entry -> {
             if (!level.getBlockState(entry.getKey()).isAir()) return false;
             if (entry.getValue().lastStage >= 0) {
                 level.destroyBlockProgress(entry.getValue().breakerId, entry.getKey(), -1);
             }
+            openAir.add(entry.getKey());
             return true;
         });
 
@@ -117,6 +114,11 @@ public class MegamorphedTracker {
         float centerDone = Math.min(1.0f, session.centerProgress
                 + level.getBlockState(session.center).getDestroyProgress(player, level, session.center));
 
+        // Neighbours are stored nearest first, so each one's inward faces are settled before it is checked. One that
+        // fell behind, like an ore among stone, stays and cuts off anything that only joined the crater through it.
+        Set<BlockPos> open = new HashSet<>(session.openAir);
+        open.add(session.center);
+
         areaBreaking = true;
         try {
             for (Map.Entry<BlockPos, Neighbour> entry : session.neighbours.entrySet()) {
@@ -128,12 +130,15 @@ public class MegamorphedTracker {
                 }
 
                 BlockState state = level.getBlockState(pos);
-                if (state.isAir()) continue;
+                if (state.isAir()) {
+                    open.add(pos);
+                    continue;
+                }
 
                 float done = Math.min(1.0f, neighbour.progress + state.getDestroyProgress(player, level, pos));
-                if (done >= centerDone - PROGRESS_TOLERANCE) {
-                    // Handles harvest rules (wrong tool = no drops), tool durability, and protection checks.
-                    player.gameMode.destroyBlock(pos);
+                // destroyBlock handles harvest rules (wrong tool = no drops), tool durability, and protection checks.
+                if (done >= centerDone - PROGRESS_TOLERANCE && touchesOpen(open, pos) && player.gameMode.destroyBlock(pos)) {
+                    open.add(pos);
                 }
             }
         } finally {
@@ -144,18 +149,23 @@ public class MegamorphedTracker {
     // A block that breaks the moment it is hit never starts a mining session, so its neighbours are checked here:
     // any that would also break in a single hit go with it.
     private static void breakInstantly(ServerPlayer player, ServerLevel level, BlockPos center) {
-        int radius = miningRadius(player);
-        if (radius <= 0 || player.isCreative()) return;
+        SizeProfile profile = areaMiningProfile(player);
+        if (profile == null) return;
 
         float centerStep = level.getBlockState(center).getDestroyProgress(player, level, center);
         if (centerStep < 1.0f) return;
 
+        Crater crater = planCrater(level, center, profile);
+        Set<BlockPos> open = new HashSet<>(crater.openAir());
+        open.add(center);
+
         areaBreaking = true;
         try {
-            for (BlockPos pos : collectNeighbours(level, center, radius)) {
+            for (BlockPos pos : crater.blocks()) {
                 BlockState state = level.getBlockState(pos);
-                if (state.getDestroyProgress(player, level, pos) >= 1.0f - PROGRESS_TOLERANCE) {
-                    player.gameMode.destroyBlock(pos);
+                if (state.getDestroyProgress(player, level, pos) >= 1.0f - PROGRESS_TOLERANCE
+                        && touchesOpen(open, pos) && player.gameMode.destroyBlock(pos)) {
+                    open.add(pos);
                 }
             }
         } finally {
@@ -191,31 +201,77 @@ public class MegamorphedTracker {
         SESSIONS.remove(event.getEntity().getUUID());
     }
 
-    private static int miningRadius(ServerPlayer player) {
+    // Null when the player can't area-mine: not Megamorphed enough, sneaking (mines a single block, like vanilla),
+    // or in creative (breaks instantly anyway)
+    @Nullable
+    private static SizeProfile areaMiningProfile(ServerPlayer player) {
         SizeProfile profile = SizeProfile.of(player.getEffect(ModSpellEffects.MEGAMORPHED));
-        return profile == null ? 0 : profile.miningRadius();
+        if (profile == null || profile.miningRadius() <= 0) return null;
+        if (player.isShiftKeyDown() || player.isCreative()) return null;
+        return profile;
     }
 
-    private static List<BlockPos> collectNeighbours(ServerLevel level, BlockPos center, int radius) {
-        List<BlockPos> neighbours = new ArrayList<>();
-        for (BlockPos pos : BlockPos.withinManhattan(center, radius, radius, radius)) {
-            if (pos.equals(center)) continue;
+    // A cube around the target. Everything inside its outer shell breaks, and each outer shell block breaks by chance,
+    // roughening the edge. A block is only chosen if one of its faces touches the crater: the target, a block already
+    // chosen, or air already joined to them. Working nearest first means a block's inward neighbours are always
+    // decided before it is.
+    private static Crater planCrater(ServerLevel level, BlockPos center, SizeProfile profile) {
+        int radius = profile.miningRadius();
+        RandomSource random = level.getRandom();
+
+        List<BlockPos> cube = new ArrayList<>();
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-radius, -radius, -radius), center.offset(radius, radius, radius))) {
+            if (!pos.equals(center)) cube.add(pos.immutable());
+        }
+        cube.sort(Comparator.comparingInt(pos -> pos.distManhattan(center)));
+
+        Set<BlockPos> open = new HashSet<>();
+        open.add(center);
+        List<BlockPos> blocks = new ArrayList<>();
+        Set<BlockPos> openAir = new HashSet<>();
+
+        for (BlockPos pos : cube) {
+            if (!touchesOpen(open, pos)) continue;
+            boolean outerShell = chessboardDistance(pos, center) == radius;
 
             BlockState state = level.getBlockState(pos);
-            if (state.isAir()) continue;
+            if (state.isAir()) {
+                // Existing gaps inside the cube are part of the crater; ones on the outer shell are left outside it
+                if (!outerShell) {
+                    open.add(pos);
+                    openAir.add(pos);
+                }
+                continue;
+            }
             if (state.getDestroySpeed(level, pos) < 0) continue;  // bedrock, barriers, etc.
             if (level.getBlockEntity(pos) != null) continue;      // chests, spawners, etc.
+            if (outerShell && random.nextFloat() >= profile.outerBreakChance()) continue;
 
-            neighbours.add(pos.immutable());
+            open.add(pos);
+            blocks.add(pos);
         }
-        return neighbours;
+        return new Crater(blocks, openAir);
     }
 
-    private static MiningState startSession(ServerPlayer player, BlockPos center, int radius) {
+    private static boolean touchesOpen(Set<BlockPos> open, BlockPos pos) {
+        for (Direction direction : Direction.values()) {
+            if (open.contains(pos.relative(direction))) return true;
+        }
+        return false;
+    }
+
+    private static int chessboardDistance(BlockPos a, BlockPos b) {
+        return Math.max(Math.abs(a.getX() - b.getX()), Math.max(Math.abs(a.getY() - b.getY()), Math.abs(a.getZ() - b.getZ())));
+    }
+
+    private static MiningState startSession(ServerPlayer player, BlockPos center, SizeProfile profile) {
         MiningState session = new MiningState(center);
 
+        Crater crater = planCrater(player.serverLevel(), center, profile);
+        session.openAir.addAll(crater.openAir());
+
         int index = 0;
-        for (BlockPos pos : collectNeighbours(player.serverLevel(), center, radius)) {
+        for (BlockPos pos : crater.blocks()) {
             // Negative so it can never collide with a real entity's crack id; unique per neighbour.
             int breakerId = -(player.getId() * BREAKER_ID_STRIDE + index + 1);
             session.neighbours.put(pos, new Neighbour(breakerId));
@@ -236,58 +292,18 @@ public class MegamorphedTracker {
         }
     }
 
-    // === Sweep attack ===
-
-    @SubscribeEvent
-    public static void onAttackSweep(LivingDamageEvent.Post event) {
-        if (sweeping) return; // the sweep's own hits must not sweep again
-
-        DamageSource source = event.getSource();
-        if (!source.is(DamageTypes.PLAYER_ATTACK)) return;
-        if (!(source.getEntity() instanceof ServerPlayer player)) return;
-        if (!player.hasEffect(ModSpellEffects.MEGAMORPHED)) return;
-
-        LivingEntity target = event.getEntity();
-        ServerLevel level = player.serverLevel();
-
-        float sweepDamage = 1.0f + SWEEP_DAMAGE_RATIO * event.getNewDamage();
-        float sweepKnockback = 0.4f + 0.5f * (float) player.getAttributeValue(Attributes.ATTACK_KNOCKBACK);
-        double scale = player.getScale();
-        double reach = player.entityInteractionRange();
-        AABB area = target.getBoundingBox().inflate(scale, 0.25 * scale, scale);
-
-        double yawRad = player.getYRot() * (Math.PI / 180.0);
-
-        sweeping = true;
-        try {
-            for (LivingEntity other : level.getEntitiesOfClass(LivingEntity.class, area)) {
-                if (other == player || other == target) continue;
-                if (player.isAlliedTo(other)) continue;
-                if (other instanceof ArmorStand stand && stand.isMarker()) continue;
-                if (other instanceof TamableAnimal pet && pet.isOwnedBy(player)) continue;
-                if (player.distanceToSqr(other) >= reach * reach) continue;
-
-                other.knockback(sweepKnockback, Mth.sin((float) yawRad), -Mth.cos((float) yawRad));
-                other.hurt(player.damageSources().playerAttack(player), sweepDamage);
-            }
-        } finally {
-            sweeping = false;
-        }
-
-        level.playSound(null, player.getX(), player.getY(), player.getZ(),
-                SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0f, 1.0f);
-        player.sweepAttack();
-    }
-
     // === Session data ===
 
     private static class MiningState {
         final BlockPos center;
-        final Map<BlockPos, Neighbour> neighbours = new HashMap<>();
+        final Map<BlockPos, Neighbour> neighbours = new LinkedHashMap<>(); // nearest first, as planned
+        final Set<BlockPos> openAir = new HashSet<>();
         float centerProgress;
 
         MiningState(BlockPos center) { this.center = center; }
     }
+
+    private record Crater(List<BlockPos> blocks, Set<BlockPos> openAir) {}
 
     private static class Neighbour {
         final int breakerId;

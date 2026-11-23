@@ -1,6 +1,13 @@
 package com.dodsleystudio.runicodyssey.spell.common;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.EnchantedItemInUse;
+import net.minecraft.world.item.enchantment.EnchantmentEffectComponents;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+
+import java.util.Optional;
 
 public class ExperienceCalcUtil {
     // Total XP points needed to REACH a given level from zero
@@ -62,5 +69,25 @@ public class ExperienceCalcUtil {
     public static double getLevelsSpent(Player player, int points) {
         int total = getTotalExperience(player);
         return getLevelsForExperience(total) - getLevelsForExperience(Math.max(0, total - points));
+    }
+
+    // Spends points repairing the player's damaged Mending items first, exactly as an XP orb would, and returns what's
+    // left over. Each pass repairs one random item; leftover points move on to the next.
+    public static int repairWithExperience(ServerPlayer player, int points) {
+        Optional<EnchantedItemInUse> mending = EnchantmentHelper.getRandomItemWith(
+                EnchantmentEffectComponents.REPAIR_WITH_XP, player, ItemStack::isDamaged);
+        if (mending.isEmpty()) return points;
+
+        ItemStack stack = mending.get().itemStack();
+        int repairable = EnchantmentHelper.modifyDurabilityToRepairFromXp(player.serverLevel(), stack,
+                (int) (points * stack.getXpRepairRatio()));
+        int repaired = Math.min(repairable, stack.getDamageValue());
+        stack.setDamageValue(stack.getDamageValue() - repaired);
+
+        if (repaired > 0) {
+            int left = points - repaired * points / repairable;
+            if (left > 0) return repairWithExperience(player, left);
+        }
+        return 0;
     }
 }

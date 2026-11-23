@@ -64,6 +64,11 @@ public class SpellUtil {
 
     // Unlike findTargetEntity this is a real ray: an entity behind a wall can't be hit, and failing to hit anything is null
     public static @Nullable SpellTarget findTarget(Player player, double range) {
+        return findTarget(player, range, true);
+    }
+
+    // With hitEntities false the ray passes through living entities and only ever lands on a block
+    public static @Nullable SpellTarget findTarget(Player player, double range, boolean hitEntities) {
         Vec3 eyePos = player.getEyePosition();
         Vec3 look = player.getLookAngle();
         Vec3 end = eyePos.add(look.scale(range));
@@ -74,7 +79,7 @@ public class SpellUtil {
                 ? range * range
                 : eyePos.distanceToSqr(blockHit.getLocation());
 
-        EntityHitResult entityHit = ProjectileUtil.getEntityHitResult(
+        EntityHitResult entityHit = !hitEntities ? null : ProjectileUtil.getEntityHitResult(
                 player,
                 eyePos,
                 end,

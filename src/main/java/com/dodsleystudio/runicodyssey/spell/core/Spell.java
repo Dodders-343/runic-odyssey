@@ -49,6 +49,12 @@ public interface Spell {
         return getPrimaryCastMode();
     }
 
+    // Whether a ray-targeted spell can land on a living entity. Spells that only want the block the player is looking
+    // at override this to let the ray pass through entities.
+    default boolean rayHitsEntities() {
+        return true;
+    }
+
     int getCost(int power);
 
     int getCooldown(int power);

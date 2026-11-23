@@ -20,6 +20,11 @@ public class VoidUnlock implements DomainUnlock {
 
     @Override
     public boolean isAttemptable(ServerLevel level, ServerPlayer player) {
+        // Anywhere in the End itself, or the stronghold that leads there
+        if (level.dimension() == Level.END) {
+            return true;
+        }
+
         if (level.dimension() != Level.OVERWORLD) {
             return false;
         }

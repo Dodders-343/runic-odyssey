@@ -1,10 +1,14 @@
 package com.dodsleystudio.runicodyssey.spell.storm_domain;
 
+import com.dodsleystudio.runicodyssey.particle.ParticleShapeUtil;
 import com.dodsleystudio.runicodyssey.spell.common.CastVisualUtil;
 import com.dodsleystudio.runicodyssey.spell.core.Spell;
+import com.dodsleystudio.runicodyssey.spell.core.SpellCastMode;
+import com.dodsleystudio.runicodyssey.spell.core.SpellCastState;
 import com.dodsleystudio.runicodyssey.spell.core.SpellDomain;
 import com.dodsleystudio.runicodyssey.spell.core.SpellStat;
 import com.dodsleystudio.runicodyssey.spell.core.SpellStat.Unit;
+import com.dodsleystudio.runicodyssey.spell.core.SpellTarget;
 import com.dodsleystudio.runicodyssey.util.SoundShapeUtil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -18,8 +22,6 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.List;
@@ -31,23 +33,25 @@ public class CallLightningSpell implements Spell {
     private static final double RANGE = 150.0D;
     private static final int RADIUS = 4;
     private static final float BASE_POWER = 5.0F;
+    private static final int SPARK_INTERVAL_TICKS = 2;
+    private static final int SPARK_MARGIN = 1; // blocks the sparks reach past where bolts can land
+    private static final float BASE_SPARKS = 2.0F;
+    private static final float SPARKS_AT_FULL_CHARGE = 8.0F;
+    private static final float STORM_SPARK_MULTIPLIER = 2.0F;
 
     @Override
     public void cast(ServerLevel level, Player player, int power) {
-        HitResult hit = player.pick(RANGE, 1.0F, false);
+        // Ray cast only
+    }
 
-        if (hit.getType() != HitResult.Type.BLOCK) {
-            return; // nothing in range, spell fizzles
-        }
-
-        BlockPos center = ((BlockHitResult) hit).getBlockPos();
+    @Override
+    public void castAtTarget(ServerLevel level, Player caster, SpellTarget target, int power) {
+        BlockPos center = BlockPos.containing(target.location());
         RandomSource random = level.getRandom();
 
-        // Increase the power of the lightning by ~50% in a thunderstorm
-        power = level.isThundering() ? Math.round(power * 1.5f) : power;
-
-        int strikeCount = determineStrikeCount(power);
-        int strikeRadius = Math.max(RADIUS - strikeCount, 1);
+        int stormPower = getStormPower(level, power);
+        int strikeCount = determineStrikeCount(stormPower);
+        int strikeRadius = getStrikeRadius(stormPower);
 
         for (int i = 0; i < strikeCount; i++) {
             int offsetX = random.nextInt(strikeRadius * 2 + 1) - strikeRadius;
@@ -59,7 +63,7 @@ public class CallLightningSpell implements Spell {
             LightningBolt lightning = EntityType.LIGHTNING_BOLT.create(level);
             if (lightning != null) {
                 lightning.moveTo(strikePos.getX() + 0.5, strikePos.getY(), strikePos.getZ() + 0.5);
-                lightning.setDamage(getDamage(power));
+                lightning.setDamage(getDamage(stormPower));
                 level.addFreshEntity(lightning);
             }
         }
@@ -73,6 +77,21 @@ public class CallLightningSpell implements Spell {
 
         int elapsedTicks = getCastingTime(power) - remainingUseDuration;
         SoundShapeUtil.risingOverTime(level, SoundEvents.LIGHTNING_BOLT_THUNDER, handPosition, elapsedTicks, progress);
+
+        SpellTarget point = SpellCastState.getPoint(caster);
+        if (point != null && elapsedTicks % SPARK_INTERVAL_TICKS == 0) {
+            int sparkRadius = getStrikeRadius(getStormPower(level, power)) + SPARK_MARGIN;
+            float sparks = (BASE_SPARKS + progress * SPARKS_AT_FULL_CHARGE) * (level.isThundering() ? STORM_SPARK_MULTIPLIER : 1.0F);
+
+            // Lifted so most of the sphere sits above the ground
+            ParticleShapeUtil.ambientSphereAt(level, point.location().add(0, sparkRadius * 0.5D, 0), sparkRadius,
+                    Math.round(sparks), ParticleTypes.ELECTRIC_SPARK);
+        }
+    }
+
+    @Override
+    public SpellCastMode getPrimaryCastMode() {
+        return SpellCastMode.TARGET_RAY;
     }
 
     @Override
@@ -122,6 +141,16 @@ public class CallLightningSpell implements Spell {
 
     private static float getDamage(int power) {
         return BASE_POWER + (power * 2);
+    }
+
+    // Increase the power of the lightning by ~50% in a thunderstorm
+    private static int getStormPower(ServerLevel level, int power) {
+        return level.isThundering() ? Math.round(power * 1.5f) : power;
+    }
+
+    // More bolts land closer together
+    private int getStrikeRadius(int stormPower) {
+        return Math.max(RADIUS - determineStrikeCount(stormPower), 1);
     }
 
     private int determineStrikeCount(int power) {

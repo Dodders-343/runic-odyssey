@@ -21,6 +21,7 @@ public final class SizeModifierUtil {
             new Scaled(Attributes.MOVEMENT_SPEED, id("size_speed"), SizeProfile::speed),
             new Scaled(Attributes.BLOCK_INTERACTION_RANGE, id("size_block_reach"), SizeProfile::reach),
             new Scaled(Attributes.ENTITY_INTERACTION_RANGE, id("size_entity_reach"), SizeProfile::reach),
+            new Scaled(Attributes.ATTACK_DAMAGE, id("size_attack_damage"), SizeProfile::attackDamage),
             new Scaled(Attributes.GRAVITY, id("size_gravity"), SizeProfile::gravity),
             new Scaled(Attributes.JUMP_STRENGTH, id("size_jump"), SizeProfile::jump),
             new Scaled(Attributes.FALL_DAMAGE_MULTIPLIER, id("size_fall_damage"), SizeProfile::fallDamage)
@@ -29,7 +30,8 @@ public final class SizeModifierUtil {
     private record Flat(Holder<Attribute> attribute, ResourceLocation id, ToDoubleFunction<SizeProfile> value) {}
 
     private static final List<Flat> FLAT = List.of(
-            new Flat(Attributes.ATTACK_KNOCKBACK, id("size_attack_knockback"), SizeProfile::knockback),
+            // Only Megamorph's bonus: Minimorph's negative knockback is a multiplier, applied in MinimorphedEvents
+            new Flat(Attributes.ATTACK_KNOCKBACK, id("size_attack_knockback"), profile -> Math.max(0.0, profile.knockback())),
             new Flat(Attributes.STEP_HEIGHT, id("size_step_height"), SizeProfile::stepBonus)
     );
 

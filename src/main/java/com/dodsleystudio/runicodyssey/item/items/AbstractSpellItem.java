@@ -70,7 +70,7 @@ public abstract class AbstractSpellItem extends Item {
 
             SpellCastState.setTarget(player, target);
         } else if (mode == SpellCastMode.TARGET_RAY) {
-            SpellTarget hit = SpellUtil.findTarget(player, SpellUtil.determineTargetingRange(spell, power));
+            SpellTarget hit = SpellUtil.findTarget(player, SpellUtil.determineTargetingRange(spell, power), spell.rayHitsEntities());
 
             if (hit == null) {
                 SpellCastState.clear(player);
