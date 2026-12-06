@@ -24,5 +24,11 @@ public class ModNetworking {
                 OreVisionPacket.STREAM_CODEC,
                 OreVisionPacket::handle
         );
+
+        registrar.playToServer(
+                MegamorphSwingPacket.TYPE,
+                MegamorphSwingPacket.STREAM_CODEC,
+                MegamorphSwingPacket::handle
+        );
     }
 }

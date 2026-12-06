@@ -105,7 +105,7 @@ public class SphereAoeUtil {
         return inside / (double) (samplesPerAxis * samplesPerAxis * samplesPerAxis);
     }
 
-    private static double distanceSqrToBox(AABB box, Vec3 point) {
+    public static double distanceSqrToBox(AABB box, Vec3 point) {
         double dx = Math.max(Math.max(box.minX - point.x, 0.0), point.x - box.maxX);
         double dy = Math.max(Math.max(box.minY - point.y, 0.0), point.y - box.maxY);
         double dz = Math.max(Math.max(box.minZ - point.z, 0.0), point.z - box.maxZ);

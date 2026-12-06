@@ -15,6 +15,8 @@ spell/
   sage_domain/unlocks/    Meditation's domain unlocks: one DomainUnlock class per domain
   sage_domain/size/       Minimorph and Megamorph's size system: per-tier numbers (SizeProfile), attribute
                           modifiers, eased transitions, and the events that react to being big or small
+  sage_domain/plant_growth/  Plant Growth's lingering sphere: its state and tracker, plus the helpers that
+                          act on the blocks and animals inside it
 item/                     Wand, runes, blank runes, ModItems, default item components
 block/                    Runic Engraver and Spell Air blocks
 menu/                     Runic Engraver menu and engraving plan (costs for the chosen power)

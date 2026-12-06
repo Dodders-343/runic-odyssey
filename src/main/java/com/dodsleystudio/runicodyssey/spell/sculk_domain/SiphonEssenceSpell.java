@@ -13,6 +13,7 @@ import com.dodsleystudio.runicodyssey.spell.registry.ModSpellAttachments;
 import com.dodsleystudio.runicodyssey.util.SoundShapeUtil;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
@@ -36,11 +37,6 @@ public class SiphonEssenceSpell implements Spell {
 
     @Override
     public void castOnEntity(ServerLevel level, Player caster, LivingEntity target, int power) {
-        int levelBeforeDrain = 0;
-        if (target instanceof Player player) {
-            levelBeforeDrain = player.experienceLevel;
-        }
-
         int drained = drainExperience(target, power);
         DamageSource indirectMagicFromCaster = level.damageSources().indirectMagic(caster, caster);
 
@@ -48,17 +44,9 @@ public class SiphonEssenceSpell implements Spell {
             float damage = drained * 2.0f;
             target.hurt(indirectMagicFromCaster, damage);
 
-            if (target instanceof Player) {
-                int levelAfterDrain = levelBeforeDrain - Math.min(levelBeforeDrain, power);
-                int expDrained = ExperienceCalcUtil.getExperienceBetweenLevels(levelAfterDrain, levelBeforeDrain);
-
-                int actualGained = Math.max(1, expDrained / 2);
-                grantExperiencePoints(caster, actualGained);
-            } else {
-                int expDrained = ExperienceCalcUtil.getExperienceForLevel(drained);
-                int actualGained = Math.max(1, expDrained / 2);
-                grantExperiencePoints(caster, actualGained);
-            }
+            int expDrained = ExperienceCalcUtil.getExperienceForLevel(drained);
+            int actualGained = Math.max(1, expDrained / 2);
+            grantExperiencePoints(caster, actualGained);
 
         } else {
             target.hurt(indirectMagicFromCaster, power * 3.0f);
@@ -126,13 +114,15 @@ public class SiphonEssenceSpell implements Spell {
     }
 
     private int drainExperience(LivingEntity target, int amount) {
-        // Players -> drain XP levels directly
+        // Players -> drain the points of that many levels counted from zero, the same as essence, so a high-level
+        // player loses no more than a low-level one. Only whole levels they can cover are taken.
         if (target instanceof Player player) {
-            int drained = Math.min(player.experienceLevel, amount);
+            int affordable = (int) ExperienceCalcUtil.getLevelsForExperience(ExperienceCalcUtil.getTotalExperience(player));
+            int drained = Math.min(affordable, amount);
 
             if (drained <= 0) { return 0; }
 
-            player.giveExperienceLevels(-drained);
+            ExperienceCalcUtil.spendExperience(player, ExperienceCalcUtil.getExperienceForLevel(drained));
 
             return drained;
         }
@@ -142,9 +132,13 @@ public class SiphonEssenceSpell implements Spell {
         return data.removeEssence(amount);
     }
 
+    // Mending items are repaired first, as with XP orbs, and only the rest reaches the XP bar
     private void grantExperiencePoints(Player player, int amount) {
         if (amount > 0) {
-            player.giveExperiencePoints(amount);
+            int left = player instanceof ServerPlayer serverPlayer
+                    ? ExperienceCalcUtil.repairWithExperience(serverPlayer, amount)
+                    : amount;
+            player.giveExperiencePoints(left);
             player.level().playSound(null, player.blockPosition(),
                     SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.7F, 0.45F + (player.getRandom().nextFloat() * 0.1F));
         }
