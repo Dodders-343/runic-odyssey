@@ -42,7 +42,7 @@ logoFile="logo.png" #optional
 logoBlur=false #optional
 
 # A text field displayed in the mod UI
-#credits="" #optional
+credits="Some of the art by Rhys Williams" #optional
 
 # The authors of the mod, displayed in the mod UI (optional)
 authors="Owain 'Dodders' Przesmycki-Williams"
