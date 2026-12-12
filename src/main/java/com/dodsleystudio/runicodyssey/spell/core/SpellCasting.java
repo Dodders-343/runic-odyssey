@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 
 public class SpellCasting {
     public static boolean tryCast(Spell spell, ServerLevel level, Player player, int cost, int power) {
-        if(!canCast(spell, level, player, null, cost)) {
+        if(!canCast(spell, level, player, null, null, cost)) {
             return false;
         }
 
@@ -27,7 +27,7 @@ public class SpellCasting {
     }
 
     public static boolean tryCastOnEntity(Spell spell, ServerLevel level, Player player, LivingEntity target, int cost, int power) {
-        if(!canCast(spell, level, player, target, cost)) {
+        if(!canCast(spell, level, player, target, null, cost)) {
             return false;
         }
 
@@ -41,7 +41,7 @@ public class SpellCasting {
     }
 
     public static boolean tryCastAtTarget(Spell spell, ServerLevel level, Player player, SpellTarget target, int cost, int power) {
-        if (!canCast(spell, level, player, target.entity(), cost)) {
+        if (!canCast(spell, level, player, target.entity(), target, cost)) {
             return false;
         }
 
@@ -54,13 +54,14 @@ public class SpellCasting {
         return true;
     }
 
-    public static boolean canCast(Spell spell, ServerLevel level, Player player, @Nullable LivingEntity target, int cost) {
+    public static boolean canCast(Spell spell, ServerLevel level, Player player, @Nullable LivingEntity target,
+                                  @Nullable SpellTarget point, int cost) {
         if (!spell.canCastIn(level)) {
             player.displayClientMessage(Component.translatable("message.runic_odyssey.cannot_cast_in_dimension"), true);
             return false;
         }
 
-        Component blockedReason = spell.getCastBlockedReason(player, target);
+        Component blockedReason = spell.getCastBlockedReason(player, target, point);
         if (blockedReason != null) {
             player.displayClientMessage(blockedReason, true);
             return false;

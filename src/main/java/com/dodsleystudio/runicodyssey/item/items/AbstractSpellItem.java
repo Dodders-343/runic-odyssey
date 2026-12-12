@@ -57,6 +57,7 @@ public abstract class AbstractSpellItem extends Item {
         SpellCastMode mode = player.isShiftKeyDown() ? spell.getShiftCastMode() : spell.getPrimaryCastMode();
         if (mode == null) { return InteractionResultHolder.fail(stack); }
         SpellCastState.setMode(player, mode);
+        SpellCastState.setSecondary(player, player.isShiftKeyDown());
 
         LivingEntity target = null;
         if (mode == SpellCastMode.TARGET_ENTITY) {
@@ -87,7 +88,8 @@ public abstract class AbstractSpellItem extends Item {
         int castingTime = SpellUtil.determineCastingTime(stack, spell, power);
         int cost = SpellUtil.determineCost(stack, spell, power);
 
-        if (!SpellCasting.canCast(spell, (ServerLevel) level, player, target, cost)) {
+        SpellTarget point = mode == SpellCastMode.TARGET_RAY ? SpellCastState.getPoint(player) : null;
+        if (!SpellCasting.canCast(spell, (ServerLevel) level, player, target, point, cost)) {
             SpellCastState.clear(player);
             return InteractionResultHolder.fail(stack);
         }
@@ -120,13 +122,18 @@ public abstract class AbstractSpellItem extends Item {
         int castingTime = SpellUtil.determineCastingTime(stack, spell, power);
         int cost = SpellUtil.determineCost(stack, spell, power);
 
-        if (!SpellCasting.canCast(spell, (ServerLevel) level, player, target, cost)) {
+        // This path is only reachable while sneaking, so it is always the secondary variant
+        SpellCastState.setSecondary(player, true);
+
+        if (!SpellCasting.canCast(spell, (ServerLevel) level, player, target, null, cost)) {
+            SpellCastState.clear(player);
             return InteractionResult.FAIL;
         }
 
         if (castingTime <= 0) {
             boolean cast = SpellCasting.tryCastOnEntity(spell, (ServerLevel) level, player, target, cost, power);
             if (cast) { SpellUtil.postCastEffects(stack, player, hand, spell, power); }
+            SpellCastState.clear(player);
             return cast ? InteractionResult.SUCCESS : InteractionResult.FAIL;
         }
 

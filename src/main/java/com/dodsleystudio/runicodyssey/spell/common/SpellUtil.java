@@ -92,7 +92,7 @@ public class SpellUtil {
             return new SpellTarget((LivingEntity) entityHit.getEntity(), entityHit.getEntity().position());
         }
         if (blockHit.getType() == HitResult.Type.BLOCK) {
-            return new SpellTarget(null, blockHit.getLocation());
+            return new SpellTarget(null, blockHit.getLocation(), blockHit.getDirection());
         }
         return null;
     }
