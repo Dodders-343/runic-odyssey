@@ -13,21 +13,32 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.phys.Vec3;
 
 import javax.annotation.Nullable;
 import java.util.Set;
+import java.util.function.Function;
 
 public class TeleportUtil {
+
+    /** How long an entity can't use another doorway after passing through one. */
+    public static final int PORTAL_COOLDOWN_TICKS = 20;
+
+    /**
+     * Where an entity comes out of a doorway: the exact position, and how far its facing and velocity turn
+     * (degrees of yaw, as {@code Entity#getYRot} counts them) so it leaves the way the destination faces.
+     */
+    public record Arrival(Vec3 pos, float yawDelta) {}
 
     /** Particles at departure, teleport, sound + particles at arrival. */
     public static void teleport(ServerLevel originLevel, ServerLevel targetLevel,
                                 LivingEntity target, BlockPos pos, float yRot, float xRot) {
-        double departY = target.getY() + target.getBbHeight() / 2.0;
-        originLevel.sendParticles(ParticleTypes.REVERSE_PORTAL,
-                target.getX(), departY, target.getZ(), 80, 0.5, 1.0, 0.5, 0.05);
+        playDeparture(originLevel, target);
 
         target.teleportTo(targetLevel, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5,
                 Set.of(), yRot, xRot);
@@ -36,6 +47,67 @@ public class TeleportUtil {
                 SoundEvents.PORTAL_TRAVEL, SoundSource.PLAYERS, 1.0F, 1.0F);
         targetLevel.sendParticles(ParticleTypes.PORTAL,
                 pos.getX() + 0.5, pos.getY() + 1.0, pos.getZ() + 0.5, 80, 0.5, 1.0, 0.5, 0.05);
+    }
+
+    /**
+     * Sends any entity through a doorway, keeping its facing and velocity (turned by the arrival's yaw delta).
+     * <p>
+     * The destination can be unloaded or in another dimension, and loading a chunk from inside an entity tick can
+     * freeze the server (see {@link com.dodsleystudio.runicodyssey.spell.common.LoadedChunkUtil}), so the trip is
+     * queued until the tick finishes. It then loads the chunk around {@code anchor}, asks {@code resolveArrival}
+     * where to come out, and does nothing if that returns null, for example because the destination doorway is
+     * gone. The cooldown is applied straight away so the entity can't queue a second trip while it waits.
+     * <p>
+     * Players keep no momentum, because the client owns a player's velocity and a teleport resets it.
+     *
+     * @param resolveArrival called with the destination level once its chunk is loaded; may return null
+     * @return true if a trip was queued, false if the entity can't use a doorway right now
+     */
+    public static boolean teleportThrough(Entity entity, ResourceKey<Level> destination, BlockPos anchor,
+                                          Function<ServerLevel, Arrival> resolveArrival) {
+        if (!(entity.level() instanceof ServerLevel originLevel)) return false;
+        if (entity.isOnPortalCooldown() || !entity.canUsePortal(false)) return false;
+
+        entity.setPortalCooldown(PORTAL_COOLDOWN_TICKS);
+        originLevel.getServer().execute(() -> completeTraversal(entity, destination, anchor, resolveArrival));
+        return true;
+    }
+
+    private static void completeTraversal(Entity entity, ResourceKey<Level> destination, BlockPos anchor,
+                                          Function<ServerLevel, Arrival> resolveArrival) {
+        // It may have died, been removed or moved on while the trip was queued
+        if (!entity.isAlive() || entity.isRemoved() || !(entity.level() instanceof ServerLevel originLevel)) return;
+
+        ServerLevel destLevel = originLevel.getServer().getLevel(destination);
+        if (destLevel == null) return;
+        if (destLevel != originLevel && !entity.canChangeDimensions(originLevel, destLevel)) return;
+
+        destLevel.getChunk(anchor); // loads the chunk if it isn't already
+        Arrival arrival = resolveArrival.apply(destLevel);
+        if (arrival == null) return;
+
+        // Rotating the velocity by minus the yaw change keeps it pointing the same way relative to the facing
+        Vec3 speed = entity.getDeltaMovement().yRot((float) Math.toRadians(-arrival.yawDelta()));
+        float yRot = entity.getYRot() + arrival.yawDelta();
+
+        playDeparture(originLevel, entity);
+        originLevel.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
+                SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
+        entity.changeDimension(new DimensionTransition(destLevel, arrival.pos(), speed, yRot, entity.getXRot(),
+                DimensionTransition.PLACE_PORTAL_TICKET.then(arrived -> playArrival(destLevel, arrived))));
+    }
+
+    private static void playDeparture(ServerLevel level, Entity entity) {
+        double departY = entity.getY() + entity.getBbHeight() / 2.0;
+        level.sendParticles(ParticleTypes.REVERSE_PORTAL,
+                entity.getX(), departY, entity.getZ(), 80, 0.5, 1.0, 0.5, 0.05);
+    }
+
+    private static void playArrival(ServerLevel level, Entity entity) {
+        level.playSound(null, entity.getX(), entity.getY(), entity.getZ(),
+                SoundEvents.ENDERMAN_TELEPORT, SoundSource.PLAYERS, 1.0F, 1.0F);
+        level.sendParticles(ParticleTypes.PORTAL,
+                entity.getX(), entity.getY() + 1.0, entity.getZ(), 80, 0.5, 1.0, 0.5, 0.05);
     }
 
     /** Sends target to another dimension, remembering their origin, and applies a tether effect. */

@@ -5,6 +5,7 @@ import com.dodsleystudio.runicodyssey.spell.core.Spell;
 import com.dodsleystudio.runicodyssey.spell.flame_domain.FlashIgniteSpell;
 import com.dodsleystudio.runicodyssey.spell.sculk_domain.SonicBoomSpell;
 import com.dodsleystudio.runicodyssey.spell.stone_domain.OregurySpell;
+import com.dodsleystudio.runicodyssey.spell.void_domain.DimensionDoorSpell;
 import com.dodsleystudio.runicodyssey.spell.void_domain.DragonsBreathSpell;
 import com.dodsleystudio.runicodyssey.spell.flame_domain.FireballSpell;
 import com.dodsleystudio.runicodyssey.spell.flame_domain.LavaBubbleSpell;
@@ -72,6 +73,7 @@ public class ModSpells {
     public static final ResourceLocation NETHER_SHIFT = register("nether_shift", new NetherShiftSpell());
     public static final ResourceLocation ENDER_POCKET = register("ender_pocket", new EnderPocketSpell());
     public static final ResourceLocation DRAGONS_BREATH = register("dragons_breath", new DragonsBreathSpell());
+    public static final ResourceLocation DIMENSION_DOOR = register("dimension_door", new DimensionDoorSpell());
 
     // === SCULK SPELLS ===
     public static final ResourceLocation SIPHON_ESSENCE = register("siphon_essence", new SiphonEssenceSpell());

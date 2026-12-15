@@ -18,7 +18,7 @@ spell/
   sage_domain/plant_growth/  Plant Growth's lingering sphere: its state and tracker, plus the helpers that
                           act on the blocks and animals inside it
 item/                     Wand, runes, blank runes, ModItems, default item components
-block/                    Runic Engraver and Spell Air blocks
+block/                    Runic Engraver, Spell Air and Dimension Door blocks, and their block entities (block/entity/)
 menu/                     Runic Engraver menu and engraving plan (costs for the chosen power)
 client/                   Client setup, entity renderers, client-side recipe cache updates
   engraver/               Runic Engraver screen, recipe panel, domain filter buttons, shared recipe text

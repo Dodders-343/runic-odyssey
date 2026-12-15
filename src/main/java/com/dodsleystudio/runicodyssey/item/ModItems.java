@@ -76,6 +76,7 @@ public class ModItems {
     public static final DeferredItem<RuneItem> NETHER_SHIFT_RUNE = registerRune("nether_shift_rune");
     public static final DeferredItem<RuneItem> ENDER_POCKET_RUNE = registerRune("ender_pocket_rune");
     public static final DeferredItem<RuneItem> DRAGONS_BREATH_RUNE = registerRune("dragons_breath_rune");
+    public static final DeferredItem<RuneItem> DIMENSION_DOOR_RUNE = registerRune("dimension_door_rune");
 
     public static final DeferredItem<RuneItem> SIPHON_ESSENCE_RUNE = registerRune("siphon_essence_rune");
     public static final DeferredItem<RuneItem> BLINDNESS_RUNE = registerRune("blindness_rune");

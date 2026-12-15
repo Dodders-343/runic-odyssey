@@ -41,6 +41,13 @@ public interface Spell {
         return null;
     }
 
+    // For spells whose answer depends on the point aimed at, which the version above can't see. The point is null
+    // unless the spell is ray targeted. Whether it's the sneak variant is in SpellCastState.
+    @Nullable
+    default Component getCastBlockedReason(Player caster, @Nullable LivingEntity target, @Nullable SpellTarget point) {
+        return getCastBlockedReason(caster, target);
+    }
+
     default SpellCastMode getPrimaryCastMode() {
         return SpellCastMode.SELF;
     }

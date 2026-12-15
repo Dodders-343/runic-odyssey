@@ -38,3 +38,11 @@ The player pays the points, so a recipe costs the same XP whatever their level. 
 | Plant Growth, power 8 | 8 | 112 |
 | Ender Pocket, batch of 4 (`RARE`, fixed power 1) | 2 | 16 |
 | Call Lightning, power 8 (`RARE`, `1.15`) | 22 | 679 |
+
+## Spells with a sneak cast or a pre-cast check
+
+- **A sneak variant:** override `getShiftCastMode()` to give the sneak cast a different targeting mode. When both variants use the same mode, read `SpellCastState.isSecondary(player)` instead. It is captured when the cast starts, so it stays right through a casting time even if the player lets go of sneak. Use it in `castAtTarget` and in the pre-cast check.
+- **Refusing a cast before it costs anything:** override `getCastBlockedReason(caster, target, point)` and return the message to show. `point` is what a ray-targeted spell aimed at (with the block face that was hit), and is null for other spells. The check runs when the cast starts and again when it finishes, and a refused cast uses up no rune or XP. Spells that don't need the point can override the shorter `getCastBlockedReason(caster, target)` instead.
+- **Stats that can be unlimited:** a `SpellStat` may return `Double.POSITIVE_INFINITY`, which the tooltip shows as "Unlimited".
+
+See [Dimension Door](dimension-door.md) for a spell that uses all three.

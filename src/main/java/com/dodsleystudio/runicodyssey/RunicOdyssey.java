@@ -1,6 +1,7 @@
 package com.dodsleystudio.runicodyssey;
 
 import com.dodsleystudio.runicodyssey.advancements.ModCriteriaTriggers;
+import com.dodsleystudio.runicodyssey.block.ModBlockEntities;
 import com.dodsleystudio.runicodyssey.block.ModBlocks;
 import com.dodsleystudio.runicodyssey.command.ModCommands;
 import com.dodsleystudio.runicodyssey.config.ModServerConfig;
@@ -34,6 +35,7 @@ public class RunicOdyssey {
 
         // Core content registries
         ModBlocks.register(modEventBus);
+        ModBlockEntities.register(modEventBus);
         ModItems.register(modEventBus);
         ModSpellEntities.register(modEventBus);
         ModSounds.register(modEventBus);

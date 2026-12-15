@@ -1,6 +1,8 @@
 package com.dodsleystudio.runicodyssey.client;
 
 import com.dodsleystudio.runicodyssey.RunicOdyssey;
+import com.dodsleystudio.runicodyssey.block.ModBlockEntities;
+import com.dodsleystudio.runicodyssey.client.renderers.DimensionDoorRenderer;
 import com.dodsleystudio.runicodyssey.client.renderers.DragonsBreathProjectileRenderer;
 import com.dodsleystudio.runicodyssey.client.renderers.RaisedBlockRenderer;
 import com.dodsleystudio.runicodyssey.spell.registry.ModSpellEntities;
@@ -25,6 +27,8 @@ public class ModEntityRenderers {
 
         event.registerEntityRenderer(ModSpellEntities.SUMMONED_SNOW_GOLEM.get(), SnowGolemRenderer::new);
         event.registerEntityRenderer(ModSpellEntities.FROST_SNOWBALL.get(), ThrownItemRenderer::new);
+
+        event.registerBlockEntityRenderer(ModBlockEntities.DIMENSION_DOOR.get(), DimensionDoorRenderer::new);
     }
 
 }

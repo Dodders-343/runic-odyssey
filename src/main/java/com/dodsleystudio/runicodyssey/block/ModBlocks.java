@@ -1,6 +1,7 @@
 package com.dodsleystudio.runicodyssey.block;
 
 import com.dodsleystudio.runicodyssey.RunicOdyssey;
+import com.dodsleystudio.runicodyssey.block.blocks.DimensionDoorBlock;
 import com.dodsleystudio.runicodyssey.block.blocks.RunicEngraverBlock;
 import com.dodsleystudio.runicodyssey.block.blocks.SpellAirBlock;
 import com.dodsleystudio.runicodyssey.spell.frost_domain.SpellIceBlock;
@@ -46,6 +47,24 @@ public class ModBlocks {
                     .replaceable()
                     .noOcclusion()
                     .pushReaction(PushReaction.DESTROY)
+                    .isValidSpawn((state, level, pos, type) -> false)
+                    .isRedstoneConductor((state, level, pos) -> false)
+                    .isSuffocating((state, level, pos) -> false)
+                    .isViewBlocking((state, level, pos) -> false)
+            )
+    );
+
+    // Never breaks except by hand: nothing else (blasts, pistons, fluids) can remove it
+    public static final DeferredBlock<DimensionDoorBlock> DIMENSION_DOOR = BLOCKS.register("dimension_door",
+            () -> new DimensionDoorBlock(BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_BLACK)
+                    .noCollission()
+                    .noOcclusion()
+                    .strength(1.0F, 3600000.0F)
+                    .sound(SoundType.GLASS)
+                    .lightLevel(state -> 11)
+                    .pushReaction(PushReaction.BLOCK)
+                    .noLootTable()
                     .isValidSpawn((state, level, pos, type) -> false)
                     .isRedstoneConductor((state, level, pos) -> false)
                     .isSuffocating((state, level, pos) -> false)

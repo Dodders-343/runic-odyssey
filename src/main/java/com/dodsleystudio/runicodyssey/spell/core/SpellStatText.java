@@ -57,8 +57,10 @@ public final class SpellStatText {
     }
 
     private static MutableComponent statLine(SpellStat stat, int minPower, int maxPower) {
-        double low = Double.MAX_VALUE;
-        double high = -Double.MAX_VALUE;
+        // Starting from the infinities, not MAX_VALUE, so a stat that is itself infinite (like an unlimited range)
+        // can still be the lowest or the highest
+        double low = Double.POSITIVE_INFINITY;
+        double high = Double.NEGATIVE_INFINITY;
         for (int power = minPower; power <= maxPower; power++) {
             double value = stat.value().applyAsDouble(power);
             low = Math.min(low, value);
@@ -89,6 +91,7 @@ public final class SpellStatText {
 
     @Nullable
     private static String unitKey(SpellStat.Unit unit, double value) {
+        if (Double.isInfinite(value)) return null; // "Unlimited" needs no unit
         return switch (unit) {
             case BLOCKS, AREA -> "spell.runic_odyssey.unit.blocks";
             case DURATION -> value >= TICKS_PER_MINUTE ? "spell.runic_odyssey.unit.minutes" : "spell.runic_odyssey.unit.seconds";
@@ -97,6 +100,8 @@ public final class SpellStatText {
     }
 
     private static Component number(SpellStat.Unit unit, double value) {
+        if (Double.isInfinite(value)) return Component.translatable("spell.runic_odyssey.stat.unlimited");
+
         return switch (unit) {
             case AREA -> Component.literal(decimal(value) + "×" + decimal(value));
             case DURATION -> Component.literal(value >= TICKS_PER_MINUTE
