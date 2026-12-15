@@ -22,6 +22,7 @@ import com.dodsleystudio.runicodyssey.spell.stone_domain.RaiseWallSpell;
 import com.dodsleystudio.runicodyssey.spell.stone_domain.TunnelBoreSpell;
 import com.dodsleystudio.runicodyssey.spell.storm_domain.CallLightningSpell;
 import com.dodsleystudio.runicodyssey.spell.storm_domain.ControlWeatherSpell;
+import com.dodsleystudio.runicodyssey.spell.storm_domain.SummonBreezeSpell;
 import com.dodsleystudio.runicodyssey.spell.storm_domain.WindwalkSpell;
 import com.dodsleystudio.runicodyssey.spell.tide_domain.AquamorphSpell;
 import com.dodsleystudio.runicodyssey.spell.tide_domain.TidalWaveSpell;
@@ -58,6 +59,7 @@ public class ModSpells {
     public static final ResourceLocation CALL_LIGHTNING = register("call_lightning", new CallLightningSpell());
     public static final ResourceLocation WINDWALK = register("windwalk", new WindwalkSpell());
     public static final ResourceLocation CONTROL_WEATHER = register("control_weather", new ControlWeatherSpell());
+    public static final ResourceLocation SUMMON_BREEZE = register("summon_breeze", new SummonBreezeSpell());
 
     // === TIDE SPELLS ===
     public static final ResourceLocation AQUAMORPH = register("aquamorph", new AquamorphSpell());

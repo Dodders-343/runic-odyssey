@@ -34,6 +34,8 @@
   "spell.runic_odyssey.control_weather_spell": "Control Weather",
   "spell.runic_odyssey.control_weather_spell.description": "Summons a thunderstorm, or clears the sky if it's already raining",
   "spell.runic_odyssey.control_weather_spell.note": "Overworld only",
+  "spell.runic_odyssey.summon_breeze_spell": "Summon Breeze",
+  "spell.runic_odyssey.summon_breeze_spell.description": "Summons a Breeze to fight for you. Aim at a mob to send it after them",
   "spell.runic_odyssey.water_bubble_spell" :  "Water Bubble",
   "spell.runic_odyssey.water_bubble_spell.description": "Surrounds you with a bubble of air underwater",
   "spell.runic_odyssey.tidal_wave_spell" :  "Tidal Wave",
@@ -83,6 +85,7 @@
   "spell.runic_odyssey.stat.burn": "Burning",
   "spell.runic_odyssey.stat.link_range": "Link Range",
   "spell.runic_odyssey.stat.unlimited": "Unlimited",
+  "spell.runic_odyssey.stat.shots": "Shots",
   "spell.runic_odyssey.unit.blocks": "%s blocks",
   "spell.runic_odyssey.unit.seconds": "%ss",
   "spell.runic_odyssey.unit.minutes": "%s min",
@@ -112,6 +115,7 @@
   "item.runic_odyssey.call_lightning_rune": "Call Lightning Rune",
   "item.runic_odyssey.windwalk_rune": "Windwalk Rune",
   "item.runic_odyssey.control_weather_rune": "Control Weather Rune",
+  "item.runic_odyssey.summon_breeze_rune": "Summon Breeze Rune",
   "item.runic_odyssey.water_bubble_rune": "Water Bubble Rune",
   "item.runic_odyssey.tidal_wave_rune": "Tidal Wave Rune",
   "item.runic_odyssey.aquamorph_rune": "Aquamorph Rune",
@@ -127,6 +131,7 @@
   "item.runic_odyssey.sonic_boom_rune": "Sonic Boom Rune",
 
   "entity.runic_odyssey.summoned_snow_golem": "Summoned Snow Golem",
+  "entity.runic_odyssey.summoned_breeze": "Summoned Breeze",
   "entity.runic_odyssey.frost_snowball": "Frost Snowball",
 
   "effect.runic_odyssey.overworld_tether": "Overworld Tether",

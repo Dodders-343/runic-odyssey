@@ -85,7 +85,8 @@ public class RunicEngravingRecipeProvider implements DataProvider {
         // === STORM ===
         runicEngraving(output, "call_lightning_rune", SpellDomain.STORM, Items.COPPER_INGOT, ModItems.CALL_LIGHTNING_RUNE, scaling(RARE, 1.15F, 8));
         runicEngraving(output, "windwalk_rune", SpellDomain.STORM, Items.WIND_CHARGE, ModItems.WINDWALK_RUNE, scaling(UNCOMMON, 1.0F, 1));
-        runicEngraving(output, "control_weather_rune", SpellDomain.STORM, Items.BREEZE_ROD, ModItems.CONTROL_WEATHER_RUNE, scaling(RARE, 1.00F, 1));
+        runicEngraving(output, "control_weather_rune", SpellDomain.STORM, Items.PHANTOM_MEMBRANE, ModItems.CONTROL_WEATHER_RUNE, scaling(RARE, 1.00F, 1));
+        runicEngraving(output, "summon_breeze_rune", SpellDomain.STORM, Items.BREEZE_ROD, ModItems.SUMMON_BREEZE_RUNE, scaling(UNCOMMON, 1.00F, 1));
 
         // === TIDE ===
         runicEngraving(output, "aquamorph_rune_nautilus", SpellDomain.TIDE, Items.NAUTILUS_SHELL, ModItems.AQUAMORPH_RUNE, scaling(UNCOMMON, 1.0F, 1));

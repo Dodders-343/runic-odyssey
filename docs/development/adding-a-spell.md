@@ -45,4 +45,6 @@ The player pays the points, so a recipe costs the same XP whatever their level. 
 - **Refusing a cast before it costs anything:** override `getCastBlockedReason(caster, target, point)` and return the message to show. `point` is what a ray-targeted spell aimed at (with the block face that was hit), and is null for other spells. The check runs when the cast starts and again when it finishes, and a refused cast uses up no rune or XP. Spells that don't need the point can override the shorter `getCastBlockedReason(caster, target)` instead.
 - **Stats that can be unlimited:** a `SpellStat` may return `Double.POSITIVE_INFINITY`, which the tooltip shows as "Unlimited".
 
-See [Dimension Door](dimension-door.md) for a spell that uses all three.
+See [Dimension Door](spells/dimension-door.md) for a spell that uses all three.
+
+See [Summon Breeze](spells/summon-breeze.md) for a summon that runs on a brain instead of goals.

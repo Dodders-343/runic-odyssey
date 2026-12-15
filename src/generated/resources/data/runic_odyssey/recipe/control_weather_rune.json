@@ -1,7 +1,7 @@
 {
   "type": "runic_odyssey:runic_engraving",
   "base_cost": 2.5,
-  "catalyst": "minecraft:breeze_rod",
+  "catalyst": "minecraft:phantom_membrane",
   "catalyst_per_power": 1,
   "domain": "STORM",
   "max_power": 8,

@@ -1,0 +1,12 @@
+{
+  "type": "runic_odyssey:runic_engraving",
+  "base_cost": 2.0,
+  "catalyst": "minecraft:breeze_rod",
+  "catalyst_per_power": 1,
+  "domain": "STORM",
+  "max_power": 8,
+  "result": {
+    "count": 1,
+    "id": "runic_odyssey:summon_breeze_rune"
+  }
+}
