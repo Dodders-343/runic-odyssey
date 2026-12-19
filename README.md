@@ -40,7 +40,7 @@ The [engraving guide](docs/engraving.md) covers costs, batches and the recipe pa
 | **Stone** | Raise Wall, Tunnel Bore, Oregury              |
 | **Frost** | Flash Freeze, Freezing Sphere, Summon Snow Golem                 |
 | **Storm** | Call Lightning, Windwalk, Control Weather, Summon Breeze |
-| **Tide** | Aquamorph, Water Bubble, Tidal Wave                       |
+| **Tide** | Aquamorph, Water Bubble, Tidal Wave, Summon Guardians |
 | **Flame** | Flash Ignite, Fireball, Lava Bubble           |
 | **Void** | Nether Shift, Ender Pocket, Dragon's Breath, Dimension Door   |
 | **Sculk** | Siphon Essence, Blindness, Sonic Boom         |

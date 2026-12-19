@@ -8,11 +8,14 @@ import net.minecraft.tags.FluidTags;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityDimensions;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.pathfinder.PathType;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.AABB;
 
@@ -180,8 +183,9 @@ public final class SafeSpotUtil {
     private static boolean isSafe(ServerLevel level, LivingEntity entity, EntityDimensions size, BlockPos feet, boolean spacious) {
         if (feet.getY() <= level.getMinBuildHeight() || feet.getY() + size.height() >= level.getMaxBuildHeight()) return false;
 
+        boolean allowWater = isAquatic(entity);
         AABB body = size.makeBoundingBox(feet.getX() + 0.5D, feet.getY(), feet.getZ() + 0.5D);
-        if (!isSpaceFree(level, entity, body)) return false;
+        if (!isSpaceFree(level, entity, body, allowWater)) return false;
 
         BlockPos groundPos = feet.below();
         BlockState ground = level.getBlockState(groundPos);
@@ -192,17 +196,23 @@ public final class SafeSpotUtil {
 
         AABB room = new AABB(feet.getX() - 1, feet.getY(), feet.getZ() - 1,
                 feet.getX() + 2, feet.getY() + Math.max(2.0D, Math.ceil(size.height())), feet.getZ() + 2);
-        return isSpaceFree(level, null, room);
+        return isSpaceFree(level, null, room, allowWater);
     }
 
-    private static boolean isSpaceFree(ServerLevel level, @Nullable Entity entity, AABB box) {
+    // Something that swims, like a Guardian, treats water as open space. Vanilla marks these with a water path cost of 0.
+    private static boolean isAquatic(LivingEntity entity) {
+        return entity instanceof Mob mob && mob.getPathfindingMalus(PathType.WATER) <= 0.0F;
+    }
+
+    private static boolean isSpaceFree(ServerLevel level, @Nullable Entity entity, AABB box, boolean allowWater) {
         if (!level.noCollision(entity, box)) return false;
 
         BlockPos min = BlockPos.containing(box.minX + EDGE, box.minY + EDGE, box.minZ + EDGE);
         BlockPos max = BlockPos.containing(box.maxX - EDGE, box.maxY - EDGE, box.maxZ - EDGE);
         for (BlockPos pos : BlockPos.betweenClosed(min, max)) {
             BlockState state = level.getBlockState(pos);
-            if (!state.getFluidState().isEmpty() || isHazard(state)) return false;
+            FluidState fluid = state.getFluidState();
+            if (isHazard(state) || !fluid.isEmpty() && !(allowWater && fluid.is(FluidTags.WATER))) return false;
         }
         return true;
     }
