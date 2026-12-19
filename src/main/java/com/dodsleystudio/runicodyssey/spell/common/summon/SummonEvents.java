@@ -5,11 +5,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.animal.IronGolem;
+import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.EntityJoinLevelEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
@@ -50,9 +53,25 @@ public class SummonEvents {
     }
 
     @SubscribeEvent
+    public static void onDamaged(LivingDamageEvent.Post event) {
+        if (!(event.getEntity() instanceof Mob victim) || victim.level().isClientSide()) return;
+        if (!(victim instanceof Enemy) || event.getNewDamage() <= 0.0F) return;
+
+        if (event.getSource().getEntity() instanceof Mob attacker && SummonUtil.isSummon(attacker)
+                && attacker.isAlive() && !SummonUtil.areAllies(victim, attacker)) {
+            victim.setTarget(attacker);
+        }
+    }
+
+    @SubscribeEvent
     public static void onChangeTarget(LivingChangeTargetEvent event) {
         LivingEntity newTarget = event.getNewAboutToBeSetTarget();
         if (newTarget != null && SummonUtil.isSummon(event.getEntity()) && SummonUtil.areAllies(event.getEntity(), newTarget)) {
+            event.setCanceled(true);
+        }
+
+        // Iron golems attack anything that counts as a monster, which would include a summoned monster
+        if (newTarget != null && event.getEntity() instanceof IronGolem && SummonUtil.isSummon(newTarget)) {
             event.setCanceled(true);
         }
     }

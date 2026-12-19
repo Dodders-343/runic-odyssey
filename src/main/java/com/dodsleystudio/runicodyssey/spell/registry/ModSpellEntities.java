@@ -7,6 +7,7 @@ import com.dodsleystudio.runicodyssey.spell.frost_domain.FreezingSphereProjectil
 import com.dodsleystudio.runicodyssey.spell.frost_domain.FrostSnowball;
 import com.dodsleystudio.runicodyssey.spell.frost_domain.SummonedSnowGolem;
 import com.dodsleystudio.runicodyssey.spell.stone_domain.RaisedBlockEntity;
+import com.dodsleystudio.runicodyssey.spell.storm_domain.SummonedBreeze;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -57,6 +58,15 @@ public class ModSpellEntities {
                             .clientTrackingRange(4)
                             .updateInterval(10)
                             .build("frost_snowball"));
+
+    // The size matches a vanilla Breeze
+    public static final DeferredHolder<EntityType<?>, EntityType<SummonedBreeze>> SUMMONED_BREEZE =
+            ENTITY_TYPES.register("summoned_breeze", () ->
+                    EntityType.Builder.<SummonedBreeze>of(SummonedBreeze::new, MobCategory.MISC)
+                            .sized(0.6F, 1.77F)
+                            .eyeHeight(1.3452F)
+                            .clientTrackingRange(10)
+                            .build("summoned_breeze"));
 
     public static void register(IEventBus modEventBus) {
         ENTITY_TYPES.register(modEventBus);

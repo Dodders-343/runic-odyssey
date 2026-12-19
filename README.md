@@ -39,10 +39,10 @@ The [engraving guide](docs/engraving.md) covers costs, batches and the recipe pa
 | **Sage** | Meditation, Plant Growth, Minimorph, Megamorph |
 | **Stone** | Raise Wall, Tunnel Bore, Oregury              |
 | **Frost** | Flash Freeze, Freezing Sphere, Summon Snow Golem                 |
-| **Storm** | Call Lightning, Windwalk, Control Weather     |
+| **Storm** | Call Lightning, Windwalk, Control Weather, Summon Breeze |
 | **Tide** | Aquamorph, Water Bubble, Tidal Wave                       |
 | **Flame** | Flash Ignite, Fireball, Lava Bubble           |
-| **Void** | Nether Shift, Ender Pocket, Dragon's Breath   |
+| **Void** | Nether Shift, Ender Pocket, Dragon's Breath, Dimension Door   |
 | **Sculk** | Siphon Essence, Blindness, Sonic Boom         |
 
 ## Recipe viewers

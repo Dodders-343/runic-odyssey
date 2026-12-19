@@ -6,6 +6,7 @@ import com.dodsleystudio.runicodyssey.client.renderers.DimensionDoorRenderer;
 import com.dodsleystudio.runicodyssey.client.renderers.DragonsBreathProjectileRenderer;
 import com.dodsleystudio.runicodyssey.client.renderers.RaisedBlockRenderer;
 import com.dodsleystudio.runicodyssey.spell.registry.ModSpellEntities;
+import net.minecraft.client.renderer.entity.BreezeRenderer;
 import net.minecraft.client.renderer.entity.SnowGolemRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.neoforged.api.distmarker.Dist;
@@ -27,6 +28,8 @@ public class ModEntityRenderers {
 
         event.registerEntityRenderer(ModSpellEntities.SUMMONED_SNOW_GOLEM.get(), SnowGolemRenderer::new);
         event.registerEntityRenderer(ModSpellEntities.FROST_SNOWBALL.get(), ThrownItemRenderer::new);
+
+        event.registerEntityRenderer(ModSpellEntities.SUMMONED_BREEZE.get(), BreezeRenderer::new);
 
         event.registerBlockEntityRenderer(ModBlockEntities.DIMENSION_DOOR.get(), DimensionDoorRenderer::new);
     }
