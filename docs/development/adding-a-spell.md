@@ -47,4 +47,4 @@ The player pays the points, so a recipe costs the same XP whatever their level. 
 
 See [Dimension Door](spells/dimension-door.md) for a spell that uses all three.
 
-See [Summon Breeze](spells/summon-breeze.md) for a summon that runs on a brain instead of goals.
+See [Summon Breeze](spells/summon-breeze.md) for a summon that runs on a brain instead of goals, and [Summon Guardians](spells/summon-guardians.md) for one that works with the framework as it is.

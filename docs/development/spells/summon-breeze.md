@@ -15,6 +15,7 @@ A vanilla Breeze runs on a brain (sensors, memories, behaviours), not goals, and
 ## Rules
 
 - A cast is a ray cast, like Summon Snow Golems: the Breeze appears halfway to what you aimed at, hostile to an aimed entity, passive when aimed at a block. Cost is 1 per power, cooldown 60 seconds.
+- The Breeze appears about 0.7 seconds after the cast, rising out of a helix of small gusts. The wait and the helix belong to the summon framework, not to this spell.
 - Mobs that are hit by a summon start targeting it, and iron golems never target a summon. Both rules are in `SummonEvents`.
 - With 2 or more enemies within 3 blocks it doesn't shoot, which lets vanilla's jump run. After 3 seconds without a line of sight it drops the target and ignores it for 5 seconds.
 - Wind charges are `SummonedBreezeWindCharge`: vanilla's type, with the damage from the spell.
@@ -27,10 +28,10 @@ A vanilla Breeze runs on a brain (sensors, memories, behaviours), not goals, and
 | 2 | 23 | 1.3 | 1 | 15 | 1.07 | 60 |
 | 3 | 26 | 1.6 | 2 | 13 | 1.14 | 70 |
 | 4 | 29 | 1.9 | 2 | 12 | 1.21 | 80 |
-| 5 | 31 | 2.1 | 2 | 11 | 1.29 | 90 |
-| 6 | 34 | 2.4 | 3 | 10 | 1.36 | 100 |
-| 7 | 37 | 2.7 | 3 | 9 | 1.43 | 110 |
-| 8 | 40 | 3.0 | 3 | 8 | 1.50 | 120 |
+| 5 | 32 | 2.2 | 2 | 11 | 1.28 | 90 |
+| 6 | 35 | 2.5 | 3 | 10 | 1.35 | 100 |
+| 7 | 38 | 2.8 | 3 | 9 | 1.42 | 110 |
+| 8 | 41 | 3.1 | 3 | 8 | 1.49 | 120 |
 
 The tooltip shows health, damage, shots and duration. Charge-up and size are not shown.
 
@@ -46,6 +47,7 @@ The tooltip shows health, damage, shots and duration. Charge-up and size are not
 
 ## Manual checklist
 
+- The helix of gusts rises first, and the Breeze appears at its top with the smoke puff. A second cast during the wait replaces the first.
 - Cast at a mob: the Breeze attacks it and stops when it dies, then follows you.
 - Cast at a block: it follows you and only fights things that hurt you or it.
 - It slides while following and teleports to you when you are far away.

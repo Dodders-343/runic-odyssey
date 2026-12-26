@@ -8,6 +8,7 @@ import com.dodsleystudio.runicodyssey.spell.frost_domain.FrostSnowball;
 import com.dodsleystudio.runicodyssey.spell.frost_domain.SummonedSnowGolem;
 import com.dodsleystudio.runicodyssey.spell.stone_domain.RaisedBlockEntity;
 import com.dodsleystudio.runicodyssey.spell.storm_domain.SummonedBreeze;
+import com.dodsleystudio.runicodyssey.spell.tide_domain.SummonedGuardian;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -67,6 +68,16 @@ public class ModSpellEntities {
                             .eyeHeight(1.3452F)
                             .clientTrackingRange(10)
                             .build("summoned_breeze"));
+
+    // The size matches a vanilla Guardian
+    public static final DeferredHolder<EntityType<?>, EntityType<SummonedGuardian>> SUMMONED_GUARDIAN =
+            ENTITY_TYPES.register("summoned_guardian", () ->
+                    EntityType.Builder.<SummonedGuardian>of(SummonedGuardian::new, MobCategory.MISC)
+                            .sized(0.85F, 0.85F)
+                            .eyeHeight(0.425F)
+                            .passengerAttachments(0.975F)
+                            .clientTrackingRange(8)
+                            .build("summoned_guardian"));
 
     public static void register(IEventBus modEventBus) {
         ENTITY_TYPES.register(modEventBus);

@@ -92,7 +92,8 @@ public class RunicEngravingRecipeProvider implements DataProvider {
         runicEngraving(output, "aquamorph_rune_nautilus", SpellDomain.TIDE, Items.NAUTILUS_SHELL, ModItems.AQUAMORPH_RUNE, scaling(UNCOMMON, 1.0F, 1));
         runicEngraving(output, "aquamorph_rune_sea_heart", SpellDomain.TIDE, Items.HEART_OF_THE_SEA, ModItems.AQUAMORPH_RUNE, fixed(RARE, 9));
         runicEngraving(output, "water_bubble_rune", SpellDomain.TIDE, Items.BUBBLE_CORAL_FAN, ModItems.WATER_BUBBLE_RUNE, scaling(COMMON, 1.0F, 1));
-        runicEngraving(output, "tidal_wave_rune", SpellDomain.TIDE, Items.PRISMARINE_CRYSTALS, ModItems.TIDAL_WAVE_RUNE, scaling(UNCOMMON, 1.0F, 1));
+        runicEngraving(output, "tidal_wave_rune", SpellDomain.TIDE, Items.PRISMARINE_SHARD, ModItems.TIDAL_WAVE_RUNE, scaling(UNCOMMON, 1.0F, 1));
+        runicEngraving(output, "summon_guardians_rune", SpellDomain.TIDE, Items.PRISMARINE_CRYSTALS, ModItems.SUMMON_GUARDIANS_RUNE, scaling(UNCOMMON, 1.0F, 1));
 
         // === FLAME ===
         runicEngraving(output, "flash_ignite_rune", SpellDomain.FLAME, Items.BLAZE_POWDER, ModItems.FLASH_IGNITE_RUNE, scaling(COMMON, 1.0F, 1));
@@ -103,8 +104,8 @@ public class RunicEngravingRecipeProvider implements DataProvider {
         runicEngraving(output, "nether_shift_rune", SpellDomain.VOID, Items.CRYING_OBSIDIAN, ModItems.NETHER_SHIFT_RUNE, scaling(RARE, 1.15F, 2));
         runicEngraving(output, "ender_pocket_rune", SpellDomain.VOID, Items.ENDER_EYE, ModItems.ENDER_POCKET_RUNE, 4, fixed(RARE, 1));
         runicEngraving(output, "dragons_breath_rune", SpellDomain.VOID, Items.DRAGON_BREATH, ModItems.DRAGONS_BREATH_RUNE, scaling(RARE, 1.0F, 1));
-        runicEngraving(output, "dimension_door_rune", SpellDomain.VOID, Items.END_CRYSTAL, ModItems.DIMENSION_DOOR_RUNE, 2, scaling(RARE, 1.25F, 1));
         runicEngraving(output, "dragons_breath_rune_imperfect", SpellDomain.VOID, ModItems.IMPERFECT_DRAGONS_BREATH, ModItems.DRAGONS_BREATH_RUNE, scaling(UNCOMMON, 1.0F, 2, 4));
+        runicEngraving(output, "dimension_door_rune", SpellDomain.VOID, Items.END_CRYSTAL, ModItems.DIMENSION_DOOR_RUNE, 2, scaling(RARE, 1.25F, 1));
 
         // === SCULK ===
         runicEngraving(output, "siphon_essence_rune", SpellDomain.SCULK, Items.SOUL_SAND, ModItems.SIPHON_ESSENCE_RUNE, scaling(UNCOMMON, 1.15F, 4));

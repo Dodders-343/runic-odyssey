@@ -8,6 +8,7 @@ import com.dodsleystudio.runicodyssey.spell.core.SpellStat;
 import com.dodsleystudio.runicodyssey.spell.core.SpellStat.Unit;
 import com.dodsleystudio.runicodyssey.spell.core.SpellTarget;
 import com.dodsleystudio.runicodyssey.spell.registry.ModSpellEntities;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
@@ -46,7 +47,7 @@ public class SummonSnowGolemsSpell implements Spell {
         LivingEntity hostileTarget = target.entity();
 
         SummonUtil.summon(level, owner, ModSpellEntities.SUMMONED_SNOW_GOLEM.get(), GOLEM_COUNT,
-                midpoint, target.location(), getDuration(power), hostileTarget,
+                midpoint, target.location(), getDuration(power), hostileTarget, ParticleTypes.SNOWFLAKE,
                 golem -> golem.configure(getHealth(power), getDamage(power), getFreezeTicks(power)));
     }
 

@@ -25,6 +25,7 @@ import com.dodsleystudio.runicodyssey.spell.storm_domain.ControlWeatherSpell;
 import com.dodsleystudio.runicodyssey.spell.storm_domain.SummonBreezeSpell;
 import com.dodsleystudio.runicodyssey.spell.storm_domain.WindwalkSpell;
 import com.dodsleystudio.runicodyssey.spell.tide_domain.AquamorphSpell;
+import com.dodsleystudio.runicodyssey.spell.tide_domain.SummonGuardiansSpell;
 import com.dodsleystudio.runicodyssey.spell.tide_domain.TidalWaveSpell;
 import com.dodsleystudio.runicodyssey.spell.tide_domain.WaterBubbleSpell;
 import com.dodsleystudio.runicodyssey.spell.void_domain.EnderPocketSpell;
@@ -65,6 +66,7 @@ public class ModSpells {
     public static final ResourceLocation AQUAMORPH = register("aquamorph", new AquamorphSpell());
     public static final ResourceLocation WATER_BUBBLE = register("water_bubble", new WaterBubbleSpell());
     public static final ResourceLocation TIDAL_WAVE = register("tidal_wave", new TidalWaveSpell());
+    public static final ResourceLocation SUMMON_GUARDIANS = register("summon_guardians", new SummonGuardiansSpell());
 
     // === FLAME SPELLS ===
     public static final ResourceLocation FLASH_IGNITE = register("flash_ignite", new FlashIgniteSpell());
