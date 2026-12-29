@@ -21,6 +21,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.UUID;
+
 public class FrostDomainUtil {
     private static final String FREEZE_IMMUNE_UNTIL_KEY = "runic_odyssey_freeze_immune_until";
     private static final int ICE_BREAK_EFFECT_EVENT = 2001;
@@ -115,10 +117,15 @@ public class FrostDomainUtil {
             SpellIceTracker.trackIce(level, immutablePos, original);
         }
 
-        livingEntity.addEffect(new MobEffectInstance(ModSpellEffects.FROZEN, 100, 0, false, false, false));
+        holdFrozen(livingEntity, owner != null ? owner.getUUID() : null);
+    }
 
-        if (owner != null) {
-            FrozenTracker.setOwner(livingEntity, owner.getUUID());
+    // The effect only lasts while the creature overlaps spell ice
+    static void holdFrozen(LivingEntity target, @Nullable UUID ownerId) {
+        target.addEffect(new MobEffectInstance(ModSpellEffects.FROZEN, 100, 0, false, false, false));
+
+        if (ownerId != null) {
+            FrozenTracker.setOwner(target, ownerId);
         }
     }
 

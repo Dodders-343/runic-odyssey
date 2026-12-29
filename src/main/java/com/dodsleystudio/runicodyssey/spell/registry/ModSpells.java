@@ -12,6 +12,7 @@ import com.dodsleystudio.runicodyssey.spell.flame_domain.FireballSpell;
 import com.dodsleystudio.runicodyssey.spell.flame_domain.LavaBubbleSpell;
 import com.dodsleystudio.runicodyssey.spell.frost_domain.FlashFreezeSpell;
 import com.dodsleystudio.runicodyssey.spell.frost_domain.FreezingSphereSpell;
+import com.dodsleystudio.runicodyssey.spell.frost_domain.IceBridgeSpell;
 import com.dodsleystudio.runicodyssey.spell.frost_domain.SummonSnowGolemsSpell;
 import com.dodsleystudio.runicodyssey.spell.sage_domain.MeditationSpell;
 import com.dodsleystudio.runicodyssey.spell.sage_domain.MegamorphSpell;
@@ -57,6 +58,7 @@ public class ModSpells {
     public static final ResourceLocation FLASH_FREEZE = register("flash_freeze", new FlashFreezeSpell());
     public static final ResourceLocation FREEZING_SPHERE = register("freezing_sphere", new FreezingSphereSpell());
     public static final ResourceLocation SUMMON_SNOW_GOLEMs = register("summon_snow_golems", new SummonSnowGolemsSpell());
+    public static final ResourceLocation ICE_BRIDGE = register("ice_bridge", new IceBridgeSpell());
 
     // === STORM SPELLS ===
     public static final ResourceLocation CALL_LIGHTNING = register("call_lightning", new CallLightningSpell());

@@ -7,7 +7,10 @@ import com.dodsleystudio.runicodyssey.spell.frost_domain.SpellIceData.IceProgres
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -22,6 +25,13 @@ import java.util.*;
 public class SpellIceTracker {
     private static final int CHECK_INTERVAL = 20;   // re-evaluate once per second, not every tick
     private static final int MELT_THRESHOLD = 300;  // total "thaw points" needed before a block melts
+
+    private static final float HOT_BIOME_TEMPERATURE = 1.5F;  // deserts, savannas, badlands and the Nether
+    private static final float COLD_BIOME_TEMPERATURE = 0.3F; // snowy biomes, taigas and windswept hills
+    private static final float HOT_CLIMATE_RATE = 2.0F;
+    private static final float COLD_CLIMATE_RATE = 0.5F;
+    private static final float HEAT_SOURCE_RATE = 2.0F;
+    private static final int HEAT_SOURCE_RANGE = 3;
 
     private static int tickCounter = 0;
 
@@ -49,11 +59,38 @@ public class SpellIceTracker {
 
                 int frozenNeighbors = countFrozenNeighbors(level, pos);
                 int exposure = 6 - frozenNeighbors;
-                int gain = 3 + (exposure * 6);
+                int gain = Math.max(1, Math.round((3 + (exposure * 6)) * meltRate(level, pos)));
 
                 applyThaw(level, data, pos, progress, gain);
             }
         }
+    }
+
+    private static float meltRate(ServerLevel level, BlockPos pos) {
+        float temperature = level.getBiome(pos).value().getBaseTemperature();
+
+        float rate = 1.0F;
+        if (level.dimensionType().ultraWarm() || temperature >= HOT_BIOME_TEMPERATURE) {
+            rate = HOT_CLIMATE_RATE;
+        } else if (temperature < COLD_BIOME_TEMPERATURE) {
+            rate = COLD_CLIMATE_RATE;
+        }
+
+        return isNearHeatSource(level, pos) ? rate * HEAT_SOURCE_RATE : rate;
+    }
+
+    private static boolean isNearHeatSource(ServerLevel level, BlockPos center) {
+        for (BlockPos pos : BlockPos.betweenClosed(center.offset(-HEAT_SOURCE_RANGE, -HEAT_SOURCE_RANGE, -HEAT_SOURCE_RANGE),
+                center.offset(HEAT_SOURCE_RANGE, HEAT_SOURCE_RANGE, HEAT_SOURCE_RANGE))) {
+            BlockState state = LoadedChunkUtil.getBlockState(level, pos);
+            if (state == null) continue;
+
+            if (state.is(BlockTags.FIRE) || state.is(Blocks.MAGMA_BLOCK) || state.getFluidState().is(FluidTags.LAVA)
+                    || CampfireBlock.isLitCampfire(state)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static void addThaw(ServerLevel level, BlockPos pos, int amount) {
@@ -77,6 +114,14 @@ public class SpellIceTracker {
     /** Call this once per spell-placed ice block, right before setBlockAndUpdate. */
     public static void trackIce(ServerLevel level, BlockPos pos, BlockState originalState) {
         SpellIceData.get(level).track(pos, originalState);
+    }
+
+    public static void trackIce(ServerLevel level, BlockPos pos, BlockState originalState, int extraThaw) {
+        SpellIceData data = SpellIceData.get(level);
+        if (data.get(pos) != null) return;
+
+        data.track(pos, originalState);
+        data.update(pos, new IceProgress(originalState, -extraThaw, false));
     }
 
     public static void untrackIce(ServerLevel level, BlockPos pos) {
