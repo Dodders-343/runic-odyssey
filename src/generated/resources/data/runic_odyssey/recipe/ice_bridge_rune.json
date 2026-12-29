@@ -1,0 +1,12 @@
+{
+  "type": "runic_odyssey:runic_engraving",
+  "base_cost": 1.5,
+  "catalyst": "minecraft:ice",
+  "catalyst_per_power": 1,
+  "domain": "FROST",
+  "max_power": 8,
+  "result": {
+    "count": 4,
+    "id": "runic_odyssey:ice_bridge_rune"
+  }
+}
