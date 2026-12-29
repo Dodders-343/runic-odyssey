@@ -73,9 +73,10 @@ public class RunicEngravingRecipeProvider implements DataProvider {
         runicEngraving(output, "megamorph_rune", SpellDomain.SAGE, Items.RED_MUSHROOM_BLOCK, ModItems.MEGAMORPH_RUNE, scaling(UNCOMMON, 1.0F, 1, 9));
 
         // === STONE ===
-        runicEngraving(output, "raise_wall_rune", SpellDomain.STONE, Items.COBBLESTONE, ModItems.RAISE_WALL_RUNE, scaling(COMMON, 1.0F, 1));
+        runicEngraving(output, "raise_wall_rune", SpellDomain.STONE, Items.COBBLESTONE, ModItems.RAISE_WALL_RUNE, 4, scaling(COMMON, 1.0F, 1));
         runicEngraving(output, "tunnel_bore_rune", SpellDomain.STONE, Items.DIAMOND, ModItems.TUNNEL_BORE_RUNE, scaling(UNCOMMON, 1.0F, 1));
         runicEngraving(output, "oregury_rune", SpellDomain.STONE, Items.GLOWSTONE_DUST, ModItems.OREGURY_RUNE, scaling(RARE, 1.0F, 4));
+        runicEngraving(output, "fangs_rune", SpellDomain.STONE, Items.POINTED_DRIPSTONE, ModItems.FANGS_RUNE, scaling(COMMON, 1.0F, 1));
 
         // === FROST ===
         runicEngraving(output, "flash_freeze_rune", SpellDomain.FROST, Items.PACKED_ICE, ModItems.FLASH_FREEZE_RUNE, scaling(COMMON, 1.0F, 1));

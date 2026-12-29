@@ -4,6 +4,7 @@ import com.dodsleystudio.runicodyssey.RunicOdyssey;
 import com.dodsleystudio.runicodyssey.spell.core.Spell;
 import com.dodsleystudio.runicodyssey.spell.flame_domain.FlashIgniteSpell;
 import com.dodsleystudio.runicodyssey.spell.sculk_domain.SonicBoomSpell;
+import com.dodsleystudio.runicodyssey.spell.stone_domain.FangsSpell;
 import com.dodsleystudio.runicodyssey.spell.stone_domain.OregurySpell;
 import com.dodsleystudio.runicodyssey.spell.void_domain.DimensionDoorSpell;
 import com.dodsleystudio.runicodyssey.spell.void_domain.DragonsBreathSpell;
@@ -49,6 +50,7 @@ public class ModSpells {
     // === STONE SPELLS ===
     public static final ResourceLocation RAISE_WALL = register("raise_wall", new RaiseWallSpell());
     public static final ResourceLocation TUNNEL_BORE = register("tunnel_bore", new TunnelBoreSpell());
+    public static final ResourceLocation FANGS = register("fangs", new FangsSpell());
     public static final ResourceLocation OREGURY = register("oregury", new OregurySpell());
 
     // === FROST SPELLS ===

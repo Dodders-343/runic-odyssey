@@ -1,0 +1,12 @@
+{
+  "type": "runic_odyssey:runic_engraving",
+  "base_cost": 1.5,
+  "catalyst": "minecraft:pointed_dripstone",
+  "catalyst_per_power": 1,
+  "domain": "STONE",
+  "max_power": 8,
+  "result": {
+    "count": 1,
+    "id": "runic_odyssey:fangs_rune"
+  }
+}
