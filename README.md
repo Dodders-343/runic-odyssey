@@ -37,7 +37,7 @@ The [engraving guide](docs/engraving.md) covers costs, batches and the recipe pa
 | Domain | Spells                                        |
 |---|-----------------------------------------------|
 | **Sage** | Meditation, Plant Growth, Minimorph, Megamorph |
-| **Stone** | Raise Wall, Tunnel Bore, Oregury              |
+| **Stone** | Raise Wall, Tunnel Bore, Oregury, Fangs |
 | **Frost** | Flash Freeze, Freezing Sphere, Summon Snow Golem                 |
 | **Storm** | Call Lightning, Windwalk, Control Weather, Summon Breeze |
 | **Tide** | Aquamorph, Water Bubble, Tidal Wave, Summon Guardians |

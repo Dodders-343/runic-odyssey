@@ -56,6 +56,7 @@ public class ModItems {
     public static final DeferredItem<RuneItem> RAISE_WALL_RUNE = registerRune("raise_wall_rune");
     public static final DeferredItem<RuneItem> TUNNEL_BORE_RUNE = registerRune("tunnel_bore_rune");
     public static final DeferredItem<RuneItem> OREGURY_RUNE = registerRune("oregury_rune");
+    public static final DeferredItem<RuneItem> FANGS_RUNE = registerRune("fangs_rune");
 
     public static final DeferredItem<RuneItem> FLASH_FREEZE_RUNE = registerRune("flash_freeze_rune");
     public static final DeferredItem<RuneItem> FREEZING_SPHERE_RUNE = registerRune("freezing_sphere_rune");
