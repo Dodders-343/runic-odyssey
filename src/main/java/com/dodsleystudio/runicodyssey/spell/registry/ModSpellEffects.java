@@ -3,6 +3,7 @@ package com.dodsleystudio.runicodyssey.spell.registry;
 import com.dodsleystudio.runicodyssey.RunicOdyssey;
 
 import com.dodsleystudio.runicodyssey.spell.flame_domain.LavaBubbleEffect;
+import com.dodsleystudio.runicodyssey.spell.flame_domain.TrailblazingEffect;
 import com.dodsleystudio.runicodyssey.spell.frost_domain.FrozenEffect;
 import com.dodsleystudio.runicodyssey.spell.sage_domain.MegamorphedEffect;
 import com.dodsleystudio.runicodyssey.spell.sage_domain.MinimorphedEffect;
@@ -47,6 +48,9 @@ public class ModSpellEffects {
 
     public static final DeferredHolder<MobEffect, MobEffect> MEGAMORPHED =
             MOB_EFFECTS.register("megamorphed", MegamorphedEffect::new);
+
+    public static final DeferredHolder<MobEffect, MobEffect> TRAILBLAZING =
+            MOB_EFFECTS.register("trailblazing", TrailblazingEffect::new);
 
     public static void register(IEventBus modEventBus) {
         MOB_EFFECTS.register(modEventBus);

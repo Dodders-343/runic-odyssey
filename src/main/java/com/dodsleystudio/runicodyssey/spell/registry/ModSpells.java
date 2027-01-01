@@ -10,6 +10,7 @@ import com.dodsleystudio.runicodyssey.spell.void_domain.DimensionDoorSpell;
 import com.dodsleystudio.runicodyssey.spell.void_domain.DragonsBreathSpell;
 import com.dodsleystudio.runicodyssey.spell.flame_domain.FireballSpell;
 import com.dodsleystudio.runicodyssey.spell.flame_domain.LavaBubbleSpell;
+import com.dodsleystudio.runicodyssey.spell.flame_domain.TrailblazeSpell;
 import com.dodsleystudio.runicodyssey.spell.frost_domain.FlashFreezeSpell;
 import com.dodsleystudio.runicodyssey.spell.frost_domain.FreezingSphereSpell;
 import com.dodsleystudio.runicodyssey.spell.frost_domain.IceBridgeSpell;
@@ -76,6 +77,7 @@ public class ModSpells {
     public static final ResourceLocation FLASH_IGNITE = register("flash_ignite", new FlashIgniteSpell());
     public static final ResourceLocation FIREBALL = register("fireball", new FireballSpell());
     public static final ResourceLocation LAVA_BUBBLE = register("lava_bubble", new LavaBubbleSpell());
+    public static final ResourceLocation TRAILBLAZE = register("trailblaze", new TrailblazeSpell());
 
     // === VOID SPELLS ===
     public static final ResourceLocation NETHER_SHIFT = register("nether_shift", new NetherShiftSpell());

@@ -25,6 +25,7 @@ client/                   Client setup, entity renderers, client-side recipe cac
 compat/jei/               Optional JEI plugin and Runic Engraving category (only loaded by JEI)
 recipe/                   Runic Engraving recipe type, serializer, cache, anvil wand imbuing
 advancements/             Domain unlock advancement triggers
+mixin/                    Mixins: changes to Minecraft's own classes (see Conventions)
 particle/                 Particle shapes and ticking particle effects
 command/                  Operator debug commands
 util/                     General (non-spell) helpers
@@ -47,4 +48,5 @@ util/                     General (non-spell) helpers
 - **Recipes on both sides:** `RunicRecipeCache` is rebuilt on the server when datapacks load or `/reload` runs, and on the client whenever recipes are sent to it. That keeps the engraver and the recipe panel correct on dedicated servers too.
 - **Size tuning lives in one place:** every number that changes with Minimorph's or Megamorph's amplifier (scale, speed, reach, sounds, mining radius, perks) is a row in `SizeProfile`. Change a tier there rather than in the event classes. Megamorph's `hardnessPool` is also a `SizeProfile` column: it is how much wall hardness that tier can push through while growing. More than that and the player is crushed instead of breaking anything (`GrowthClearanceUtil`, `GrowthClearanceTracker`).
 - **Access transformer:** private Minecraft members the mod needs are exposed in `src/main/resources/META-INF/accesstransformer.cfg` (currently `ServerPlayerGameMode`'s mining state, used by Megamorph's area mining). The file is applied when Gradle sets up the project, so after editing it, refresh the Gradle project in your IDE.
+- **Mixins are a last resort:** use one only where NeoForge has no event or hook for the job. They live in `mixin/`, are listed in `src/main/resources/runic_odyssey.mixins.json` and are loaded by the `[[mixins]]` block in `src/main/templates/META-INF/neoforge.mods.toml`. A new mixin has to be added to that JSON file or it does nothing. Keep them thin, with the logic in the spell's own classes.
 - **Optional mods stay isolated:** code for optional mods lives under `compat/`, and nothing outside that folder refers to it.

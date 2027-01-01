@@ -9,6 +9,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -133,6 +134,13 @@ public class WindwalkingEvents {
         if (safely && hadFlight) {
             player.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 400, 0, true, false, true));
         }
+    }
+
+    public static float flightSpeed(Player player) {
+        MobEffectInstance windwalking = player.getEffect(ModSpellEffects.WINDWALKING);
+        if (windwalking == null || player.hasEffect(ModSpellEffects.MINIMORPHED)) return CREATIVE_FLYING_SPEED;
+
+        return getFlightSpeed(windwalking.getAmplifier());
     }
 
     private static float getFlightSpeed(int amplifier) {
