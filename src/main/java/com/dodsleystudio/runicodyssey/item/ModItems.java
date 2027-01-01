@@ -76,6 +76,7 @@ public class ModItems {
     public static final DeferredItem<RuneItem> FLASH_IGNITE_RUNE = registerRune("flash_ignite_rune");
     public static final DeferredItem<RuneItem> FIREBALL_RUNE = registerRune("fireball_rune");
     public static final DeferredItem<RuneItem> LAVA_BUBBLE_RUNE = registerRune("lava_bubble_rune");
+    public static final DeferredItem<RuneItem> TRAILBLAZE_RUNE = registerRune("trailblaze_rune");
 
     public static final DeferredItem<RuneItem> NETHER_SHIFT_RUNE = registerRune("nether_shift_rune");
     public static final DeferredItem<RuneItem> ENDER_POCKET_RUNE = registerRune("ender_pocket_rune");

@@ -101,6 +101,18 @@ public class SpellIceTracker {
         applyThaw(level, data, pos, progress, amount);
     }
 
+    // Unlike addThaw, also melts timed ice
+    public static void meltNow(ServerLevel level, BlockPos pos) {
+        BlockState result = getTrackedMeltResult(level, pos);
+        untrackIce(level, pos);
+
+        if (result != null) {
+            level.setBlockAndUpdate(pos, result);
+        } else {
+            level.removeBlock(pos, false);
+        }
+    }
+
     private static void applyThaw(ServerLevel level, SpellIceData data, BlockPos pos, IceProgress progress, int amount) {
         int newThaw = progress.thaw() + amount;
         if (newThaw >= MELT_THRESHOLD) {

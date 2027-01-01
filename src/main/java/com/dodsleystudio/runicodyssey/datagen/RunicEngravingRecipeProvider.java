@@ -101,6 +101,7 @@ public class RunicEngravingRecipeProvider implements DataProvider {
         runicEngraving(output, "flash_ignite_rune", SpellDomain.FLAME, Items.BLAZE_POWDER, ModItems.FLASH_IGNITE_RUNE, scaling(COMMON, 1.0F, 1));
         runicEngraving(output, "fireball_rune", SpellDomain.FLAME, Items.FIRE_CHARGE, ModItems.FIREBALL_RUNE, scaling(RARE, 1.25F, 4));
         runicEngraving(output, "lava_bubble_rune", SpellDomain.FLAME, Items.BUBBLE_CORAL_FAN, ModItems.LAVA_BUBBLE_RUNE, scaling(UNCOMMON, 1.0F, 1));
+        runicEngraving(output, "trailblaze_rune", SpellDomain.FLAME, Items.MAGMA_CREAM, ModItems.TRAILBLAZE_RUNE, scaling(UNCOMMON, 1.0F, 1));
 
         // === VOID ===
         runicEngraving(output, "nether_shift_rune", SpellDomain.VOID, Items.CRYING_OBSIDIAN, ModItems.NETHER_SHIFT_RUNE, scaling(RARE, 1.15F, 2));
